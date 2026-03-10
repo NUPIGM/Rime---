@@ -1,0 +1,64 @@
+__build_info:
+  rime_version: 1.13.0
+  timestamps:
+    squirrel: 1737643099
+    squirrel.custom: 1742326662
+app_options:
+  com.microsoft.VSCode:
+    ascli_punct: true
+  "com.termius-dmg.mac":
+    ascii_mode: true
+chord_duration: 0.1
+config_version: 1.0
+keyboard_layout: last
+preset_color_schemes:
+  wechat:
+    author: zsakvo
+    back_color: 0xC8F0F0F0
+    border_color: 0xFFFFFF
+    comment_text_color: 0x999999
+    hilited_candidate_back_color: 0x75B100
+    hilited_candidate_shadow_color: 0xDDDDDD
+    hilited_candidate_text_color: 0xFFFFFF
+    hilited_mark_color: 0xBF616A
+    horizontal: true
+    name: "微信键盘 / WeChat-keyboard"
+    shadow_color: 0xDDDDDD
+    text_color: 0x424242
+  wechat_dark:
+    back_color: 0xC85D5D5D
+    border_color: 0x151515
+    border_color_width: 0
+    candidate_text_color: 0xFFFFFF
+    hilited_candidate_back_color: 0x75B100
+    hilited_candidate_label_color: 0x151515
+    hilited_candidate_shadow_color: 0xDDDDDD
+    hilited_text_color: 0x151515
+    name: "微信键盘_深色 / WeChat-keyboard_dark"
+    text_color: 0xFFFFFF
+show_notifications_via_notification_center: true
+show_notifications_when: appropriate
+style:
+  blur: true
+  border_height: 0
+  border_width: 0
+  candidate_format: "%c.%@"
+  candidate_list_layout: stacked
+  color_scheme: wechat
+  color_scheme_dark: wechat_dark
+  color_space: display_p3
+  comment_font_face: "Cascadia Code NF"
+  comment_font_point: 12
+  corner_radius: 10
+  font_face: "Cascadia Code NF"
+  font_point: 14
+  hilited_corner_radius: 10
+  inline_preedit: true
+  label_font_face: "Cascadia Code NF"
+  label_font_point: 12
+  line_spacing: 5
+  memorize_size: true
+  shadow_size: 8
+  spacing: 10
+  text_orientation: horizontal
+  translucency: true
