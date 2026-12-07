@@ -1,0 +1,173 @@
+# Rime schema
+# encoding: utf-8
+#
+# 配置详解⬇️
+# https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md
+# https://github.com/KyleBing/rime-wubi86-jidian/wiki
+
+schema:
+  name: "五笔新世纪"
+  schema_id: wubi06_pura
+  author:
+    - ""
+  dependencies:
+    - pinyin_simp
+  description: |
+    五笔新世纪
+  version: "1.0"
+
+#  ascii_mode 是中英文转换开关。预设 0 为中文， 1 为英文
+#  full_shape 是全角符号／半角符号开关。注意，开启全角时英文字母亦为全角。 0 为半角， 1 为全角
+#  extended_charset 是字符集开关。 0 为 CJK 基本字符集， 1 为 CJK 全字符集 --- 仅 table_translator 可用
+#  ascii_punct 是中西文标点转换开关， 0 为中文句读， 1 为西文标点。
+#  simplification 是转化字开关。一般情况下与上同， 0 为不开启转化， 1 为转化。
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: ["中文", "西文"]
+  - name: simplification
+    reset: 0 # 初始状态为 0: 简 ->  简 1: 简 -> 繁
+    states: [简体, 繁体]
+  - name: full_shape
+    states: ["半角", "全角"]
+  - name: ascii_punct
+    states: [。, ．]
+  - name: emoji_suggestion
+    reset: 1
+    states: [ "😣️","😁️"]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - reverse_lookup_translator
+    - table_translator
+    - lua_translator@*wubi86_jidian_date_translator # 日期、时间、星期
+    - history_translator@repeat_last_input # 重复上一次输入，对应下面的 repeat_last_input
+  filters:
+    - simplifier@tradition            # rime自带的繁体字过滤
+    - uniquifier           # ※ 過濾重複的候選字，有可能來自繁簡轉換
+    - lua_filter@*wubi86_jidian_single_char_first_filter # 单字优先
+    - simplifier@emoji_suggestion         # Emoji过滤
+    - simplifier@transcription_cc         # 简体繁体过滤
+#    - lua_filter@*wubi86_jidian_single_char_only # 纯单字
+
+# Emoji模块
+emoji_suggestion:
+  opencc_config: emoji.json
+  option_name: emoji_suggestion
+  tips: all
+  inherit_comment: false
+  
+speller:
+  max_code_length: 4 # 四码上屏
+  auto_select: false # 唯一时，自动上屏
+  auto_clear: true # 空码时自动清空
+
+reverse_lookup:
+  dictionary: pinyin_simp  # 反查使用的拼音输入法
+  prefix: "z"              # 反查前缀，以它为起点
+  suffix: "'"              # 反查后缀，以它为结点
+  tips: [拼音]              # 反查时的提示信息
+
+  preedit_format:
+    - xform/([nl])v/$1ü/
+    - xform/([nl])ue/$1üe/
+    - xform/([jqxy])v/$1u/
+
+translator:
+  dictionary: wubi06 # 翻译器将调取此字典文件（对应 wubi06.dict.yaml）只能选择相同目录位置的字典文件
+  enable_charset_filter: true # 开启字符集过滤
+  enable_encoder: false #是否开启自动造词〔仅 table_translator 有效〕
+  enable_sentence: false # 句子输入模式 | 是否开启自动造句
+  encode_commit_history: false # 是否对已上屏词自动成词（仅 table_translator 有效）
+  enable_user_dict: false # 是否开启用户词典（用户词典记录动态字词频，用户词）
+  enable_completion: false # 是否显示编码未输入完整的词条/默認開啓逐鍵提示。若要只出精確匹配輸入碼的候選字，可關閉這一選項。
+  enable_correction: false # 启用自动纠错〔仅 script_translator 有效〕
+
+  db_class: tabledb # 设置用户词典类型，可设 tabledb 〔文本〕或 userdb 〔二进制〕
+  spelling_hints: 6 # 设置多少字以内候选标注完整带调拼音〔仅 script_translator 有效〕
+
+  disable_user_dict_for_patterns: # 禁止某些编码录入用户词典
+    - "^z.$"
+  preedit_format: # 上屏码自定义
+  #    - xform/.+//
+  comment_format: # 提示码自定义
+    - xform/.+// # 当前默认不提示编码，消除所有候选词后的提示码
+
+simplifier:
+  opencc_config: s2t.json  # 简 -> 繁
+  # opencc_config: s2hk.json # 繁 -> 香港
+  #  opencc_config: t2s.json   # 繁 -> 简
+  #  opencc_config: t2tw.json  # 繁 -> 台湾
+  #  opencc_config: t2hk.json  # 繁 -> 香港
+  #  opencc_config: s2tw.json  # 簡 -> 臺灣標準
+  #  opencc_config: s2twp.json  # 簡 -> 臺灣片語
+
+punctuator:
+  import_preset: symbols
+# 开始快捷输入符号功能，前面留两个空格
+# 对应需要将下面 recognizer -> patterns 下面的 punct 字段的注释去掉
+
+key_binder:
+  bindings:
+    #      - { when: has_menu, accept: comma, send: 2 }  # 候选2 用逗号选择 （修改的时候不要多加或少加空格，跟前面的对齐就好了）
+    #      - { when: has_menu, accept: period, send: 3 } # 候选3 用句号选择
+    - { when: has_menu, accept: semicolon, send: 2 } # 候选2 用分号
+    - { when: has_menu, accept: apostrophe, send: 3 } # 候选3 用单引号
+
+    # 上下翻页 [ ]
+    - { when: has_menu, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
+
+    # 上下翻页 - =
+    #      - { when: has_menu, accept: minus, send: Page_Up }
+    #      - { when: has_menu, accept: equal, send: Page_Down }
+
+    # 上下翻页 tab
+    - { when: has_menu, accept: Shift+Tab, send: Page_Up }
+    - { when: has_menu, accept: Tab, send: Page_Down }
+
+    # 回车清码
+    #      - { when: composing, accept: Return, send: Escape }
+
+    # emacs key bindings, copy from https://github.com/rime/rime-prelude/blob/master/key_bindings.yaml
+    - { when: composing, accept: Control+p, send: Up }
+    - { when: composing, accept: Control+n, send: Down }
+    - { when: composing, accept: Control+b, send: Left }
+    - { when: composing, accept: Control+f, send: Right }
+    - { when: composing, accept: Control+a, send: Home }
+    - { when: composing, accept: Control+e, send: End }
+    - { when: composing, accept: Control+d, send: Delete }
+    - { when: composing, accept: Control+k, send: Shift+Delete }
+    - { when: composing, accept: Control+h, send: BackSpace }
+    - { when: composing, accept: Control+g, send: Escape }
+    - { when: composing, accept: Control+bracketleft, send: Escape }
+    - { when: composing, accept: Alt+v, send: Page_Up }
+    - { when: composing, accept: Control+v, send: Page_Down }
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^/([0-9]+[a-z]*|[a-z]+)$" # 注意前方需要有4个空格，跟下面对齐
+    reverse_lookup: "^z[a-z]*'?$" # 反查词条的正则
+
+# 重复上一次输入
+repeat_last_input:
+  input: z
+  size: 4
+  initial_quality: 1

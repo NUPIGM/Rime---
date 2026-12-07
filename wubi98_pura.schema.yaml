@@ -13,7 +13,7 @@ schema:
   dependencies:
     - pinyin_simp
   description: |
-    五笔96版
+    五笔98版
   version: "1.0"
 
 #  ascii_mode 是中英文转换开关。预设 0 为中文， 1 为英文
@@ -90,7 +90,7 @@ reverse_lookup:
     - xform/([jqxy])v/$1u/
 
 translator:
-  dictionary: wubi98_GB18030 # 翻译器将调取此字典文件
+  dictionary: ./dict/wubi98_GB18030 # 翻译器将调取此字典文件
   enable_charset_filter: true # 开启字符集过滤
   enable_encoder: false #是否开启自动造词〔仅 table_translator 有效〕
   enable_sentence: false # 句子输入模式 | 是否开启自动造句

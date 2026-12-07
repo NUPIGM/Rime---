@@ -1,0 +1,6222 @@
+# Rime 字典：五笔 06 简码汇总（一级/二级/三级）
+# 来源：wubixinshiji.dict.yaml、wubi06_dayitong_jm.dict.yaml、wubi06_dayitong_qm.dict.yaml、wubi06_single_chars.dict.yaml
+# 规则：仅提取编码为 1~3 位的单字条目；同一汉字去重，保留简码级别最低（编码最短）者；
+#       同一编码只保留权重最高（最常用）的字；权重缺失的字回查 wubi06_single_chars 字频，仍缺失视为 0。
+---
+name: wubi06_jianma
+version: "1.0"
+sort: by_weight
+columns:
+  - text
+  - code
+  - weight
+...
+
+
+工	a	99454797
+了	b	1477224452
+以	c	418261033
+在	d	1133790406
+有	e	976401164
+地	f	476035359
+一	g	2015124793
+上	h	783204383
+不	i	1435362894
+是	j	1632303407
+中	k	563673763
+国	l	410863159
+同	m	181109711
+民	n	103051753
+为	o	453944671
+这	p	884456705
+我	q	1603337138
+的	r	4220000000
+要	s	421242294
+和	t	427734734
+产	u	367591032
+发	v	395047607
+人	w	1002212710
+经	x	202277809
+主	y	521303258
+戒	aa
+节	ab
+芭	ac
+其	ad
+功	ae
+著	af
+七	ag
+牙	ah
+东	ai
+划	aj
+或	ak
+苗	al
+黄	am
+世	an
+蔗	ao
+劳	ap
+获	aq
+区	ar
+苛	as
+攻	at
+蒋	au
+切	av
+共	aw
+药	ax
+芳	ay
+陈	ba
+子	bb
+取	bc
+随	bd
+阴	be
+际	bf
+卫	bg
+耻	bh
+孙	bi
+阳	bj
+职	bk
+阵	bl
+出	bm
+也	bn
+耿	bo
+院	bp
+隐	bq
+孤	br
+阿	bs
+降	bt
+联	bu
+限	bv
+队	bw
+陛	bx
+及	by
+戏	ca
+邓	cb
+又	cc
+参	cd
+能	ce
+对	cf
+马	cg
+台	ck
+观	cm
+巴	cn
+允	cq
+矣	ct
+艰	cv
+难	cw
+叉	cy
+左	da
+顾	db
+友	dc
+大	dd
+胡	de
+夺	df
+三	dg
+还	dh
+耗	di
+百	dj
+右	dk
+奋	dl
+面	dm
+成	dn
+矿	do
+达	dp
+克	dq
+原	dr
+厅	ds
+故	dt
+磁	du
+碌	dv
+春	dw
+龙	dx
+太	dy
+毁	ea
+服	eb
+肥	ec
+须	ed
+月	ee
+脚	ef
+且	eg
+用	eh
+膛	ei
+胆	ej
+加	ek
+舅	el
+觅	em
+力	en
+脏	eo
+边	ep
+胸	eq
+貌	er
+采	es
+胜	et
+脱	eu
+妥	ev
+办	ew
+脂	ex
+脑	ey
+域	fa
+圾	fb
+去	fc
+城	fd
+协	fe
+土	ff
+二	fg
+起	fh
+示	fi
+进	fj
+喜	fk
+载	fl
+南	fm
+志	fn
+赤	fo
+过	fp
+无	fq
+垢	fr
+霜	fs
+才	ft
+增	fu
+雪	fv
+夫	fw
+盏	fx
+裁	fy
+开	ga
+击	gb
+到	gc
+天	gd
+表	ge
+于	gf
+五	gg
+下	gh
+求	gi
+理	gj
+事	gk
+画	gl
+现	gm
+与	gn
+来	go
+万	gq
+珠	gr
+末	gs
+麦	gt
+平	gu
+妻	gv
+珍	gw
+互	gx
+玉	gy
+虑	ha
+皮	hc
+非	hd
+肯	he
+歧	hf
+睛	hg
+止	hh
+旧	hj
+占	hk
+卤	hl
+贞	hm
+卢	hn
+眯	ho
+瞎	hp
+餐	hq
+盯	hs
+睡	ht
+瞳	hu
+眼	hv
+具	hw
+此	hx
+眩	hy
+江	ia
+池	ib
+汉	ic
+尖	id
+肖	ie
+法	if
+光	ig
+小	ih
+水	ii
+温	ij
+溃	ik
+渐	il
+油	im
+泥	in
+淡	io
+学	ip
+沟	iq
+派	ir
+河	is
+少	it
+洋	iu
+当	iv
+没	iw
+涨	ix
+流	iy
+暴	ja
+最	jb
+紧	jc
+晨	jd
+明	je
+时	jf
+量	jg
+申	jh
+晃	ji
+日	jj
+蝇	jk
+曙	jl
+遇	jm
+电	jn
+显	jo
+晕	jp
+晚	jq
+蝗	jr
+果	js
+昨	jt
+暗	ju
+归	jv
+蛤	jw
+昆	jx
+景	jy
+呀	ka
+啊	kb
+吧	kc
+顺	kd
+另	ke
+叶	kf
+号	kg
+路	kh
+吵	ki
+虽	kj
+吕	kk
+喂	kl
+员	km
+叫	kn
+嘛	ko
+喧	kp
+兄	kq
+听	kr
+呆	ks
+吃	kt
+嗟	ku
+啸	kv
+只	kw
+哟	kx
+咬	ky
+轻	lc
+因	ld
+男	le
+团	lf
+车	lg
+四	lh
+辊	lj
+回	lk
+田	ll
+轴	lm
+思	ln
+连	lp
+罗	lq
+斩	lr
+困	ls
+图	lt
+圈	lu
+轨	lv
+界	lw
+累	lx
+较	ly
+曲	ma
+邮	mb
+峻	mc
+央	md
+骨	me
+周	mf
+峡	mg
+由	mh
+峭	mi
+则	mj
+崭	ml
+山	mm
+岂	mn
+迪	mp
+见	mq
+刚	mr
+崧	ms
+败	mt
+赠	mu
+内	mw
+幽	mx
+丹	my
+展	na
+敢	nb
+怪	nc
+居	nd
+导	nf
+那	ng
+收	nh
+尿	ni
+慢	nj
+避	nk
+惭	nl
+届	nm
+已	nn
+屡	no
+忱	np
+懈	nq
+怕	nr
+必	nt
+习	nu
+恨	nv
+惟	nw
+惯	nx
+心	ny
+度	oa
+籽	ob
+序	oc
+类	od
+粗	oe
+庄	of
+业	og
+店	oh
+应	oi
+烛	oj
+燥	ok
+烟	ol
+庙	om
+断	on
+火	oo
+迷	op
+底	oq
+煌	or
+灯	os
+庭	ot
+料	ou
+数	ov
+府	ow
+庇	ox
+广	oy
+宽	pa
+字	pb
+害	pd
+农	pe
+守	pf
+定	pg
+官	ph
+宵	pi
+审	pj
+宫	pk
+军	pl
+宙	pm
+密	pn
+灾	po
+之	pp
+冤	pq
+宾	pr
+宁	ps
+客	pt
+实	pu
+安	pv
+空	pw
+它	px
+社	py
+错	qa
+迎	qb
+色	qc
+然	qd
+解	qe
+钱	qf
+印	qg
+外	qh
+销	qi
+旬	qj
+名	qk
+甸	ql
+负	qm
+饭	qn
+炙	qo
+锭	qp
+多	qq
+铁	qr
+钉	qs
+儿	qt
+匀	qu
+争	qv
+欠	qw
+锴	qx
+久	qy
+找	ra
+报	rb
+把	rc
+振	rd
+摇	re
+质	rf
+后	rg
+年	rh
+朱	ri
+提	rj
+损	rk
+摆	rl
+制	rm
+气	rn
+扩	ro
+近	rp
+换	rq
+折	rr
+打	rs
+手	rt
+拉	ru
+热	rv
+失	rw
+指	rx
+护	ry
+模	sa
+李	sb
+权	sc
+顶	sd
+棚	se
+村	sf
+本	sg
+相	sh
+档	si
+查	sj
+可	sk
+楞	sl
+贾	sm
+杨	sn
+杰	so
+枕	sp
+构	sq
+析	sr
+林	ss
+格	st
+样	su
+根	sv
+机	sw
+楷	sx
+术	sy
+长	ta
+秀	tb
+么	tc
+知	td
+务	te
+等	tf
+生	tg
+处	th
+秒	ti
+得	tj
+各	tk
+备	tl
+向	tm
+乐	tn
+秋	to
+管	tp
+物	tq
+稀	tr
+条	ts
+笔	tt
+科	tu
+很	tv
+答	tw
+第	tx
+入	ty
+并	ua
+闻	ub
+痛	uc
+头	ud
+前	ue
+斗	uf
+着	ug
+站	uh
+冰	ui
+间	uj
+问	uk
+单	ul
+端	um
+决	un
+普	uo
+次	uq
+亲	us
+道	ut
+立	uu
+兼	uv
+准	uw
+北	ux
+门	uy
+媒	va
+好	vb
+即	vc
+姑	vd
+退	ve
+寻	vf
+建	vg
+录	vi
+旭	vj
+如	vk
+姻	vl
+刀	vn
+灵	vo
+嫁	vp
+婚	vq
+婢	vr
+杂	vs
+九	vt
+嫌	vu
+妇	vv
+姆	vx
+娘	vy
+代	wa
+他	wb
+公	wc
+做	wd
+佣	we
+会	wf
+全	wg
+个	wh
+偿	wi
+介	wj
+保	wk
+佃	wl
+仙	wm
+假	wn
+伙	wo
+你	wq
+风	wr
+体	ws
+八	wt
+位	wu
+分	wv
+从	ww
+化	wx
+信	wy
+红	xa
+级	xb
+弘	xc
+顷	xd
+组	xe
+线	xf
+纯	xg
+引	xh
+纱	xi
+费	xj
+强	xk
+细	xl
+纲	xm
+纪	xn
+继	xo
+缩	xp
+约	xq
+缴	xr
+张	xt
+弱	xu
+绿	xv
+给	xw
+比	xx
+统	xy
+谋	ya
+邡	yb
+充	yc
+诚	yd
+衣	ye
+计	yf
+请	yg
+让	yh
+刘	yj
+就	yk
+谓	yl
+市	ym
+记	yn
+变	yo
+谊	yp
+询	yq
+义	yr
+订	ys
+放	yt
+说	yu
+良	yv
+六	yw
+率	yx
+方	yy
+擊	lb	300
+盡	vh	300
+縣	hi	300
+馬	co	300
+齡	hb	300
+匿	aad
+苷	aaf
+芽	aah
+苣	aan
+荛	aat
+戔	aau
+荫	abe
+茸	abf
+邛	abh
+蒸	abi
+茁	abm
+芤	abn
+艿	abr
+萨	abu
+匜	abv
+芨	aby
+茎	aca
+苔	ack
+茅	acn
+苊	adb
+蕻	adc
+戎	ade
+苦	adf
+葳	adg
+荐	adh
+藉	adi
+若	adk
+项	adm
+藏	adn
+芖	adu
+基	adw
+茂	adx
+莽	ady
+莩	aeb
+荔	aee
+苴	aeg
+茄	aek
+藐	aer
+菜	aes
+散	aet
+藤	aeu
+荽	aev
+苏	aew
+邯	afb
+芸	afc
+甘	afd
+芏	aff
+蒜	afi
+芉	afj
+薹	afk
+蕾	afl
+苇	afn
+荸	afp
+芜	afq
+某	afs
+蓍	aft
+蔷	afu
+芙	afw
+荆	aga
+匡	agd
+莆	age
+芋	agf
+廿	agh
+蕙	agj
+蔌	agk
+芾	agm
+匚	agn
+莱	ago
+葬	agq
+茉	ags
+廾	agt
+苹	agu
+萋	agv
+荑	agx
+蘧	aha
+菲	ahd
+芷	ahf
+菽	ahg
+熙	ahk
+卧	ahn
+雅	aht
+茈	ahx
+蕖	aia
+范	aib
+菹	aie
+薄	aig
+菠	aih
+莎	aii
+藻	aik
+荡	ain
+鸫	aiq
+蒎	air
+菏	ais
+落	ait
+汞	aiu
+茫	aiy
+蕞	ajb
+莫	ajd
+萌	aje
+昔	ajf
+㓚	ajh
+菖	ajj
+蔓	ajl
+葛	ajq
+蓝	ajt
+茧	aju
+郾	ajv
+葺	akb
+叵	akd
+革	akf
+勤	akg
+匮	akh
+颧	akk
+莴	akm
+燕	aku
+蔑	ald
+薯	alf
+莗	alj
+匣	alk
+葸	aln
+莲	alp
+萝	alq
+菌	alt
+匦	alv
+英	amd
+苖	amf
+茼	amg
+匝	amh
+苘	amk
+苋	amq
+贡	amu
+芮	amw
+苠	ana
+艺	anb
+巨	and
+蔚	anf
+蔬	anh
+薜	ank
+贳	anm
+蕊	ann
+芯	anu
+蓼	anw
+荩	any
+蘑	aos
+炗	aou
+薮	aov
+菪	apd
+蒙	apf
+莹	apg
+菅	aph
+荥	api
+萤	apj
+营	apk
+荤	apl
+茕	apn
+荧	apo
+莺	apq
+荣	aps
+荦	apt
+芝	apu
+蓉	apw
+萦	apx
+芪	aqa
+苑	aqb
+萏	aqe
+菳	aqf
+葡	aqg
+荀	aqj
+敬	aqk
+苞	aqn
+菊	aqo
+葱	aqr
+荻	aqt
+芕	aqu
+匹	aqv
+芡	aqw
+芍	aqy
+葩	arc
+菝	ard
+苩	arf
+瓯	arg
+茱	ari
+芹	arj
+匠	ark
+欧	arq
+萆	art
+艾	aru
+殴	arw
+茜	asf
+苯	asg
+葙	ash
+艼	asj
+菥	asr
+㭉	asu
+菘	asw
+苌	ata
+莠	atb
+医	atd
+芊	atf
+董	atg
+蓰	ath
+莉	atj
+蓖	atl
+薇	atm
+蕃	ato
+藜	atq
+莪	atr
+䒘	atu
+萎	atv
+莓	atx
+蒴	aub
+苙	auf
+薏	auj
+菩	auk
+蕲	aul
+蔽	aum
+茨	auq
+薪	aus
+蒺	aut
+蒹	auv
+蔺	auw
+艽	avb
+菇	avd
+茛	ave
+荨	avf
+萧	avi
+茹	avk
+芀	avr
+㓛	avt
+芄	avy
+苍	awb
+蓊	awc
+茯	awd
+蔡	awf
+葵	awg
+莜	awh
+芥	awj
+葆	awk
+恭	awn
+茶	aws
+荏	awt
+蓓	awu
+芬	awv
+巫	aww
+花	awx
+恐	awy
+荭	axa
+芎	axb
+荮	axf
+莼	axg
+蕴	axj
+芗	axt
+苺	axu
+荜	axx
+茺	ayc
+䓂	ayf
+苄	ayh
+弋	ayi
+蔼	ayj
+蓑	ayk
+荒	ayn
+鸢	ayq
+蓠	ayr
+蔟	ayt
+蒂	ayu
+莨	ayv
+萃	ayw
+蓄	ayx
+聀	bay
+陬	bbc
+孕	bbf
+孖	bbg
+耶	bbh
+阤	bbn
+陉	bca
+聂	bcc
+聚	bci
+盈	bcl
+娶	bcv
+隋	bda
+堕	bde
+呄	bdf
+承	bdi
+陌	bdj
+陇	bdx
+阻	beg
+阞	bet
+孺	bfd
+陡	bfh
+阱	bfj
+阮	bfq
+陵	bfw
+陆	bgb
+孒	bgd
+耳	bgh
+隔	bgk
+陋	bgm
+阢	bgq
+陕	bgu
+陂	bhc
+蚩	bhg
+陟	bhh
+屮	bhk
+鼐	bhn
+函	bib
+丞	big
+氶	bii
+隙	bij
+逊	bip
+尕	biu
+阥	biy
+陧	bjf
+刵	bjh
+隅	bjm
+隰	bjx
+亟	bkc
+叾	bkf
+聩	bkh
+陨	bkm
+勐	ble
+孟	blf
+隈	blg
+祟	bmf
+聘	bmg
+粜	bmo
+孭	bmy
+卩	bnh
+孔	bnn
+乃	bnt
+孞	bnu
+恥	bny
+阦	boy
+䢊	bpd
+辸	bpe
+辽	bpk
+耽	bpq
+聍	bps
+迆	bpv
+陀	bpx
+陷	bqe
+孢	bqn
+陶	bqr
+聊	bqt
+阪	brc
+隍	brg
+隗	brq
+陴	brt
+䧈	bsg
+耵	bsh
+朶	bsu
+聒	btd
+陲	btf
+隆	btg
+阼	bth
+孜	bty
+隧	bue
+障	buj
+聪	buk
+隘	buw
+附	bwf
+除	bwg
+阶	bwj
+聆	bwy
+乸	bxi
+孓	byi
+孩	byn
+防	byt
+颈	cad
+劲	cae
+弁	caj
+迳	cap
+巯	cay
+桑	ccc
+㕕	ccu
+双	ccy
+叁	cdd
+毵	cde
+畚	cdl
+䏍	cef
+通	ceh
+劝	cet
+熊	cex
+圣	cff
+怼	cfn
+驱	cga
+骤	cgb
+骚	cgc
+骑	cgd
+驵	cge
+骊	cgg
+骒	cgj
+驶	cgk
+骡	cgl
+骋	cgm
+骣	cgn
+驼	cgp
+驹	cgq
+驳	cgr
+骠	cgs
+骄	cgt
+骥	cgu
+验	cgw
+骗	cgy
+厼	ciu
+邰	ckb
+怠	ckn
+炱	cko
+迨	ckp
+岊	cmj
+貟	cmu
+预	cnh
+厶	cny
+欢	cqw
+鸡	cqy
+牟	ctg
+逡	cwt
+蚤	cyj
+厮	dad
+矼	dag
+砑	dah
+礴	dai
+厝	daj
+砸	dam
+碟	dan
+礞	dap
+奁	dar
+硗	dat
+砌	dav
+礤	daw
+硭	day
+耷	dbf
+矷	dbg
+䂙	dbh
+㚎	dbj
+础	dbm
+厄	dbv
+夿	dcb
+磉	dcc
+碜	dcd
+鬃	dce
+码	dcg
+厷	dcu
+肆	dcv
+雄	dcw
+套	ddc
+磊	ddd
+碱	ddg
+厦	ddh
+硕	ddm
+㚐	ddu
+厌	ddy
+郁	deb
+历	dee
+鹕	deq
+夯	der
+劯	det
+長	deu
+奔	dfa
+磕	dfc
+圧	dfd
+辱	dfe
+奎	dff
+矸	dfh
+奈	dfi
+夲	dfj
+厈	dfk
+夸	dfn
+奢	dft
+压	dfy
+研	dga
+砘	dgb
+古	dgh
+硬	dgj
+感	dgk
+礓	dgl
+碛	dgm
+厉	dgq
+厂	dgt
+砰	dgu
+威	dgv
+戌	dgx
+戛	dha
+存	dhb
+破	dhc
+慧	dhd
+甭	dhe
+歪	dhg
+丰	dhk
+艳	dhq
+夏	dht
+契	dhv
+耩	dia
+耔	dib
+耙	dic
+耨	did
+硝	die
+耕	dif
+耜	dih
+耒	dii
+耦	dij
+耧	dio
+砂	dit
+泵	diu
+耠	diw
+耪	diy
+厚	djb
+厘	djf
+碍	djg
+砷	djh
+夰	djj
+奄	djn
+碣	djq
+夻	dkf
+夼	dkj
+砗	dlh
+厍	dlk
+碘	dma
+冇	dmb
+碳	dmd
+碉	dmf
+硐	dmg
+布	dmh
+而	dmj
+贰	dmn
+砚	dmq
+页	dmu
+碾	dna
+乭	dnb
+臧	dnd
+䎁	dng
+嘏	dnh
+尴	dnj
+尥	dnq
+砀	dnr
+怘	dnu
+尢	dnv
+尬	dnw
+盛	dnx
+尤	dny
+盔	dol
+磷	doq
+灰	dou
+碇	dpg
+碗	dpq
+牵	dpt
+砣	dpx
+砥	dqa
+兢	dqd
+确	dqe
+碒	dqg
+砍	dqw
+矽	dqy
+砶	drg
+斫	drh
+愿	dri
+爽	drr
+碑	drt
+硒	dsg
+厢	dsh
+碴	dsj
+奇	dsk
+㚓	dsu
+邦	dtb
+寿	dtf
+砟	dth
+硌	dtk
+硇	dtl
+砾	dtn
+砭	dtp
+硪	dtr
+厥	dub
+㕇	dud
+辜	duf
+砬	dug
+鹩	duj
+碚	duk
+碰	duo
+冭	duu
+厩	dvc
+砼	dwa
+舂	dwe
+奏	dwg
+仄	dwi
+蠢	dwj
+矶	dwn
+砜	dwr
+秦	dwt
+雁	dww
+礁	dwy
+㔫	dxb
+砩	dxj
+䂗	dxn
+砒	dxx
+袭	dxy
+硫	dyc
+飙	dyd
+丈	dyi
+礅	dyk
+态	dyn
+磅	dyu
+碎	dyw
+戍	dyx
+砇	dyy
+肛	eag
+胨	eai
+舁	eaj
+朦	eap
+郛	ebb
+孚	ebf
+䏪	ebg
+乳	ebn
+胫	eca
+胎	eck
+肱	edc
+胯	edf
+胚	edh
+腌	edj
+腻	edm
+腠	edw
+胧	edx
+肽	edy
+脬	eeb
+勰	eee
+舀	eef
+朋	eeg
+鹏	eeq
+肋	eet
+胁	eew
+肢	efc
+肚	efg
+肝	efh
+肼	efj
+膨	efk
+腩	efm
+肟	efn
+脖	efp
+朊	efq
+豺	eft
+寽	efu
+肤	efw
+肘	efy
+肫	egb
+县	egc
+爰	egd
+助	ege
+膈	egk
+肺	egm
+雎	egw
+胰	egx
+叟	ehc
+腓	ehd
+胩	ehg
+丯	ehk
+胪	ehn
+辵	ehu
+胱	eig
+盥	eil
+刖	ejh
+腽	ejl
+腥	ejt
+驾	ekc
+肿	ekh
+臊	ekk
+贺	ekm
+迦	ekp
+架	eks
+袈	eky
+胭	eld
+舆	elg
+胛	elh
+腮	eln
+爵	elv
+腆	ema
+胴	emg
+肭	emw
+㐍	enb
+脲	eni
+劜	enn
+肠	enr
+鼠	enu
+甩	env
+膦	eoq
+臁	eou
+腑	eow
+脒	eoy
+受	epc
+爱	epd
+脓	epe
+脘	epf
+腚	epg
+腕	epq
+膑	epr
+胺	epv
+腔	epw
+胝	eqa
+兒	eqb
+脆	eqd
+朐	eqk
+胞	eqn
+舄	eqo
+肷	eqw
+豹	eqy
+胍	erc
+胉	erg
+肵	erh
+腺	eri
+遥	erm
+邈	erq
+脎	ers
+脾	ert
+彩	ese
+膘	esf
+腰	esv
+膝	esw
+䝗	esy
+胀	eta
+臼	eth
+腹	etj
+胳	etk
+貔	etl
+彡	ett
+豸	ety
+胼	eua
+腾	eud
+胖	eug
+臆	euj
+腿	eve
+肗	evg
+貂	evk
+肍	evn
+股	ewc
+胗	ewe
+脍	ewf
+脸	ewg
+臾	ewi
+肌	ewn
+貅	ews
+脞	eww
+奚	exd
+胟	exy
+脐	eyj
+膻	eyl
+脉	eyn
+肪	eyt
+膀	eyu
+胶	eyw
+臃	eyx
+堪	fad
+霰	fae
+卋	faf
+卉	faj
+霸	fak
+贲	fam
+堞	fan
+塔	faw
+邗	fbh
+壭	fbj
+凷	fbk
+却	fcb
+动	fce
+盍	fcl
+翅	fcn
+运	fcp
+魂	fcr
+埃	fct
+支	fcu
+雳	fde
+震	fdf
+坧	fdg
+坏	fdh
+埯	fdj
+需	fdm
+塬	fdr
+垅	fdx
+堋	fee
+埒	fef
+霾	fej
+霓	feq
+㔹	fet
+坛	ffc
+圭	fff
+填	ffh
+款	ffi
+恚	ffn
+堵	fft
+寺	ffu
+垤	fgc
+博	fge
+圩	fgf
+干	fgg
+十	fgh
+垣	fgj
+塥	fgk
+垭	fgo
+坪	fgu
+墟	fha
+趣	fhb
+坡	fhc
+霏	fhd
+趄	fhe
+直	fhf
+址	fhg
+赴	fhh
+趟	fhi
+坫	fhk
+盐	fhl
+武	fhn
+趋	fhq
+赵	fhr
+趱	fht
+走	fhu
+超	fhv
+真	fhw
+圤	fhy
+霄	fie
+霈	fig
+未	fii
+嫠	fit
+墚	fiv
+朝	fjf
+坦	fjg
+刊	fjh
+亓	fjj
+井	fjk
+墁	fjl
+塌	fjn
+埸	fjq
+颉	fkd
+袁	fke
+吉	fkf
+埕	fkg
+圳	fkh
+酃	fkk
+埙	fkm
+鼓	fku
+哉	fkx
+戴	fla
+雷	flf
+塄	fly
+垌	fmg
+圸	fmh
+垲	fmn
+献	fmu
+坝	fmy
+堀	fnb
+䨒	fnf
+霞	fnh
+墀	fni
+霹	fnk
+圯	fnn
+声	fnr
+卖	fnu
+亏	fnv
+块	fnw
+坭	fnx
+专	fny
+郝	fob
+赫	fof
+圹	fot
+灻	fou
+塘	fov
+勃	fpb
+垸	fpf
+壹	fpg
+辻	fpk
+毂	fpl
+壶	fpo
+壳	fpw
+索	fpx
+坻	fqa
+元	fqb
+顽	fqd
+鼋	fqk
+雹	fqn
+远	fqp
+均	fqu
+坎	fqw
+坂	frc
+圻	frh
+埤	frt
+坼	fry
+堙	fsf
+圢	fsh
+坷	fsk
+霖	fss
+雬	fsu
+栽	fsx
+教	ftb
+雾	fte
+霆	ftf
+考	ftg
+埏	fth
+者	ftj
+垧	ftm
+圪	ftn
+老	ftx
+坆	fty
+丧	fue
+幸	fuf
+垃	fug
+境	fuj
+培	fuk
+啬	ful
+霎	fuv
+垠	fve
+埭	fvi
+埽	fvp
+替	fwf
+规	fwm
+埠	fwn
+垛	fws
+赍	fww
+零	fwy
+坳	fxe
+坶	fxy
+霅	fyf
+圡	fyi
+霭	fyj
+壤	fyk
+垓	fyn
+雱	fyr
+坊	fyt
+雯	fyu
+坑	fyw
+坟	fyy
+邢	gab
+琪	gad
+形	gae
+甙	gaf
+玒	gag
+琊	gah
+弄	gaj
+瑾	gak
+瑛	gam
+式	gan
+珙	gaw
+珥	gbg
+顿	gbn
+至	gcf
+玛	gcg
+丟	gcu
+㺨	gcy
+瑚	gde
+环	gdh
+蚕	gdj
+吞	gdk
+顼	gdm
+忝	gdn
+琦	gds
+㺯	gdu
+珑	gdx
+青	gef
+瑗	geg
+甫	geh
+豕	gei
+珈	gek
+靓	gem
+逐	gep
+静	geq
+瑶	ger
+玏	get
+珐	gfc
+玕	gfh
+盂	gfl
+玮	gfn
+迂	gfp
+玩	gfq
+琶	ggc
+琢	gge
+王	ggg
+球	ggi
+瑟	ggn
+琴	ggw
+琵	ggx
+珏	ggy
+琥	gha
+玻	ghc
+正	ghd
+焉	ghg
+玷	ghk
+丐	ghn
+璨	ghq
+政	ght
+㺪	ghy
+琐	gim
+救	giy
+亘	gjg
+惠	gjh
+丌	gjk
+更	gjr
+琨	gjx
+吾	gkf
+囊	gkh
+整	gki
+卅	gkk
+副	gkl
+融	gkm
+带	gkp
+吏	gkr
+豆	gku
+玾	glh
+柬	gli
+卌	glk
+琏	glp
+遭	gma
+瑞	gmd
+再	gmf
+刺	gmi
+珊	gmm
+责	gmu
+两	gmw
+丽	gmy
+珉	gna
+㐏	gnb
+琚	gnd
+欤	gng
+瑕	gnh
+㝳	gni
+瓦	gnn
+戸	gnr
+忢	gnu
+丂	gnv
+严	god
+亚	gog
+灭	goi
+赉	gom
+琰	goo
+瑭	gov
+辷	gpd
+琮	gpf
+珲	gpl
+琬	gpq
+琛	gpw
+殛	gqb
+殆	gqc
+殂	gqe
+残	gqf
+琻	gqg
+歹	gqi
+列	gqj
+殒	gqk
+殃	gqm
+迈	gqp
+殉	gqq
+殊	gqr
+熬	gqt
+殚	gqu
+兀	gqv
+殓	gqw
+死	gqx
+玖	gqy
+碧	grd
+珀	grg
+瑰	grq
+玎	gsh
+亍	gsj
+珂	gsk
+琳	gss
+瓒	gtf
+珩	gtg
+珞	gtk
+璁	gtl
+玫	gty
+夹	gud
+璋	guj
+瑙	gvt
+玳	gwa
+瑜	gwg
+玑	gwn
+兲	gwu
+玢	gwv
+玲	gwy
+纛	gxh
+素	gxi
+毒	gxu
+夷	gxw
+琉	gyc
+斑	gyg
+玊	gyi
+琼	gyk
+璃	gyr
+班	gyt
+琅	gyv
+玟	gyy
+虐	haa
+虏	hae
+瞒	hag
+虞	hak
+瞄	hal
+虚	hao
+眍	har
+虍	hav
+虎	haw
+虔	hay
+眲	hbg
+齒	hbj
+颇	hcd
+眙	hck
+眸	hct
+攴	hcu
+睃	hcw
+睚	hdf
+辈	hdh
+眀	heg
+瞍	heh
+瞬	hep
+睨	heq
+睬	hes
+䀐	het
+瞌	hfc
+眭	hff
+盰	hfh
+睹	hft
+睦	hfw
+盹	hgb
+丄	hgd
+盱	hgf
+卡	hgh
+叔	hgi
+忐	hgn
+睐	hgo
+睫	hgv
+频	hhd
+䀠	hhg
+目	hhh
+丨	hhl
+步	hhr
+歨	hhu
+瞿	hhw
+眦	hhx
+卜	hhy
+瞠	hip
+眇	hit
+卓	hjf
+桌	hjs
+战	hka
+觇	hkm
+乩	hkn
+点	hko
+盀	hlf
+鹾	hlr
+卣	hmn
+眠	hna
+瞰	hnb
+鼎	hnd
+凹	hnm
+鸬	hnq
+瞩	hnt
+瞵	hoq
+㢟	hpd
+睿	hpg
+瞑	hpj
+眈	hpq
+見	hqb
+粲	hqc
+瞻	hqd
+眺	hqi
+眵	hqq
+歺	hqu
+睁	hqv
+盺	hrh
+睥	hrt
+瞟	hsf
+瞅	hto
+眨	htp
+睇	hux
+龄	hwb
+瞪	hwg
+盼	hwv
+瞧	hwy
+砦	hxd
+些	hxf
+赀	hxm
+觜	hxq
+柴	hxs
+雌	hxw
+紫	hxx
+訾	hxy
+眆	hyt
+盿	hyy
+湛	iad
+泔	iaf
+满	iag
+漠	iaj
+灌	iak
+潢	iam
+汇	ian
+涝	iap
+鸿	iaq
+沤	iar
+柒	ias
+浇	iat
+沏	iav
+洪	iaw
+㳀	iay
+滠	ibc
+泐	ibe
+洱	ibg
+涵	ibi
+凼	ibk
+氾	ibn
+滁	ibw
+汲	iby
+泾	ica
+渗	icd
+涌	ice
+泽	icg
+治	ick
+滩	icw
+汊	icy
+湖	ide
+涯	idf
+沽	idg
+沣	idh
+尜	idi
+淹	idj
+湎	idm
+源	idr
+涛	idt
+潦	idu
+溱	idw
+泷	idx
+汰	idy
+浮	ieb
+淝	iec
+滔	iee
+㳫	ief
+沮	ieg
+溲	ieh
+削	iej
+逍	iep
+淫	iet
+溪	iex
+灞	ifa
+溘	ifc
+濡	ifd
+尘	iff
+汢	ifg
+汗	ifh
+潮	ifj
+洁	ifk
+污	ifn
+渤	ifp
+沅	ifq
+渚	ift
+潜	ifw
+浅	ifx
+沌	igb
+添	igd
+清	ige
+汪	igg
+沔	igh
+洹	igj
+滞	igk
+沛	igm
+涞	igo
+耀	igq
+沫	igs
+浃	igu
+举	igw
+滤	iha
+波	ihc
+泪	ihg
+涉	ihh
+渺	ihi
+淖	ihj
+沾	ihk
+浈	ihm
+泸	ihn
+瀣	ihq
+濉	ihw
+消	iie
+淼	iii
+淌	iim
+沙	iit
+沝	iiy
+瀑	ija
+沓	ijf
+汨	ijg
+漫	ijl
+溻	ijn
+湿	ijo
+渴	ijq
+滥	ijt
+混	ijx
+浊	ijy
+涓	ike
+呇	ikf
+汌	ikh
+渑	ikj
+澡	ikk
+涡	ikm
+涸	ild
+渭	ile
+涠	ilf
+泗	ilg
+㳌	ilh
+単	ilj
+洄	ilk
+涟	ilp
+泅	ilw
+漯	ilx
+澧	ima
+湍	imd
+滑	ime
+溅	imf
+洞	img
+汕	imh
+测	imj
+尚	imk
+涔	imw
+浿	imy
+泯	ina
+潺	inb
+漏	inf
+渥	ing
+湄	inh
+涮	inm
+汜	inn
+汤	inr
+泼	int
+濯	inw
+沁	iny
+渡	ioa
+瀵	iol
+漉	ion
+㲿	iot
+濂	iou
+溏	iov
+洣	ioy
+黉	ipa
+浓	ipe
+尝	ipf
+演	ipg
+涫	iph
+泶	ipi
+溟	ipj
+党	ipk
+浑	ipl
+觉	ipm
+沈	ipq
+滨	ipr
+泞	ips
+喾	ipt
+滓	ipu
+深	ipw
+沱	ipx
+澹	iqd
+淦	iqg
+洮	iqi
+洵	iqj
+浼	iqk
+涣	iqm
+泡	iqn
+淘	iqr
+漪	iqt
+汐	iqy
+汹	irb
+淆	ird
+泊	irg
+沂	irh
+洙	iri
+汽	irn
+浙	irr
+激	iry
+漂	isf
+洒	isg
+汀	ish
+潭	isj
+淅	isr
+淋	iss
+漆	isw
+沐	isy
+洚	ita
+沲	itb
+活	itd
+劣	ite
+浩	itf
+省	ith
+潲	iti
+洛	itk
+洫	itl
+澳	itm
+泺	itn
+潘	ito
+泛	itp
+涤	its
+滗	itt
+海	itx
+汷	ity
+溯	iub
+湔	iue
+泣	iug
+涧	iuj
+涪	iuk
+溢	iuw
+滋	iux
+溉	ivc
+汝	ivg
+渌	ivi
+沼	ivk
+淄	ivl
+氿	ivn
+浸	ivp
+染	ivs
+梁	ivw
+涩	ivy
+沧	iwb
+脊	iwe
+浍	iwf
+涂	iwg
+沿	iwk
+㲹	iwn
+濮	iwo
+滏	iwr
+氼	iwu
+汾	iwv
+浴	iww
+沦	iwx
+淮	iwy
+泓	ixc
+澠	ixg
+沸	ixj
+溺	ixu
+潍	ixw
+澈	iyc
+注	iyg
+汴	iyh
+济	iyj
+淳	iyk
+澶	iyl
+沪	iyn
+湾	iyo
+漓	iyr
+洲	iyt
+滴	iyu
+浪	iyv
+液	iyw
+泫	iyx
+汶	iyy
+蟒	jad
+蚶	jaf
+虹	jag
+蚜	jah
+蜡	jaj
+蜮	jak
+蠛	jal
+蟥	jam
+蝶	jan
+蠓	jap
+晓	jat
+㫗	jbf
+虸	jbg
+蜢	jbl
+虵	jbn
+肾	jce
+坚	jcf
+蚂	jcg
+贤	jcm
+蚆	jcn
+蛑	jct
+竖	jcu
+蝴	jde
+蝰	jdf
+蛄	jdg
+蚌	jdh
+晟	jdn
+螈	jdr
+旲	jdu
+螓	jdw
+蜉	jeb
+冐	jef
+暖	jeg
+螋	jeh
+盟	jel
+暧	jep
+㫑	jet
+野	jfc
+里	jfd
+蛙	jff
+旰	jfh
+昧	jfi
+早	jfj
+蟛	jfk
+蝻	jfm
+暑	jft
+蚨	jfw
+䖞	jfy
+蛭	jgc
+昊	jgd
+晴	jge
+旦	jgf
+旺	jgg
+题	jgh
+蟪	jgj
+晤	jgk
+师	jgm
+蛱	jgu
+勖	jhe
+冒	jhf
+刂	jhh
+曱	jhk
+虫	jhn
+虲	jhy
+蛸	jie
+螳	jip
+曝	jja
+昌	jjf
+昍	jjg
+晶	jjj
+蝎	jjq
+蜾	jjs
+䖵	jjy
+蜈	jkg
+蜗	jkm
+曼	jlc
+蛊	jlf
+蝈	jlg
+蛼	jlh
+蛔	jlk
+螺	jlx
+蛐	jma
+映	jmd
+蜩	jmf
+蚰	jmg
+愚	jmh
+旵	jmj
+蚬	jmq
+蚋	jmw
+蛽	jmy
+蛡	jng
+暇	jnh
+虬	jnn
+遢	jnp
+曜	jnw
+昵	jnx
+旷	jot
+炅	jou
+蝼	jov
+炚	joy
+暄	jpg
+螟	jpj
+晖	jpl
+蜿	jpq
+晏	jpv
+蛇	jpx
+昂	jqb
+蟾	jqd
+晁	jqi
+冕	jqk
+易	jqr
+昴	jqt
+昀	jqu
+歇	jqw
+蚯	jrg
+昕	jrh
+蛛	jri
+蜱	jrt
+颗	jsd
+螵	jsf
+晒	jsg
+虰	jsh
+蚵	jsk
+夥	jsq
+晰	jsr
+杲	jsu
+蚞	jsy
+蜂	jtd
+蜓	jtf
+星	jtg
+蜊	jtj
+晌	jtm
+虼	jtn
+蟠	jto
+蛾	jtr
+蝌	jtu
+晦	jtx
+临	jty
+蜷	jud
+昱	juf
+曦	jug
+蟑	juj
+蜕	juk
+蝉	jul
+蝤	jus
+旯	jvb
+妟	jvf
+照	jvk
+旫	jvt
+蚣	jwc
+蜍	jwg
+㬰	jwi
+蚧	jwj
+虮	jwn
+晔	jwx
+晗	jwy
+㫐	jxb
+曳	jxe
+蠅	jxg
+蚓	jxh
+蚍	jxx
+蛀	jyg
+蛴	jyj
+影	jyk
+蝙	jyn
+蚁	jyr
+昉	jyt
+旻	jyu
+螂	jyv
+蛟	jyw
+蟀	jyx
+蚊	jyy
+嘶	kad
+叿	kag
+噶	kaj
+嘞	kak
+喵	kal
+咂	kam
+呓	kan
+唠	kap
+哎	kar
+哓	kat
+哄	kaw
+嚆	kay
+嗫	kbc
+咠	kbf
+吇	kbg
+叩	kbh
+咄	kbm
+吼	kbn
+戢	kbx
+吸	kby
+邑	kcb
+嗓	kcc
+嗵	kce
+吗	kcg
+吮	kcq
+唉	kct
+唆	kcw
+叹	kcy
+呃	kdb
+呖	kde
+喹	kdf
+咕	kdg
+嘎	kdh
+喱	kdj
+咴	kdo
+哒	kdp
+嘹	kdu
+嗪	kdw
+咙	kdx
+吠	kdy
+肙	kef
+咀	keg
+嗖	keh
+别	kej
+咖	kek
+嚼	kel
+嗳	kep
+鹃	keq
+叻	ket
+喷	kfa
+吱	kfc
+嚅	kfd
+哇	kff
+吐	kfg
+嗔	kfh
+味	kfi
+嘲	kfj
+嘻	kfk
+鄙	kfl
+喃	kfm
+哧	kfo
+嗦	kfp
+呒	kfq
+嗜	kft
+嚯	kfw
+吋	kfy
+吨	kgb
+吴	kgd
+哺	kge
+呈	kgf
+㕵	kgg
+吓	kgh
+哽	kgj
+嗽	kgk
+嘈	kgm
+饕	kgn
+哑	kgo
+逞	kgp
+咧	kgq
+唛	kgt
+咦	kgx
+距	kha
+蹑	khb
+踊	khc
+跨	khd
+踩	khe
+践	khf
+贵	khg
+趾	khh
+踏	khi
+踢	khj
+躁	khk
+盅	khl
+蹦	khm
+忠	khn
+踱	kho
+踪	khp
+跑	khq
+跌	khr
+跃	kht
+足	khu
+跟	khv
+趴	khw
+嘴	khx
+卟	khy
+哨	kie
+咣	kig
+啵	kih
+唢	kim
+嗨	kit
+嘬	kjb
+哩	kjf
+呻	kjh
+唱	kjj
+喁	kjm
+黾	kjn
+喝	kjq
+骂	kkc
+器	kkd
+鄂	kkf
+吅	kkg
+串	kkh
+品	kkk
+鼍	kkl
+咒	kkw
+咽	kld
+喟	kle
+嘿	klf
+呬	klg
+呷	klh
+嗣	kma
+郧	kmb
+喘	kmd
+勋	kme
+啁	kmf
+吊	kmh
+嘤	kmm
+哕	kmq
+呐	kmw
+呗	kmy
+哪	kng
+噼	knk
+唰	knm
+嘱	knt
+呢	knx
+吣	kny
+噗	kog
+啖	koo
+喽	kov
+咪	koy
+噻	kpa
+哝	kpe
+啶	kpg
+嘧	kpn
+咛	kps
+喀	kpt
+嚓	kpw
+噜	kqg
+唤	kqm
+呜	kqn
+哆	kqq
+吻	kqr
+吹	kqw
+鸣	kqy
+唣	kra
+呱	krc
+唏	krd
+哌	kre
+㕷	krg
+史	kri
+啪	krr
+啤	krt
+啦	kru
+嘌	ksf
+哂	ksg
+叮	ksh
+喳	ksj
+呵	ksk
+噤	kss
+㕲	ksy
+噬	kta
+唾	ktf
+咱	kth
+咯	ktk
+响	ktm
+啾	kto
+哦	ktr
+呼	ktu
+呚	kty
+嗍	kub
+咩	kug
+吖	kuh
+噫	kuj
+噌	kul
+唼	kuv
+嗌	kuw
+唧	kvc
+哏	kve
+㕤	kvn
+叧	kvr
+叨	kvt
+呛	kwb
+嗡	kwc
+啥	kwf
+哈	kwg
+叽	kwn
+嗲	kwr
+咻	kws
+吩	kwv
+唑	kww
+哗	kwx
+叭	kwy
+呦	kxe
+喙	kxg
+吲	kxh
+叱	kxn
+哔	kxx
+吆	kxy
+唷	kyc
+唁	kyg
+哜	kyj
+嚷	kyk
+咳	kyn
+嗾	kyt
+啼	kyu
+啷	kyv
+吭	kyw
+呅	kyy
+羁	lak
+囝	lbd
+辄	lbn
+墼	lbw
+轰	lcc
+囜	lci
+轭	ldb
+固	ldd
+囿	lde
+罟	ldf
+轱	ldg
+罘	ldh
+罨	ldj
+恩	ldn
+畸	lds
+畴	ldt
+辏	ldw
+軑	ldy
+㘞	lee
+胃	lef
+䢁	leg
+㽖	let
+嬲	lev
+罢	lfc
+畦	lff
+轩	lfh
+団	lfi
+䍐	lfj
+辕	lfk
+罱	lfm
+转	lfn
+黑	lfo
+园	lfq
+署	lft
+圉	lfu
+轼	lga
+囤	lgb
+轾	lgc
+囯	lgd
+辅	lge
+軖	lgg
+罡	lgh
+畀	lgj
+辐	lgk
+辆	lgm
+罪	lhd
+罩	lhj
+㐃	lhk
+甲	lhn
+囦	lii
+眔	liu
+辑	lkb
+軎	lkf
+甽	lkh
+圆	lkm
+轵	lkw
+畕	llf
+圜	llg
+䡛	llh
+㘡	llk
+軕	lmh
+辋	lmu
+辗	lna
+翈	lng
+轧	lnn
+罹	lnw
+辘	lon
+辚	loq
+䍘	lou
+辖	lpd
+畹	lpq
+蜀	lqj
+逻	lqp
+囫	lqr
+软	lqw
+鸭	lqy
+畈	lrc
+堑	lrf
+斬	lrh
+暂	lrj
+錾	lrq
+椠	lrs
+轶	lrw
+町	lsh
+甼	lsj
+轲	lsk
+䍒	lsu
+轿	ltd
+囷	lti
+略	ltk
+轹	ltn
+轷	ltu
+畋	lty
+畔	lug
+疃	luj
+罾	lul
+囡	lvd
+婁	lvf
+轺	lvk
+辎	lvl
+軌	lvn
+轫	lvy
+轸	lwe
+输	lwg
+囚	lwi
+䡄	lwn
+轮	lwx
+囹	lwy
+毗	lxx
+辙	lyc
+圁	lyd
+詈	lyf
+罚	lyj
+嵌	maf
+屸	mag
+岈	mah
+岽	mai
+冊	mak
+嵘	map
+岖	mar
+典	maw
+戝	may
+㕀	mbb
+㞨	mbg
+邖	mbh
+貤	mbn
+㞧	mbr
+屷	mbt
+岌	mby
+岜	mcb
+峄	mcg
+禸	mci
+贻	mck
+贿	mde
+岩	mdf
+岵	mdg
+酆	mdh
+崦	mdj
+盎	mdl
+颛	mdm
+炭	mdo
+鸯	mdq
+屵	mdr
+崎	mds
+髓	med
+崩	mee
+胄	mef
+岄	meg
+髁	mej
+髑	mel
+髅	meo
+髋	mep
+鹘	meq
+屴	mer
+骼	met
+骰	mew
+骸	mey
+岐	mfc
+冉	mfd
+峙	mff
+赋	mfh
+雕	mfk
+赎	mfn
+财	mft
+贱	mfx
+岍	mga
+赙	mge
+赇	mgi
+屿	mgn
+崃	mgo
+帱	mhd
+帏	mhf
+幅	mhg
+帖	mhh
+帽	mhj
+巾	mhk
+帼	mhl
+冂	mhn
+幞	mho
+帕	mhr
+帐	mht
+幢	mhu
+帆	mhw
+汖	miu
+嵴	miw
+㞱	mjf
+赐	mjq
+岿	mjv
+冋	mkd
+迥	mkp
+贶	mkq
+崮	mld
+岬	mlh
+崽	mln
+峀	mmf
+册	mmg
+屾	mmh
+岀	mmj
+岘	mmq
+岗	mmr
+婴	mmv
+賏	mmy
+岷	mna
+崛	mnb
+嵋	mnh
+剀	mnj
+觊	mnm
+屺	mnn
+囘	mnv
+凯	mnw
+赆	mny
+赃	mof
+赕	moo
+嶙	moq
+嵝	mov
+廸	mpd
+崇	mpf
+贮	mpg
+䢙	mpi
+辿	mpk
+㞫	mpu
+崆	mpw
+购	mqc
+赡	mqd
+崟	mqf
+崯	mqg
+峋	mqj
+岣	mqk
+峁	mqt
+岁	mqu
+峥	mqv
+贩	mrc
+崤	mrd
+岶	mrg
+岓	mrh
+冈	mri
+嵬	mrq
+网	mrr
+岢	msk
+崾	msv
+账	mta
+峰	mtd
+赂	mtk
+屹	mtn
+贬	mtp
+峨	mtr
+嵊	mtu
+巍	mtv
+岦	muf
+嵯	mug
+嶂	muj
+赔	muk
+赚	muv
+嵫	mux
+罔	muy
+屶	mvr
+赊	mwf
+嶝	mwg
+岚	mwr
+㞤	mwu
+肉	mww
+岭	mwy
+嶷	mxt
+㟂	mxy
+彤	mye
+訔	myf
+嵩	myk
+赅	myn
+㞵	myu
+㞶	myy
+羾	nag
+异	naj
+懵	nal
+屉	nan
+怄	nar
+懂	nat
+殿	naw
+慌	nay
+孱	nbb
+慑	nbc
+㞌	nbd
+邔	nbh
+屈	nbm
+忚	nbn
+屙	nbs
+憨	nbt
+惨	ncd
+怿	ncg
+㞋	nci
+怡	nck
+㞎	ncv
+悛	ncw
+惰	nda
+恹	ndd
+怙	ndg
+怀	ndh
+剧	ndj
+怖	ndm
+忧	ndn
+恢	ndo
+忕	ndy
+忇	net
+愤	nfa
+层	nfc
+懦	nfd
+恃	nff
+慎	nfh
+慰	nfi
+卂	nfk
+迅	nfp
+怃	nfq
+屠	nft
+悻	nfu
+忖	nfy
+屋	ngc
+刁	ngd
+情	nge
+䍿	ngf
+忹	ngg
+怔	ngh
+恒	ngj
+司	ngk
+怦	ngu
+愫	ngx
+眉	nhd
+胥	nhe
+丑	nhf
+疋	nhi
+蛋	nhj
+丩	nhk
+鹛	nhq
+惧	nhw
+疏	nhy
+屑	nie
+恍	nig
+氹	nii
+惝	nim
+犀	nit
+悭	njc
+悍	njf
+怛	njg
+愠	njl
+惕	njq
+惺	njt
+憬	njy
+悒	nkc
+吢	nkf
+忡	nkh
+愕	nkk
+壁	nku
+翼	nla
+乪	nld
+怬	nlg
+悃	nls
+愣	nly
+惴	nmd
+惆	nmf
+恫	nmg
+刷	nmh
+屃	nmi
+恻	nmj
+恺	nmn
+惘	nmu
+巽	nna
+己	nng
+书	nnh
+局	nnk
+乙	nnl
+忆	nnn
+忌	nnu
+乜	nnv
+快	nnw
+怩	nnx
+羽	nny
+惦	noh
+屎	noi
+慷	nov
+迉	npe
+恽	npl
+惋	npq
+惍	nqg
+恂	nqj
+惚	nqr
+習	nrf
+惶	nrg
+忻	nrh
+忾	nrn
+愧	nrq
+恓	nsg
+忊	nsh
+杘	nsi
+憷	nss
+怵	nsy
+怅	nta
+悸	ntb
+恬	ntd
+尾	ntf
+性	ntg
+屣	nth
+虱	ntj
+属	ntk
+恤	ntl
+懊	ntm
+愀	nto
+履	ntt
+悔	ntx
+改	nty
+屏	nua
+买	nud
+翌	nuf
+翋	nug
+飞	nui
+憧	nuj
+悦	nuk
+憎	nul
+慊	nuv
+悌	nux
+悯	nuy
+慨	nvc
+妀	nvg
+怊	nvk
+忉	nvt
+尻	nvv
+怆	nwb
+忪	nwc
+戮	nwe
+恰	nwg
+乆	nwi
+凥	nwv
+怜	nwy
+憴	nxg
+怫	nxj
+尼	nxv
+屁	nxx
+忭	nyh
+尺	nyi
+昼	nyj
+惊	nyk
+懔	nyl
+忙	nyn
+迟	nyp
+恼	nyr
+㤃	nyt
+尽	nyu
+翠	nyw
+忟	nyy
+煤	oaf
+灴	oag
+㡲	oai
+灷	oaj
+廑	oak
+席	oam
+炼	oan
+遮	oao
+烧	oat
+粪	oaw
+邝	obh
+灺	obn
+鬯	obx
+烃	oca
+糁	ocd
+広	oci
+粑	ocn
+糊	ode
+炻	odg
+庆	odi
+庵	odj
+烦	odm
+燎	odu
+庞	odx
+爝	oel
+庾	oew
+庋	ofc
+糯	ofd
+灶	ofg
+籵	ofh
+炜	ofn
+庑	ofq
+烤	oft
+籿	ofy
+炖	ogb
+精	oge
+粳	ogj
+焐	ogk
+糟	ogm
+廒	ogq
+凿	ogu
+焯	ohj
+粘	ohk
+炒	oit
+爆	oja
+焊	ojf
+灲	ojh
+熳	ojl
+煜	oju
+炽	okw
+畨	olf
+畑	olg
+炠	olh
+库	olk
+粙	omg
+灿	omh
+炯	omk
+㐘	onb
+糈	onh
+応	oni
+鹿	onj
+熠	onr
+废	ont
+廖	onw
+烬	ony
+郯	oob
+剡	ooj
+焱	ooo
+炎	oou
+糖	oov
+炏	ooy
+烷	opf
+煊	opg
+熔	opw
+粼	oqa
+灮	oqb
+燃	oqd
+焰	oqe
+焕	oqm
+炮	oqn
+炊	oqw
+灼	oqy
+烯	ord
+粕	org
+炘	orh
+庍	ork
+庳	ort
+粞	osg
+床	osi
+庁	osk
+麻	oss
+炑	osy
+烽	otd
+糙	otf
+炸	oth
+烙	otk
+燠	otm
+烁	otn
+燔	oto
+烀	otu
+敉	oty
+烂	oud
+燧	oue
+粒	oug
+焙	ouk
+焖	oun
+廉	ouv
+糍	oux
+㶢	ovb
+庸	ove
+娄	ovf
+籹	ovg
+唐	ovh
+康	ovi
+灱	ovt
+庚	ovw
+炝	owb
+煅	owd
+腐	owf
+庂	owi
+籶	own
+庥	ows
+粉	owv
+座	oww
+烨	owx
+焓	owy
+糨	oxk
+庀	oxv
+㢇	oyd
+炷	oyg
+廓	oyk
+廪	oyl
+炉	oyn
+米	oyt
+熵	oyu
+粮	oyv
+粹	oyw
+炫	oyx
+炆	oyy
+宦	pah
+寞	paj
+赛	paw
+㝋	pbj
+㝊	pcu
+宏	pdc
+寡	pde
+宕	pdf
+割	pdh
+寄	pds
+寮	pdu
+宠	pdx
+肎	pef
+宜	peg
+宗	pfi
+完	pfq
+室	pgc
+家	pge
+宇	pgf
+宣	pgj
+富	pgk
+寅	pgm
+写	pgn
+宝	pgy
+寂	phg
+逭	phn
+㓀	phu
+㲾	piu
+幂	pjd
+寓	pjm
+宴	pjv
+冥	pjy
+郓	plb
+寰	plg
+皲	plh
+冚	pmj
+甯	pne
+寐	pnh
+蜜	pnt
+寥	pnw
+廴	pny
+冞	pou
+㝎	ppu
+宛	pqb
+鸩	pqq
+冘	pqv
+宋	psu
+宅	pta
+宪	ptf
+牢	ptg
+额	ptk
+褡	pua
+衩	puc
+褥	pud
+衫	pue
+衬	puf
+袜	pug
+被	puh
+裆	pui
+裸	puj
+裎	puk
+裢	pul
+袖	pum
+褶	pun
+裤	puo
+袍	puq
+裨	pur
+襟	pus
+袄	put
+褙	puu
+初	puv
+裕	puw
+襁	pux
+褊	puy
+宄	pvb
+案	pvs
+穿	pwa
+窿	pwb
+突	pwd
+穷	pwe
+察	pwf
+窒	pwg
+窠	pwj
+窝	pwk
+帘	pwm
+窟	pwn
+窭	pwo
+窕	pwq
+窑	pwr
+窗	pwt
+穴	pwu
+究	pwv
+容	pww
+穹	pwx
+鹤	pwy
+宆	pxb
+祺	pya
+祁	pyb
+祷	pyd
+祖	pye
+禧	pyf
+福	pyg
+祯	pyh
+神	pyj
+祝	pyk
+视	pym
+礼	pyn
+祗	pyq
+祈	pyr
+祚	pyt
+祥	pyu
+禄	pyv
+禳	pyy
+锘	qad
+钳	qaf
+釭	qag
+桀	qah
+昏	qaj
+钷	qak
+锚	qal
+钜	qan
+铹	qap
+铙	qat
+氏	qav
+镬	qaw
+邸	qay
+镊	qbc
+铒	qbg
+钌	qbh
+锰	qbl
+怨	qbn
+鸳	qbq
+锕	qbs
+釢	qbt
+铎	qcg
+勾	qci
+钯	qcn
+钗	qcy
+危	qdb
+钹	qdc
+铕	qde
+锛	qdf
+钴	qdg
+锲	qdh
+钸	qdm
+铖	qdn
+厃	qdr
+铸	qdt
+镣	qdu
+詹	qdw
+钛	qdy
+臽	qef
+钥	qeg
+角	qeh
+钐	qet
+勻	qfd
+钍	qfg
+针	qfh
+镭	qfl
+锗	qft
+鲽	qga
+钝	qgb
+鲐	qgc
+鱿	qgd
+铺	qge
+鱼	qgf
+鲠	qgg
+钙	qgh
+鲁	qgj
+鳄	qgk
+鳃	qgl
+鲷	qgm
+钺	qgn
+鳞	qgo
+鲩	qgp
+鲍	qgq
+鳇	qgr
+鳔	qgs
+稣	qgt
+鲜	qgu
+鲫	qgv
+鲋	qgw
+鲸	qgy
+铍	qhc
+䀏	qhd
+钼	qhg
+亇	qhj
+钻	qhk
+钋	qhy
+鼗	qif
+玺	qig
+兆	qii
+锁	qim
+铴	qin
+逃	qip
+钞	qit
+尔	qiu
+铛	qiv
+釥	qiy
+郇	qjb
+铿	qjc
+锂	qjf
+鈤	qjg
+钊	qjh
+镘	qjl
+龟	qjn
+锡	qjq
+锞	qjs
+锟	qjx
+鉵	qjy
+句	qkd
+象	qke
+锃	qkg
+钏	qkh
+铝	qkk
+锅	qkm
+够	qkq
+锢	qld
+钿	qlg
+钾	qlh
+锶	qln
+链	qlp
+锣	qlq
+镙	qlx
+奂	qmd
+铀	qmg
+铡	qmj
+铠	qmn
+钢	qmr
+钠	qmw
+钡	qmy
+饶	qna
+饣	qnb
+饴	qnc
+锯	qnd
+馁	qne
+饯	qnf
+乌	qng
+钮	qnh
+蚀	qnj
+馈	qnk
+钇	qnn
+馆	qnp
+饮	qnq
+饩	qnr
+馇	qns
+饰	qnt
+饼	qnu
+包	qnv
+饥	qnw
+铌	qnx
+饺	qny
+镀	qoa
+镤	qog
+匊	qoi
+镳	qon
+锬	qoo
+镰	qou
+镂	qov
+钬	qoy
+夤	qpg
+镔	qpr
+铵	qpv
+镲	qpw
+铊	qpx
+钩	qqc
+鍂	qqg
+匇	qqi
+铭	qqk
+钨	qqn
+金	qqq
+锪	qqr
+铆	qqt
+钧	qqu
+铮	qqv
+钦	qqw
+钓	qqy
+匈	qrb
+钣	qrc
+勿	qre
+铂	qrg
+釿	qrh
+匁	qri
+刎	qrj
+锦	qrm
+忽	qrn
+锨	qrq
+铩	qrs
+匆	qry
+镖	qsf
+钵	qsg
+镡	qsj
+钶	qsk
+鈢	qsy
+猎	qta
+犯	qtb
+猱	qtc
+锋	qtd
+狙	qte
+猪	qtf
+狂	qtg
+镍	qth
+独	qtj
+铬	qtk
+猥	qtl
+猾	qtm
+夕	qtn
+狄	qto
+狞	qtp
+狗	qtq
+狐	qtr
+猹	qts
+犭	qtt
+獐	qtu
+狠	qtv
+猴	qtw
+狒	qtx
+狼	qty
+锩	qud
+锌	quf
+镁	qug
+镜	quj
+锐	quk
+钔	qun
+镨	quo
+锵	quq
+铲	qut
+镒	quw
+锑	qux
+邹	qvb
+银	qve
+刍	qvf
+钕	qvg
+皱	qvh
+铷	qvk
+锱	qvl
+急	qvn
+锓	qvp
+煞	qvt
+勼	qvv
+雏	qvw
+锻	qwd
+铨	qwg
+勽	qwi
+铅	qwk
+釠	qwn
+锉	qww
+铧	qwx
+铃	qwy
+镄	qxj
+镪	qxk
+匂	qxv
+鉧	qxy
+铳	qyc
+訇	qyd
+铱	qye
+䚻	qyf
+勺	qyi
+镶	qyk
+铈	qym
+鸟	qyn
+灸	qyo
+钫	qyt
+镑	qyu
+留	qyv
+铰	qyw
+铉	qyx
+鈫	qyy
+皂	rab
+撕	rad
+撒	rae
+扛	rag
+措	raj
+描	ral
+拒	ran
+捞	rap
+抠	rar
+挠	rat
+搭	raw
+揶	rbb
+摄	rbc
+挕	rbg
+邤	rbh
+拯	rbi
+凶	rbk
+拙	rbm
+扡	rbn
+扔	rbt
+拚	rca
+掇	rcc
+掺	rcd
+捅	rce
+择	rcg
+反	rci
+抬	rck
+抒	rcn
+返	rcp
+挨	rct
+㿝	rcu
+摊	rcw
+瓜	rcy
+扼	rdb
+拔	rdc
+肴	rde
+拜	rdf
+拓	rdg
+掩	rdj
+希	rdm
+扰	rdn
+挞	rdp
+掎	rds
+撩	rdu
+捧	rdw
+拢	rdx
+捋	ref
+援	reg
+拥	reh
+授	rep
+劤	ret
+技	rfc
+持	rff
+扗	rfg
+盾	rfh
+皁	rfj
+拮	rfk
+擂	rfl
+抟	rfn
+挝	rfp
+抚	rfq
+拷	rft
+扶	rfw
+拭	rga
+邱	rgb
+丘	rgd
+搏	rge
+皇	rgf
+抂	rgg
+扌	rgh
+捂	rgk
+岳	rgm
+遑	rgp
+抹	rgs
+乒	rgt
+挟	rgu
+捷	rgv
+兵	rgw
+乓	rgy
+掳	rha
+卸	rhb
+披	rhc
+排	rhd
+看	rhf
+扯	rhg
+攫	rhh
+掉	rhj
+拈	rhk
+扑	rhy
+邾	rib
+捎	rie
+搅	rip
+抄	rit
+泉	riu
+挡	riv
+撮	rjb
+捏	rjf
+担	rjg
+刈	rjh
+揭	rjq
+揽	rjt
+拽	rjx
+揖	rkb
+挹	rkc
+拐	rke
+扣	rkg
+捉	rkh
+操	rkk
+摁	rld
+畠	rlf
+舞	rlg
+押	rlh
+捆	rls
+撂	rlt
+摞	rlx
+罐	rma
+揣	rmd
+抽	rmg
+掣	rmh
+缶	rmk
+撄	rmm
+缺	rmn
+摧	rmw
+抿	rna
+掘	rnb
+氢	rnc
+据	rnd
+握	rng
+扭	rnh
+氲	rnj
+氚	rnk
+氤	rnl
+氙	rnm
+扎	rnn
+氮	rno
+氨	rnp
+所	rnr
+拨	rnt
+氧	rnu
+氯	rnv
+氛	rnw
+氟	rnx
+拟	rny
+摭	roa
+掂	roh
+搂	rov
+迫	rpd
+皖	rpf
+揎	rpg
+挥	rpl
+摈	rpr
+拧	rps
+按	rpv
+控	rpw
+抵	rqa
+抑	rqb
+鬼	rqc
+掐	rqe
+捦	rqg
+挑	rqi
+挽	rqk
+抱	rqn
+掬	rqo
+揿	rqq
+掏	rqr
+挣	rqv
+欣	rqw
+捣	rqy
+扳	rrc
+拍	rrg
+抓	rrh
+蜇	rrj
+哲	rrk
+逝	rrp
+掀	rrq
+白	rrr
+捭	rrt
+爻	rru
+拆	rry
+弑	rsg
+刹	rsj
+杀	rsu
+托	rta
+拖	rtb
+括	rtd
+搬	rte
+插	rtf
+攥	rth
+播	rto
+斤	rtt
+乂	rty
+拼	rua
+搠	rub
+拦	rud
+抖	ruf
+搓	rug
+撞	ruj
+掊	ruk
+掸	rul
+撇	rum
+扪	run
+撙	rus
+搁	rut
+接	ruv
+抛	rve
+扫	rvg
+招	rvk
+殷	rvn
+拶	rvq
+捃	rvt
+势	rvy
+抢	rwb
+投	rwc
+拊	rwf
+拾	rwg
+迭	rwp
+㒵	rwu
+扮	rwv
+挫	rww
+抡	rwx
+扒	rwy
+皀	rxb
+拗	rxe
+掼	rxf
+掾	rxg
+拂	rxj
+㧈	rxn
+搦	rxu
+批	rxx
+拇	rxy
+撤	ryc
+拄	ryg
+斥	ryi
+挤	ryj
+搞	ryk
+擅	ryl
+掮	ryn
+邀	ryt
+摘	ryu
+抗	ryw
+摔	ryx
+抆	ryy
+械	saa
+栉	sab
+棋	sad
+柑	saf
+杠	sag
+榧	sah
+栋	sai
+槿	sak
+横	sam
+柜	san
+檬	sap
+柩	saq
+枢	sar
+桡	sat
+椰	sbb
+楹	sbc
+椭	sbd
+杍	sbg
+邒	sbh
+杝	sbn
+㭁	sbt
+极	sby
+桶	sce
+树	scf
+杩	scg
+杷	scn
+梭	scw
+杈	scy
+枥	sde
+枯	sdg
+杯	sdh
+椅	sds
+梆	sdt
+橛	sdu
+棒	sdw
+栊	sdx
+杖	sdy
+桴	seb
+桕	seg
+枷	sek
+杉	set
+鄄	sfb
+枝	sfc
+桂	sff
+杜	sfg
+杆	sfh
+票	sfi
+桔	sfk
+檑	sfl
+楠	sfm
+椟	sfn
+材	sft
+樯	sfu
+棱	sfw
+栈	sfx
+醋	sga
+酏	sgb
+酸	sgc
+酉	sgd
+酹	sge
+酵	sgf
+枉	sgg
+丁	sgh
+醒	sgj
+梧	sgk
+楝	sgl
+槽	sgm
+配	sgn
+醚	sgo
+酡	sgp
+酌	sgq
+酗	sgr
+酊	sgs
+酷	sgt
+枰	sgu
+酚	sgw
+酯	sgx
+醉	sgy
+椒	shg
+棹	shj
+桢	shm
+想	shn
+朴	shy
+梢	sie
+榉	sig
+桫	sii
+樘	sip
+杪	sit
+㭂	siy
+杳	sjf
+榻	sjn
+棵	sjs
+槛	sjt
+棍	sjx
+楫	skb
+杏	skf
+枵	skg
+杊	skh
+榀	skk
+哥	sks
+枳	skw
+㭗	slf
+柶	slg
+柙	slh
+椤	slq
+柚	smg
+杣	smh
+栅	smm
+桤	smn
+枧	smq
+枘	smw
+梖	smy
+朰	snb
+椐	snd
+栩	sng
+楣	snh
+樨	sni
+札	snn
+杺	sny
+桩	sof
+粟	sou
+楼	sov
+廼	spd
+棕	spf
+楦	spg
+棺	sph
+槟	spr
+柠	sps
+桉	spv
+榷	spw
+柁	spx
+柢	sqa
+桅	sqd
+桷	sqe
+橹	sqg
+桃	sqi
+橡	sqk
+柳	sqt
+榴	sqy
+板	src
+槔	srd
+柏	srg
+杽	srh
+株	sri
+棉	srm
+槐	srq
+攀	srr
+檄	sry
+郴	ssb
+彬	sse
+禁	ssf
+栖	ssg
+朾	ssh
+楂	ssj
+柯	ssk
+楚	ssn
+焚	sso
+梦	ssq
+森	sss
+栗	ssu
+婪	ssv
+梵	ssw
+枨	sta
+桥	std
+橇	stf
+桁	stg
+柞	sth
+榭	stm
+栎	stn
+楸	sto
+覆	stt
+䅇	stu
+梅	stx
+枚	sty
+栏	sud
+梓	suf
+槎	sug
+樟	suj
+榈	suk
+樽	sus
+梯	sux
+概	svc
+楗	svg
+棣	svi
+朹	svn
+棂	svo
+朷	svt
+枪	swb
+松	swc
+椴	swd
+桧	swf
+检	swg
+槌	swn
+枫	swr
+枞	sww
+桦	swx
+椎	swy
+椽	sxg
+朼	sxn
+枇	sxx
+栂	sxy
+梳	syc
+槠	syf
+柱	syg
+槁	syk
+檀	syl
+柿	sym
+核	syn
+述	syp
+枋	syt
+榜	syu
+榔	syv
+校	syw
+筇	tab
+箕	tad
+笁	taf
+筐	tag
+逄	tah
+升	tak
+簧	tam
+簪	taq
+䇝	tau
+乇	tav
+筑	taw
+牫	tay
+竾	tbb
+季	tbf
+秄	tbg
+䄦	tbh
+彵	tbn
+透	tbp
+䄧	tbt
+笈	tby
+径	tca
+笆	tcb
+笃	tcg
+笞	tck
+㸭	tcn
+私	tcy
+甜	tda
+舌	tdd
+䇢	tdf
+牯	tdg
+逢	tdh
+夭	tdi
+乔	tdj
+智	tdk
+岙	tdm
+乱	tdn
+适	tdp
+舐	tdq
+犄	tds
+敌	tdt
+矢	tdu
+雉	tdw
+笼	tdx
+㣕	tdy
+舡	tea
+艋	teb
+稻	tee
+租	teg
+舻	teh
+舟	tei
+笳	tek
+盘	tel
+舰	tem
+艉	ten
+舵	tep
+舶	ter
+舸	tes
+艇	tet
+艏	teu
+般	tew
+舭	tex
+航	tey
+垂	tfa
+丢	tfc
+壬	tfd
+歃	tfe
+竺	tff
+牡	tfg
+秆	tfh
+午	tfj
+千	tfk
+德	tfl
+毛	tfn
+廷	tfp
+先	tfq
+箸	tft
+乖	tfu
+笺	tfx
+笄	tga
+箐	tge
+竽	tgf
+彺	tgg
+征	tgh
+重	tgj
+牛	tgk
+熏	tgl
+策	tgm
+徕	tgo
+行	tgs
+秤	tgu
+秉	tgv
+算	tha
+彼	thc
+自	thd
+怎	thf
+片	thg
+徙	thh
+昝	thj
+咎	thk
+鼻	thl
+息	thn
+延	thp
+臬	ths
+竹	tht
+犋	thw
+稍	tie
+簿	tig
+徜	tim
+箔	tir
+尓	tiu
+香	tjf
+筛	tjg
+利	tjh
+䖝	tji
+梨	tjs
+复	tjt
+㕿	tkf
+程	tkg
+种	tkh
+稆	tkk
+禹	tkm
+积	tkw
+血	tld
+睾	tlf
+牭	tlg
+笚	tlj
+徊	tlk
+惫	tln
+粤	tlo
+箩	tlq
+囟	tlr
+衅	tlu
+稷	tlw
+身	tmd
+笛	tmf
+微	tmg
+币	tmh
+屲	tmj
+奥	tmo
+秽	tmq
+筫	tmu
+㸽	tmy
+乞	tnb
+笥	tng
+筷	tnn
+迄	tnp
+秘	tnt
+释	toc
+釆	toi
+翻	tol
+釉	tom
+愁	ton
+夈	tou
+篓	tov
+稼	tpg
+箢	tpq
+乏	tpu
+箜	tpw
+禿	tqb
+衡	tqd
+衔	tqg
+称	tqi
+徇	tqj
+笱	tqk
+移	tqq
+笏	tqr
+黎	tqt
+稳	tqv
+箍	tra
+箨	trc
+循	trf
+徨	trg
+御	trh
+穆	tri
+筘	trk
+籀	trq
+稗	trt
+秩	trw
+鹅	trx
+徼	try
+䇴	tsf
+牺	tsg
+箱	tsh
+簟	tsj
+篥	tss
+秫	tsy
+笑	ttd
+牦	ttf
+牲	ttg
+筵	tth
+篦	ttl
+秭	ttn
+禾	ttt
+牧	tty
+箭	tue
+笠	tuf
+徉	tug
+简	tuj
+税	tuk
+箪	tul
+乊	tur
+冬	tuu
+乘	tux
+委	tvf
+律	tvg
+箫	tvi
+笤	tvk
+逶	tvp
+魏	tvr
+笋	tvt
+筏	twa
+秃	twb
+役	twc
+颓	twd
+符	twf
+徐	twg
+筱	twh
+黏	twi
+篌	twn
+秂	twu
+凢	twv
+稚	twy
+龜	txd
+胤	txe
+篆	txg
+系	txi
+牝	txn
+繁	txt
+每	txu
+筚	txx
+牳	txy
+䇾	tyf
+往	tyg
+汆	tyi
+稿	tyk
+篇	tyn
+籴	tyo
+篱	tyr
+彷	tyt
+稂	tyv
+疘	uad
+疳	uaf
+瓶	uag
+冻	uai
+瘼	uaj
+阈	uak
+癀	uam
+迸	uap
+瘩	uaw
+䇅	uay
+疓	ube
+兯	ubj
+疗	ubk
+瘾	ubq
+塑	ubt
+痉	uca
+冯	ucg
+冶	uck
+疤	ucv
+瘫	ucw
+瘙	ucy
+卷	udb
+闳	udc
+闫	udd
+疬	ude
+兰	udf
+减	udg
+眷	udh
+阉	udj
+疣	udn
+送	udp
+鲞	udq
+拳	udr
+桊	uds
+关	udu
+券	udv
+凑	udw
+辫	udx
+状	udy
+閰	ued
+疽	ueg
+瘦	ueh
+剪	uej
+瘸	uek
+遂	uep
+阋	ueq
+豙	ueu
+毅	uew
+阖	ufc
+㽵	ufd
+闺	uff
+壮	ufg
+癫	ufh
+疛	ufi
+辛	ufj
+閈	ufk
+痣	ufn
+羌	ufq
+闭	uft
+养	ufw
+装	ufy
+差	uga
+羟	ugc
+闰	ugd
+靖	uge
+症	ugh
+羊	ugj
+半	ugk
+盖	ugl
+病	ugm
+羞	ugn
+羹	ugo
+冽	ugq
+叛	ugr
+羲	ugt
+善	ugu
+姜	ugv
+羚	ugw
+痍	ugx
+癍	ugy
+疲	uhc
+阒	uhd
+癯	uhh
+䇂	uhj
+丫	uhk
+疵	uhx
+閖	uii
+阔	uit
+瘠	uiw
+音	ujf
+疸	ujg
+闽	uji
+阊	ujj
+瘟	ujl
+意	ujn
+竟	ujq
+韶	ujv
+部	ukb
+咅	ukf
+瓿	ukg
+冲	ukh
+剖	ukj
+癌	ukk
+总	ukn
+况	ukq
+郸	ulb
+痼	uld
+兽	ulg
+曾	ulj
+闸	ulk
+冁	uln
+阃	uls
+瘰	ulx
+㾄	umd
+凋	umf
+弊	umi
+疝	umk
+瘿	umm
+癜	una
+阚	unb
+翊	ung
+瘕	unh
+闷	uni
+癖	unk
+䇃	unn
+疡	unr
+㽶	unv
+瘳	unw
+焛	uoi
+痰	uoo
+瘘	uov
+阍	uqa
+奖	uqd
+阎	uqe
+将	uqf
+癣	uqg
+浆	uqi
+阄	uqj
+痪	uqm
+疱	uqn
+酱	uqs
+净	uqv
+资	uqw
+瘤	uqy
+䦐	urk
+閪	usd
+瘭	usf
+尊	usg
+闲	usi
+疔	usk
+鹇	usq
+新	usr
+凇	usw
+疾	utd
+颜	ute
+冼	utf
+首	uth
+痢	utj
+阁	utk
+疙	utn
+疼	utu
+痿	utv
+阙	uub
+閚	uud
+痒	uug
+瘴	uuj
+阅	uuk
+阐	uul
+痫	uus
+痕	uve
+妾	uvf
+妆	uvg
+歉	uvo
+阀	uwa
+疮	uwb
+疫	uwc
+疹	uwe
+瘵	uwf
+痊	uwg
+闪	uwi
+疥	uwj
+益	uwl
+竌	uwn
+疯	uwr
+痤	uww
+冷	uwy
+邶	uxb
+背	uxe
+弟	uxh
+冀	uxl
+凝	uxt
+疕	uxv
+兹	uxx
+訚	uyd
+閍	uye
+冫	uyg
+闵	uyi
+凉	uyk
+凛	uyl
+闹	uym
+阂	uyn
+丷	uyt
+阆	uyv
+瘁	uyw
+痃	uyx
+妅	vag
+姬	vah
+嫫	vaj
+媾	vam
+妪	var
+娆	vat
+㜽	vbf
+㛅	vbg
+邚	vbh
+她	vbn
+婀	vbs
+奶	vbt
+既	vca
+孥	vcb
+驽	vcc
+努	vce
+妈	vcg
+始	vck
+帑	vcm
+怒	vcn
+厹	vcu
+弩	vcx
+奴	vcy
+娠	vdf
+妬	vdg
+㚑	vdu
+垦	vef
+姐	veg
+嫂	veh
+艮	vei
+恳	ven
+嫒	vep
+妓	vfc
+娃	vff
+奸	vfh
+妹	vfi
+卆	vfj
+嬉	vfk
+妩	vfq
+孀	vfs
+姥	vft
+嫱	vfu
+妍	vga
+婊	vge
+嫣	vgh
+聿	vgk
+娅	vgo
+婕	vgv
+姨	vgx
+肀	vhk
+隶	vii
+肃	vij
+逮	vip
+妙	vit
+旮	vjf
+妲	vjg
+娼	vjj
+媪	vjl
+巢	vjs
+邵	vkb
+邕	vkc
+娟	vke
+召	vkf
+娱	vkg
+娲	vkm
+恕	vkn
+迢	vkp
+絮	vkx
+甾	vlf
+㚼	vlg
+邋	vlr
+嫘	vlx
+妯	vmg
+奾	vmh
+㞪	vmj
+姗	vmm
+㛝	vmy
+㐇	vnb
+娜	vng
+婿	vnh
+妃	vnn
+娓	vnt
+㣽	vnu
+妮	vnx
+姒	vny
+嬷	vos
+㚧	vot
+辺	vpe
+婶	vpj
+帚	vpm
+婉	vpq
+嫔	vpr
+姹	vpt
+巡	vpv
+姚	vqi
+娩	vqk
+夛	vqu
+鸠	vqy
+妡	vrh
+姝	vri
+嫖	vsf
+㛉	vsg
+奵	vsh
+娇	vtd
+尹	vte
+妊	vtf
+姓	vtg
+媳	vth
+群	vtk
+媲	vtl
+姊	vtn
+娥	vtr
+姀	vty
+姘	vua
+嫜	vuj
+婵	vul
+娴	vus
+嫉	vut
+娣	vux
+㚣	vvf
+奻	vvg
+女	vvv
+刅	vwi
+妗	vwy
+妣	vxx
+訄	vyd
+娮	vyg
+刃	vyi
+婷	vyk
+嬗	vyl
+忍	vyn
+妨	vyt
+嫡	vyu
+姣	vyw
+妏	vyy
+偌	wad
+仝	waf
+仜	wag
+伢	wah
+借	waj
+儆	waq
+伛	war
+侥	wat
+供	waw
+伐	way
+戗	wba
+仓	wbb
+仔	wbg
+䢳	wbh
+创	wbj
+仍	wbt
+颂	wcd
+俑	wce
+瓮	wcg
+凤	wci
+翁	wcn
+俟	wct
+殳	wcu
+俊	wcw
+仅	wcy
+佐	wda
+侑	wde
+侉	wdf
+估	wdg
+俺	wdj
+佑	wdk
+优	wdn
+倚	wds
+僚	wdu
+段	wdw
+伏	wdy
+俘	web
+䏌	wef
+仴	weg
+伽	wek
+倪	weq
+㐱	wer
+仂	wet
+偾	wfa
+伎	wfc
+儒	wfd
+佳	wff
+仁	wfg
+什	wfh
+祭	wfi
+仐	wfj
+舍	wfk
+传	wfn
+佬	wft
+佞	wfv
+付	wfy
+倒	wgc
+癸	wgd
+傅	wge
+亼	wgf
+伍	wgg
+剑	wgi
+便	wgj
+合	wgk
+僵	wgl
+俩	wgm
+兮	wgn
+俨	wgo
+例	wgq
+余	wgs
+侠	wgu
+凪	whd
+企	whf
+佧	whg
+倬	whj
+侦	whm
+候	whn
+修	wht
+俱	whw
+仆	why
+俏	wie
+倘	wim
+傥	wip
+氽	wiu
+仦	wiy
+俚	wjf
+但	wjg
+伸	wjh
+倡	wjj
+偶	wjm
+偈	wjq
+倮	wjs
+㕣	wkf
+俣	wkg
+促	wkh
+侣	wkk
+偎	wlg
+伡	wlh
+儡	wll
+倜	wmf
+侗	wmg
+侧	wmj
+催	wmw
+倔	wnb
+倨	wnd
+伺	wng
+僻	wnk
+亿	wnn
+侯	wnt
+亾	wnv
+伲	wnx
+似	wny
+㶡	woi
+偻	wov
+俯	wow
+侎	woy
+侬	wpe
+伫	wpg
+倌	wph
+傧	wpr
+倥	wpw
+佗	wpx
+低	wqa
+仰	wqb
+儋	wqd
+釡	wqf
+您	wqi
+像	wqk
+侈	wqq
+偬	wqr
+㐴	wqy
+爷	wrb
+爸	wrc
+飕	wre
+釜	wrf
+伯	wrg
+伒	wrh
+侏	wri
+飚	wro
+爹	wrq
+斧	wrr
+俾	wrt
+父	wru
+佚	wrw
+価	wsg
+仃	wsh
+凩	wsi
+剁	wsj
+何	wsk
+僳	wso
+鸺	wsq
+傈	wss
+朵	wsu
+休	wsy
+伥	wta
+仫	wtc
+侨	wtd
+伤	wte
+任	wtf
+件	wtg
+作	wth
+俐	wtj
+傻	wtl
+几	wtn
+俄	wtr
+佟	wtu
+倭	wtv
+侮	wtx
+倦	wud
+伞	wuf
+伴	wug
+僮	wuj
+倍	wuk
+僧	wul
+们	wun
+仒	wuu
+颁	wvd
+坌	wvf
+健	wvg
+盆	wvl
+贫	wvm
+仇	wvn
+侵	wvp
+伊	wvt
+仞	wvy
+耸	wwb
+俎	wwe
+坐	wwf
+丛	wwg
+价	wwj
+谷	wwk
+仉	wwn
+仌	wwu
+份	wwv
+众	www
+伦	wwx
+伶	wwy
+仑	wxb
+倾	wxd
+华	wxf
+僶	wxg
+佛	wxj
+货	wxm
+偕	wxx
+㑄	wxy
+隽	wyb
+令	wyc
+依	wye
+储	wyf
+隹	wyg
+凡	wyi
+侪	wyj
+停	wyk
+今	wyn
+焦	wyo
+仪	wyr
+集	wys
+仿	wyt
+傍	wyu
+食	wyv
+佼	wyw
+伩	wyy
+绒	xad
+绀	xaf
+缂	xak
+练	xan
+绕	xat
+弭	xbg
+鄳	xbh
+绌	xbm
+弛	xbn
+弪	xca
+缀	xcc
+绎	xcg
+绐	xck
+弝	xcn
+绂	xdc
+毋	xdd
+绔	xdf
+缄	xdg
+弼	xdj
+缅	xdm
+绮	xds
+绑	xdt
+缭	xdu
+绷	xee
+缓	xeg
+绶	xep
+幼	xet
+绥	xev
+纭	xfc
+毌	xfd
+疆	xfg
+缜	xfh
+结	xfk
+贯	xfm
+续	xfn
+鸨	xfq
+绪	xft
+绫	xfw
+纣	xfy
+彑	xgd
+缚	xge
+弖	xgf
+绠	xgj
+缰	xgl
+绩	xgm
+彝	xgo
+彘	xgt
+绯	xhd
+䊼	xhg
+缈	xhi
+绰	xhj
+弔	xhk
+颍	xid
+绡	xie
+绱	xim
+糸	xiu
+旨	xjf
+缇	xjg
+绅	xjh
+弗	xjk
+缦	xjl
+艴	xjq
+缆	xjt
+绲	xjx
+缉	xkb
+绢	xke
+紃	xkh
+绳	xkj
+缲	xkk
+织	xkw
+缳	xlg
+缌	xln
+缧	xlx
+绸	xmf
+紬	xmg
+㢫	xmh
+缨	xmm
+纳	xmw
+缗	xna
+弓	xng
+纠	xnh
+幻	xnn
+缪	xnw
+缠	xoj
+纩	xot
+缕	xov
+粥	xox
+䋛	xoy
+综	xpf
+绽	xpg
+绾	xph
+缤	xpr
+纸	xqa
+绝	xqc
+䋮	xqg
+弥	xqi
+绚	xqj
+绉	xqv
+弧	xrc
+絈	xrg
+紤	xrh
+绵	xrm
+缥	xsf
+絤	xsg
+糽	xsh
+䊾	xsy
+绛	xta
+绣	xtb
+疑	xtd
+乡	xte
+纤	xtf
+绗	xtg
+绺	xth
+络	xtk
+匕	xtn
+绦	xts
+终	xtu
+飨	xtw
+绻	xud
+绊	xug
+弹	xul
+缣	xuv
+缢	xuw
+绨	xux
+缫	xvj
+绍	xvk
+缁	xvl
+䊵	xvn
+糿	xvt
+纫	xvy
+缎	xwd
+绘	xwf
+缏	xwg
+缒	xwn
+纷	xwv
+纵	xww
+纶	xwx
+维	xwy
+畿	xxa
+毕	xxf
+丝	xxg
+绋	xxj
+毖	xxn
+皆	xxr
+幺	xxx
+缟	xyk
+编	xyn
+缡	xyr
+纺	xyt
+缔	xyu
+绞	xyw
+弦	xyx
+纹	xyy
+诫	yaa
+诺	yad
+讧	yag
+讶	yah
+谟	yaj
+谨	yak
+谍	yan
+谮	yaq
+讴	yar
+诬	yaw
+谎	yay
+诹	ybc
+斈	ybf
+誀	ybg
+㓙	ybk
+诎	ybm
+訑	ybn
+䚮	ybt
+弃	yca
+育	yce
+译	ycg
+诒	yck
+谲	ycn
+诶	yct
+诂	ydg
+诔	ydi
+斋	ydm
+诙	ydo
+彣	yee
+诅	yeg
+裔	yem
+谣	yer
+䚲	yet
+谀	yew
+诗	yff
+讦	yfh
+讲	yfj
+诘	yfk
+谳	yfm
+读	yfn
+诸	yft
+讨	yfy
+试	yga
+诼	yge
+证	ygh
+㪯	ygj
+语	ygk
+谏	ygl
+评	ygu
+谑	yha
+诽	yhd
+訨	yhg
+卞	yhu
+讣	yhy
+诮	yie
+氷	yii
+谠	yip
+䚱	yiy
+斉	yjf
+齑	yjh
+齐	yjj
+谩	yjl
+谒	yjq
+课	yjs
+蚉	yju
+郭	ykb
+哀	yke
+吝	ykf
+误	ykg
+训	ykh
+京	yki
+襄	ykk
+高	ykm
+亮	ykp
+识	ykw
+亩	ylf
+訵	ylg
+䛅	ylh
+颤	ylk
+谡	ylw
+调	ymf
+䛆	ymg
+讪	ymh
+讷	ymw
+邙	ynb
+戾	ynd
+户	yne
+讯	ynf
+诩	yng
+盲	ynh
+永	yni
+启	ynk
+遍	ynm
+忘	ynn
+刻	ynt
+忞	ynu
+亡	ynv
+雇	ynw
+房	yny
+弈	yoa
+孪	yob
+奕	yod
+蛮	yoj
+峦	yom
+恋	yon
+谈	yoo
+迹	yop
+銮	yoq
+挛	yor
+栾	yos
+亦	you
+娈	yov
+弯	yox
+詸	yoy
+這	ypd
+䢍	ype
+诨	ypl
+诧	ypt
+诋	yqa
+诡	yqd
+谄	yqe
+谗	yqk
+诳	yqt
+诌	yqv
+离	yrb
+诟	yrg
+訢	yrh
+诛	yri
+旆	yrm
+亵	yrv
+诉	yry
+谭	ysj
+诃	ysk
+旗	yta
+施	ytb
+话	ytd
+旅	yte
+许	ytf
+诞	yth
+谢	ytm
+旋	ytn
+族	ytt
+诿	ytv
+诲	ytx
+州	yty
+谫	yue
+详	yug
+谙	yuj
+商	yum
+谱	yuo
+帝	yup
+谘	yuq
+谚	yut
+谦	yuv
+谥	yuw
+朗	yvc
+诏	yvk
+訅	yvn
+亢	ywb
+设	ywc
+颃	ywd
+诊	ywe
+谕	ywg
+褒	ywk
+讥	ywn
+交	ywr
+夜	ywt
+於	ywu
+卒	yww
+论	ywx
+认	ywy
+譝	yxg
+紊	yxi
+诣	yxj
+畜	yxl
+䚰	yxn
+雍	yxt
+玄	yxu
+谐	yxx
+文	yyg
+谅	yyk
+丶	yyl
+该	yyn
+议	yyr
+访	yyt
+谤	yyu
+谇	yyw
+言	yyy
+薀	ail
+磈	drq
+砫	dyg
+璥	gaq
+珪	gff
+璟	gjy
+琇	gtb
+哃	kmg
+懮	nde
+焗	onn
+廘	oon
+扙	rdy
+柺	ske
+稪	ttj
+偋	wnu
+⺷	ugf	300
+亂	ecm	300
+亞	gfg	300
+佈	wdm	300
+佔	whk	300
+併	wua	300
+侶	wkt	300
+個	wld	300
+僅	wak	300
+僕	wog	300
+價	wsm	300
+儘	wvh	300
+儸	wlx	300
+兇	rbq	300
+兌	wkq	300
+兩	gmh	300
+凈	uev	300
+別	kqj	300
+刪	maj	300
+剋	dqj	300
+剎	rsy	300
+剝	xgi	300
+剷	utt	300
+劑	yuh	300
+勁	gva	300
+勞	oop	300
+勣	gme	300
+吳	knd	300
+吶	kmt	300
+嗎	kco	300
+嚐	kip	300
+嚕	kqo	300
+囉	klx	300
+囌	kaq	300
+囑	kni	300
+圍	lnk	300
+塊	frq	300
+壇	fyl	300
+壓	dje	300
+壩	ffa	300
+壽	fna	300
+奧	tmt	300
+姍	vma	300
+婦	vvp	300
+婭	vgf	300
+媽	vco	300
+孫	btx	300
+學	err	300
+實	pxf	300
+寧	pnl	300
+審	pto	300
+寶	pgr	300
+尋	vak	300
+屍	ngq	300
+屬	nil	300
+峽	mdw	300
+崑	mjx	300
+崗	mmu	300
+崢	mev	300
+嵐	mwt	300
+巋	mwn	300
+幾	xxd	300
+廁	omj	300
+廄	ovc	300
+廈	odh	300
+廚	ofk	300
+廟	ofj	300
+廠	oim	300
+廱	ovk	300
+強	xcj	300
+彌	xgw	300
+彙	xgp	300
+從	tww	300
+徬	tyu	300
+徹	tyc	300
+悅	nwk	300
+慘	ncc	300
+慚	nlr	300
+憂	dep	300
+憲	pgl	300
+懞	nap	300
+懼	nhh	300
+拑	raf	300
+掙	rev	300
+採	res	300
+揀	rgl	300
+摟	rlv	300
+撈	roo	300
+撫	rrl	300
+撲	rog	300
+撻	rfu	300
+擔	rqd	300
+擬	rxt	300
+擰	rpn	300
+擺	rlc	300
+攏	rue	300
+攤	rak	300
+攬	rah	300
+昇	jta	300
+晉	gcc	300
+暢	jhj	300
+朧	eue	300
+朮	fqy	300
+東	gji	300
+柵	sma	300
+梱	sls	300
+楓	swt	300
+極	sbk	300
+樓	slv	300
+樸	sog	300
+檸	spn	300
+歲	hdg	300
+歷	dtt	300
+殘	gqa	300
+殺	rsw	300
+汙	igf	300
+況	ikq	300
+淨	iev	300
+淺	iaa	300
+渦	imn	300
+溼	igx	300
+滌	iwh	300
+滷	ihl	300
+漁	iqo	300
+漸	ilr	300
+潟	ieq	300
+濁	ilq	300
+濘	ipn	300
+濫	iah	300
+瀆	ifl	300
+烴	ogv	300
+煉	ogl	300
+煒	onk	300
+熾	ouj	300
+燈	owg	300
+燒	off	300
+燦	ohq	300
+燬	oea	300
+燭	olq	300
+燻	otg	300
+爍	orx	300
+爐	oha	300
+爭	evh	300
+爾	gwm	300
+牽	yxp	300
+玆	yxy	300
+琺	gif	300
+瑪	gco	300
+環	glg	300
+璿	ghp	300
+畝	ylq	300
+畫	vfl	300
+瘋	uwt	300
+瘧	uha	300
+癬	uqo	300
+癰	uvk	300
+發	wxw	300
+盜	iqw	300
+盞	aal	300
+眾	lww	300
+睜	hev	300
+瞞	ham	300
+瞭	hdu	300
+矇	hap	300
+矚	hni	300
+砲	dqn	300
+確	dpw	300
+碼	dco	300
+礫	drx	300
+祿	pyx	300
+稅	twk	300
+箋	taa	300
+節	tvc	300
+範	tlb	300
+簍	tlv	300
+籮	tlx	300
+糞	ola	300
+糧	ojg	300
+絲	xxi	300
+經	xgv	300
+綱	xmu	300
+緯	xnk	300
+縷	xlv	300
+繃	xme	300
+織	xuj	300
+繞	xff	300
+繡	xvf	300
+繳	xry	300
+繹	xlf	300
+續	xfl	300
+纔	xqk	300
+纜	xah	300
+罈	rms	300
+罵	lco	300
+羅	lxw	300
+聖	bkg	300
+聰	btl	300
+聽	bgf	300
+脈	ere	300
+脫	ewk	300
+脹	ede	300
+腦	evt	300
+膠	enw	300
+臘	evl	300
+舉	egn	300
+萬	ajm	300
+蔭	abw	300
+蕩	aij	300
+蕪	arl	300
+蘊	axl	300
+蘿	alx	300
+虛	haj	300
+蛻	jwk	300
+蝸	jmn	300
+螞	jco	300
+規	fwh	300
+覓	ehq	300
+親	ush	300
+誇	ydf	300
+認	yvy	300
+誠	ydn	300
+謀	yaf	300
+謅	yqb	300
+講	yam	300
+謠	yqr	300
+讀	yfl	300
+貍	ejf	300
+貓	eal	300
+貯	mps	300
+貳	afm	300
+費	xjm	300
+賤	maa	300
+質	rrm	300
+購	mam	300
+贈	mul	300
+贓	mdn	300
+贖	mfl	300
+趕	fhj	300
+躚	khs	300
+軾	laa	300
+載	flx	300
+輕	lgv	300
+迴	lkp	300
+進	wyp	300
+運	plp	300
+違	nka	300
+遠	fkw	300
+遷	sdn	300
+鄉	xty	300
+鐸	qlf	300
+鑄	qfn	300
+鑪	qha	300
+鑷	qbb	300
+門	uhn	300
+閱	uwk	300
+陜	bdw	300
+陝	bdt	300
+靜	gee	300
+韻	ujk	300
+顏	yde	300
+飛	nut	300
+飲	wyq	300
+餞	wya	300
+餵	wyl	300
+饑	wyx	300
+馮	uco	300
+駁	cor	300
+駐	coy	300
+駒	coq	300
+駛	cok	300
+駝	cop	300
+騁	com	300
+騎	cod	300
+騷	coc	300
+騾	col	300
+驃	cos	300
+驅	coa	300
+驕	cot	300
+驗	cow	300
+驟	cob	300
+驢	coh	300
+髒	mea	300
+鬧	hgg	300
+魯	qoj	300
+鮑	qoq	300
+鯇	qop	300
+鰓	qol	300
+鱈	qof	300
+鱸	qoh	300
+鳳	wdh	300
+鴆	pqw	300
+鴛	qbw	300
+鴨	lwv	300
+鵑	kew	300
+鵲	ajw	300
+齲	hbt	300
+䶹	bte	1
+龱	lri	1
+龸	ipb	1
+龹	udi	1
+鿬	dlg	1
+鿱	gcn	1
+𠀃	mgd	1
+𠀍	anv	1
+𠁡	hnv	1
+𠁣	hvd	1
+𠂁	jyi	1
+𠂈	nte	1
+𠂐	bui	1
+𠂢	reu	1
+𠂬	rcv	1
+𠃓	nre	1
+𠃔	nqv	1
+𠃙	vvb	1
+𠃠	vui	1
+𠄔	cbj	1
+𠄧	cfd	1
+𠅅	ysu	1
+𠆢	wty	1
+𠆲	wot	1
+𠇊	wey	1
+𠇚	wlj	1
+𠊄	wqg	1
+𠔀	gwi	1
+𠔅	wnr	1
+𠔿	mwi	1
+𠕌	mjd	1
+𠕒	mii	1
+𠕷	pvf	1
+𠕸	ptu	1
+𠕾	pjf	1
+𠖭	ubh	1
+𠖶	uny	1
+𠖹	ulh	1
+𠖻	uhg	1
+𠘩	xwb	1
+𠘪	wvv	1
+𠘭	cwb	1
+𠘱	wee	1
+𠘳	wmk	1
+𠙍	wji	1
+𠙵	gbk	1
+𠙶	bbk	2
+𠙸	cbk	1
+𠙼	kbk	1
+𠚈	dbk	1
+𠚉	tbk	1
+𠚍	obk	1
+𠚥	vjh	1
+𠚩	hjh	1
+𠚪	vvt	1
+𠚫	cjh	1
+𠚬	hvt	1
+𠛿	jjh	1
+𠜒	ljh	1
+𠜥	lvt	1
+𠠵	vee	1
+𠠽	oer	1
+𠠾	ecb	1
+𠡈	rer	1
+𠣍	qfk	1
+𠣎	qxi	1
+𠣜	qji	1
+𠣞	qlk	1
+𠤏	xfj	1
+𠤭	awi	1
+𠤳	add	1
+𠤻	aoi	1
+𠥇	ayd	1
+𠥼	ffk	1
+𠦜	aag	1
+𠧘	hci	1
+𠨏	cbh	1
+𠨬	dxv	1
+𠨯	dbd	1
+𠨸	dei	1
+𠨾	drk	1
+𠩕	doi	1
+𠩠	dmi	1
+𠫓	gci	1
+𠫖	cnn	1
+𠫘	cfj	1
+𠫡	csu	1
+𠬠	ucu	1
+𠬪	ecu	1
+𠬮	ncy	1
+𠭁	mcu	1
+𠮙	knn	1
+𠮚	lyi	1
+𠮞	nkd	1
+𠮠	kqb	1
+𠮢	ckf	1
+𠮣	rkf	1
+𠮥	qkf	1
+𠮨	kbt	1
+𠮰	kvb	1
+𠯆	kvg	1
+𠯐	kjg	1
+𠯛	ddf	1
+𠯣	kpu	1
+𠰅	krj	1
+𠰔	xkf	1
+𡆠	lnv	1
+𡆤	lfd	1
+𡆥	lhi	1
+𡆩	lxi	1
+𡆬	lad	1
+𡆯	lmk	1
+𡆺	lrk	1
+𡇂	loi	1
+𡇃	lcv	1
+𡇅	lye	1
+𡇍	lld	1
+𡉁	fbt	1
+𡉂	eff	1
+𡉃	fdt	1
+𡉅	fmb	1
+𡉈	rfd	1
+𡉎	fag	1
+𡉑	fdy	1
+𡉓	fvf	1
+𡉖	fxn	1
+𡉗	fbg	1
+𡉺	fiu	1
+𡉿	fsy	1
+𡊚	frg	1
+𡊠	flh	1
+𡊰	flg	1
+𡕓	tjj	1
+𡕔	bti	1
+𡕙	tef	1
+𡕟	ftu	1
+𡕣	dtu	1
+𡕥	htu	1
+𡖅	qxn	1
+𡗒	nri	1
+𡗓	dgf	1
+𡗔	dhj	1
+𡗖	bdu	1
+𡗜	due	1
+𡗮	edu	1
+𡗱	dhu	1
+𡗲	drj	1
+𡘃	dlf	1
+𡘗	dji	1
+𡘩	edi	1
+𡚧	vxn	1
+𡚩	cvf	1
+𡚪	vvd	1
+𡚫	vwn	1
+𡚳	vfg	1
+𡚴	mvf	1
+𡚻	vdy	1
+𡛏	vay	1
+𡛩	vug	1
+𡛳	vrg	1
+𡝀	vlh	1
+𡢘	vxg	1
+𡥀	bwi	1
+𡥃	bvg	1
+𡥋	hbd	1
+𡥌	bjg	1
+𡥓	bxy	1
+𡥔	lbf	1
+𡥘	xbf	1
+𡥟	sbf	1
+𡥪	byg	1
+𡦺	pbr	1
+𡦻	pbb	1
+𡧇	paf	1
+𡧟	phf	1
+𡧳	psf	1
+𡬟	tfy	1
+𡭕	giu	1
+𡭜	uiy	1
+𡭢	isu	1
+𡭨	hiu	1
+𡮆	iuf	1
+𡰧	vqv	1
+𡰨	nsk	1
+𡰩	nvd	1
+𡰭	nkv	1
+𡰮	bnr	1
+𡰱	nad	1
+𡰲	nne	1
+𡰶	njd	1
+𡱋	mnr	1
+𡳾	bnv	1
+𡴳	bmj	1
+𡴵	msh	1
+𡴷	rmj	1
+𡵃	mfj	1
+𡵄	mgj	1
+𡵅	mkj	1
+𡵇	mbf	1
+𡵏	mxu	1
+𡵖	mou	1
+𡵟	mcn	1
+𡵡	ymj	1
+𡵩	hmj	1
+𡵬	msu	1
+𡵰	miy	1
+𡵱	mrj	1
+𡵲	mty	1
+𡵼	moy	1
+𡶚	mlg	1
+𡶩	lmj	1
+𡶼	msg	1
+𡸹	mfu	1
+𡽑	mxg	1
+𡿦	eiu	1
+𡿧	gvv	1
+𡿴	dvb	1
+𢀖	caf	1
+𢀳	vnv	1
+𢀵	nnb	1
+𢆱	nxi	1
+𢆲	xer	1
+𢆶	xxy	1
+𢇘	ovd	1
+𢇚	obv	1
+𢇝	oxi	1
+𢇞	okd	1
+𢇤	oii	1
+𢇲	oti	1
+𢇶	old	1
+𢈍	ooi	1
+𢉀	ofi	1
+𢌜	rpe	1
+𢌟	npd	1
+𢌵	aaj	1
+𢌶	saj	1
+𢌿	laj	1
+𢎙	ccb	1
+𢎚	xyi	1
+𢎤	xcy	1
+𢎴	xdi	1
+𢏅	xou	1
+𢏖	nxb	1
+𢑐	ivf	1
+𢑖	vlj	1
+𢒀	bee	1
+𢖬	nxn	1
+𢖯	nwn	1
+𢖹	niy	1
+𢖻	ntu	1
+𢖿	inu	1
+𢗀	knu	1
+𢗇	nqy	1
+𢗌	ncn	1
+𢗦	snu	1
+𢗭	jnu	1
+𢘃	nxy	1
+𢘉	nlh	1
+𢘓	xnu	1
+𢘳	tnu	1
+𢘺	noy	1
+𢘻	onu	1
+𢙘	nbg	1
+𢚘	nyg	1
+𢦌	gau	1
+𢦐	nai	1
+𢦙	axi	1
+𢩦	nrk	1
+𢩫	rwn	1
+𢩭	rfy	1
+𢩸	trj	1
+𢪙	rdh	1
+𢫼	rjy	1
+𢬊	roy	1
+𢬙	nrj	1
+𢭲	rmy	1
+𣁎	yyf	1
+𣃗	yvt	1
+𣄼	gjf	1
+𣄿	jsj	1
+𣅂	jyf	1
+𣅄	jpd	1
+𣅅	jbt	1
+𣅊	jkf	1
+𣅍	ljd	1
+𣅓	jvg	1
+𣅕	jkj	1
+𣅵	jny	1
+𣅼	jlj	1
+𣌢	jiu	1
+𣍝	ted	1
+𣍞	ewy	1
+𣎜	exg	1
+𣎳	fqv	1
+𣎴	dhi	1
+𣏀	sjh	1
+𣏔	hsu	1
+𣏦	osu	1
+𣏬	sjg	1
+𣏶	siu	1
+𣏹	soy	1
+𣏾	say	1
+𣐀	syy	1
+𣐠	sey	1
+𣑺	sjy	1
+𣔯	sfy	1
+𣥃	hnn	1
+𣥅	hxb	1
+𣥍	hrj	1
+𣥏	heu	1
+𣥒	hhf	1
+𣥘	hcn	1
+𣫮	bxu	1
+𣫯	xxu	1
+𣱵	yiu	1
+𣱶	ihy	1
+𣱼	ivt	1
+𣱽	ibt	1
+𣱾	ibh	1
+𣲂	viu	1
+𣲩	icn	1
+𣲯	icb	1
+𣲱	oiu	1
+𣳠	ixy	1
+𣷌	ify	1
+𤆂	ogf	1
+𤆃	cou	1
+𤆄	bou	1
+𤆅	wou	1
+𤆇	oxn	1
+𤆈	obt	1
+𤆊	ohy	1
+𤆌	ocu	1
+𤆑	okh	1
+𤆓	oot	1
+𤆔	nou	1
+𤆗	kou	1
+𤆜	odf	1
+𤆟	oeu	1
+𤆦	ogg	1
+𤆩	oiy	1
+𤉒	oet	1
+𤓯	gii	1
+𤘭	toy	1
+𤙇	tlh	1
+𤙕	tjy	1
+𤣥	yxb	1
+𤣷	gvg	1
+𤤆	grh	1
+𤤔	gug	1
+𤤟	gdg	1
+𤤧	gmg	1
+𤥄	goy	1
+𤥒	gsg	1
+𤮺	jdd	1
+𤰖	lcy	1
+𤰘	lhy	1
+𤰙	vld	1
+𤰛	elf	1
+𤰥	lfy	1
+𤰨	lnt	1
+𤰹	loy	1
+𤱃	lsy	1
+𤱄	liy	1
+𤱗	luf	1
+𤴓	ghi	1
+𤴦	uvv	1
+𤴧	uri	1
+𤴨	uci	1
+𤴩	uhi	1
+𤴪	uwv	1
+𤴳	ubd	1
+𤵑	uei	1
+𤵖	ujd	1
+𤵝	uxi	1
+𤵥	uti	1
+𤼭	wju	1
+𤽃	rkj	1
+𤽈	rou	1
+𤽙	rmf	1
+𥃪	hfj	1
+𥃫	hcy	1
+𥃬	hbk	1
+𥃰	yhf	1
+𥃷	hfu	1
+𥃸	hbn	1
+𥃹	hkh	1
+𥃻	ihf	1
+𥃾	hfg	1
+𥃿	haf	1
+𥄃	ehf	1
+𥄐	hyu	1
+𥄢	hsy	1
+𥄣	hoy	1
+𥄧	hou	1
+𥄪	ghf	1
+𥄲	lhf	1
+𥅈	hug	1
+𥆘	hmy	1
+𥇶	hqg	1
+𥋝	hxg	1
+𥐕	dnn	1
+𥐗	dbn	1
+𥐚	dhy	1
+𥐛	dvt	1
+𥐜	dvn	1
+𥐣	dkh	1
+𥐳	dgg	1
+𥑁	dcn	1
+𥒄	doy	1
+𥝌	tsi	1
+𥝒	thy	1
+𥝘	tqu	1
+𥝙	txb	1
+𥝩	etu	1
+𥩖	uhy	1
+𥩙	ucn	1
+𥩛	uyy	1
+𥩝	urj	1
+𥫚	tmb	1
+𥫛	tcu	1
+𥫜	tru	1
+𥫠	taj	1
+𥫨	tkj	1
+𥯀	tqf	1
+𥸧	osh	1
+𥸩	ocy	1
+𥸪	owu	1
+𥸿	coi	1
+𥹢	obf	1
+𥺻	oqg	1
+𥾉	xqn	1
+𥾋	xbt	1
+𥾖	xkn	1
+𥾗	xiy	1
+𥾮	xay	1
+𥾰	xag	1
+𥿁	xgg	1
+𥿂	xny	1
+𦀺	xlh	1
+𦁀	xmy	1
+𦉫	mjk	1
+𦉰	mud	1
+𦉱	lab	1
+𦉵	lwu	1
+𦉶	lqb	1
+𦉼	ldu	1
+𦊄	lgf	1
+𦊏	lxu	1
+𦌡	lxf	1
+𦏷	dnf	1
+𦏼	ang	1
+𦏿	mnf	1
+𦐁	bng	1
+𦐇	jnf	1
+𦑕	nqf	1
+𦔯	wbf	1
+𦔰	qbf	1
+𦔱	vbd	1
+𦔸	bag	1
+𦔺	bmh	1
+𦕄	brh	1
+𦘪	exn	1
+𦘭	esh	1
+𦘯	ecy	1
+𦘱	ehy	1
+𦘹	emh	1
+𦙊	oef	1
+𦙗	egg	1
+𦙙	eiy	1
+𦙟	yef	1
+𦙦	eny	1
+𦙶	edg	2
+𦚏	uef	1
+𦚭	ejy	1
+𦚵	esg	1
+𦣻	dhf	1
+𦥖	bed	1
+𦥙	exe	1
+𦥧	epu	1
+𦥪	emf	1
+𦫺	adr	1
+𦫼	abj	1
+𦫾	abb	1
+𦫿	acu	1
+𦬀	aab	1
+𦭻	aef	1
+𧈞	jnv	1
+𧈟	aji	1
+𧈠	dju	1
+𧈡	cju	1
+𧈤	vji	1
+𧈥	jcy	1
+𧈦	bju	1
+𧈨	iju	1
+𧈬	ajy	1
+𧈰	jpi	1
+𧈶	jkh	1
+𧈷	jqy	1
+𧈸	tju	1
+𧉀	jhg	1
+𧉉	gju	1
+𧉌	pju	1
+𧉏	qju	1
+𧉓	sju	1
+𧉘	hju	1
+𧉯	jxy	1
+𧊾	ojy	1
+𧌙	fju	1
+𧟢	nsd	1
+𧥝	nyd	1
+𧥞	yhh	1
+𧥢	dyf	1
+𧥥	vyf	1
+𧥵	yjg	1
+𧥶	ygg	1
+𧥿	iyf	1
+𧦇	qyg	1
+𧦗	eyg	1
+𧦥	xyf	1
+𧧍	ysg	1
+𧧾	ymy	1
+𧲥	ejg	1
+𧲧	ecn	1
+𧳒	emy	1
+𧴤	mhy	1
+𧴥	emu	1
+𧴨	ymu	1
+𧴪	imu	1
+𧴫	mfy	1
+𧴱	mvg	1
+𧴲	vmu	1
+𧴴	jmu	1
+𧴽	mgg	1
+𧴿	smu	1
+𨊥	lbk	1
+𨊦	dlj	1
+𨊧	lag	1
+𨊳	lny	1
+𨊹	lcn	1
+𨊺	lhg	1
+𨋧	rlj	1
+𨌀	lbg	1
+𨑒	fpd	1
+𨑓	npv	1
+𨑕	kpd	1
+𨑚	qpi	1
+𨑠	tpk	1
+𨑯	opi	1
+𨑲	rpk	1
+𨒇	lpk	1
+𨒙	dpd	1
+𨛩	lbh	1
+𨥇	qfy	1
+𨥉	qmh	1
+𨥗	iqf	1
+𨥴	dqf	1
+𨦴	eqf	1
+𨭘	qxg	1
+𨳍	uav	1
+𨳐	uvd	1
+𨸐	bbt	1
+𨸒	bvn	1
+𨸓	bvt	1
+𨸔	bwn	1
+𨸕	bcy	1
+𨸘	bot	1
+𨸺	blh	1
+𨹁	bjy	1
+𩁷	fsj	1
+𩁸	fwb	1
+𩁺	fer	1
+𩁼	qfu	1
+𩁽	fxb	1
+𩂀	ffj	1
+𩂅	fau	1
+𩂋	frj	1
+𩂘	flj	1
+𩰊	ghh	1
+𪓒	vxf	1
+𪓢	exf	1
+𪓦	nxf	1
+𪜁	gbj	1
+𪜌	bjd	1
+𪜧	wry	1
+𪞎	mdd	1
+𪞜	urg	1
+𪟬	aed	1
+𪠲	kcu	1
+𪢲	fcy	1
+𪢴	ffg	1
+𪢻	feg	1
+𪢿	fiy	1
+𪥧	vhg	1
+𪦷	bat	1
+𪦹	byy	1
+𪧈	plf	1
+𪩣	daf	1
+𪪍	oyi	1
+𪪺	xkg	1
+𪫋	tyy	1
+𪫞	nfg	1
+𪫣	nhg	1
+𪫩	hnu	1
+𪯠	ykj	1
+𪯧	yqg	1
+𪱵	vsu	1
+𪵮	irj	1
+𪸔	ohg	1
+𪸥	obg	1
+𪸪	ong	1
+𪸭	omy	1
+𪺍	evf	1
+𪻒	gny	1
+𪽌	lyy	1
+𪽾	rmu	1
+𪿛	djy	1
+𫁰	thu	1
+𫃚	xhy	1
+𫅇	lqf	1
+𫅨	nlj	1
+𫆤	eqg	1
+𫇥	uhu	1
+𫇦	apb	1
+𫇨	akj	1
+𫊤	jxn	1
+𫊥	jfg	1
+𫊼	nju	1
+𫋆	jqg	1
+𫌳	yvg	1
+𫎒	myt	1
+𫏳	lay	1
+𫏴	lrg	1
+𫐞	hpk	1
+𫐠	spi	1
+𫑟	ybh	1
+𫔺	bdy	1
+𫕢	fxu	1
+𫜺	mlf	1
+𫝳	mxn	1
+𫟛	slj	1
+𫟧	spk	1
+𫡄	bhj	1
+𫡏	tte	1
+𫤬	wii	1
+𫥁	urh	1
+𫥴	cvv	1
+𫦤	egf	1
+𫧇	xxb	1
+𫧋	abk	1
+𫨦	chy	1
+𫩕	kot	1
+𫩖	kun	1
+𫩝	kpy	1
+𫩮	kjy	1
+𫭷	fyg	1
+𫭾	fqg	1
+𫰌	vgg	1
+𫰏	vhf	1
+𫰖	viy	1
+𫰤	voy	1
+𫰺	vfy	1
+𫰾	vqg	1
+𫲧	bqg	1
+𫲵	pff	1
+𫲽	pnu	1
+𫵔	ned	1
+𫵲	msj	1
+𫵳	mwb	1
+𫵴	mcy	1
+𫶵	cbr	1
+𫷥	ovv	1
+𫸥	xdy	1
+𫸦	xaj	1
+𫸧	xkd	1
+𫹰	nub	1
+𫻧	eay	1
+𫻪	ani	1
+𫻬	lau	1
+𬀫	yjd	1
+𬁟	jfu	1
+𬇖	ikg	1
+𬇗	ixn	1
+𬉸	okf	1
+𬍓	gsy	1
+𬎿	ulf	1
+𬏬	und	1
+𬏯	uee	1
+𬐘	nlf	1
+𬑔	leu	1
+𬑹	ddt	1
+𬑿	dty	1
+𬒂	dyt	1
+𬔬	tbr	1
+𬖏	okg	1
+𬗌	xjy	1
+𬙙	lyr	1
+𬛸	eaf	1
+𬜡	amj	1
+𬢛	yqn	1
+𬨢	upd	1
+𬩳	ebh	1
+𬮆	ubv	1
+𬹝	qxf	1
+𬹞	dxf	1
+𬹠	mxf	1
+𬺧	uqb	1
+𬺳	gvr	1
+𬻀	aar	1
+𬻂	ajk	1
+𬻿	yyi	1
+𬼃	tvv	1
+𬼘	kav	1
+𬼛	pnb	1
+𬽢	wbn	1
+𭁠	mgk	1
+𭁨	moi	1
+𭂇	uet	1
+𭂈	umh	1
+𭂌	ujy	1
+𭂬	wui	1
+𭃃	van	1
+𭃄	fvt	1
+𭅔	axv	1
+𭆧	acy	1
+𭆨	chf	1
+𭇦	ekf	1
+𭍽	fbb	1
+𭎛	fnt	1
+𭐝	tre	1
+𭑧	vhy	1
+𭑩	bvf	1
+𭑭	nvf	1
+𭓡	pcb	1
+𭕉	uiu	1
+𭕔	nmv	1
+𭕛	nji	1
+𭗺	vab	1
+𭙈	xnb	1
+𭙒	obd	1
+𭚓	epi	1
+𭚰	xnt	1
+𭜼	nmy	1
+𭠍	ate	1
+𭣣	uty	1
+𭤨	ytg	1
+𭤩	ycy	1
+𭥋	jnb	1
+𭥎	cjf	1
+𭥏	jdy	1
+𭥫	ljf	1
+𭩛	sun	1
+𭫖	sim	1
+𭭙	hwn	1
+𭭚	huu	1
+𭯇	cxu	1
+𭯶	kiu	1
+𭴇	vou	1
+𭶮	eeu	1
+𭹃	gxy	1
+𭻆	lcb	1
+𭼈	urd	1
+𭽆	rsh	1
+𭾙	hbh	1
+𭾚	hdy	1
+𭾢	hty	1
+𭾣	hpn	1
+𮄧	ufu	1
+𮇃	ovn	1
+𮇇	ojd	1
+𮓗	hfd	1
+𮓳	jun	1
+𮓴	jnt	1
+𮗹	ydy	1
+𮗼	ysy	1
+𮙥	eui	1
+𮙰	mkh	1
+𮝃	olj	1
+𮞛	fpi	1
+𮤽	bug	1
+𮦅	fub	1
+𮩴	cak	1
+𮯴	wqn	1
+𮰆	uxn	1
+𮱡	ibf	1
+𮲖	lyu	1
+𮲜	jay	1
+𮲤	jqf	1
+𮳟	oeg	1
+𮵒	ndf	1
+𮵫	tbj	1
+𮶈	vnd	1
+𮷟	tpi	1
+𮷢	qpd	1
+𰀃	gmb	1
+𰀠	hui	1
+𰀫	tnv	1
+𰀱	bbb	1
+𰁣	wxn	1
+𰂇	wmy	1
+𰃟	cwi	1
+𰃦	tmv	1
+𰃰	pmf	1
+𰄜	njh	1
+𰄦	uvr	1
+𰅤	ati	1
+𰆌	jbj	1
+𰇩	mkf	1
+𰊷	fxg	1
+𰋙	mdi	1
+𰋶	vet	1
+𰌠	bhf	1
+𰍧	hte	1
+𰍨	hyi	1
+𰍹	nlk	1
+𰎉	mxb	1
+𰎒	mrf	1
+𰏈	aay	1
+𰏯	xqb	1
+𰐾	not	1
+𰑈	cnu	1
+𰒥	aak	1
+𰓂	ray	1
+𰓇	rpy	1
+𰓉	yrj	1
+𰗒	scu	1
+𰗓	sot	1
+𰗕	qsu	1
+𰛆	tii	1
+𰛉	iun	1
+𰛋	ifu	1
+𰛙	hiy	1
+𰠗	ubg	1
+𰡭	gvn	1
+𰡯	gay	1
+𰢴	glf	1
+𰤔	rvb	1
+𰤳	clf	1
+𰥏	hkf	1
+𰦹	deg	1
+𰨜	tot	1
+𰩠	huf	1
+𰪦	ory	1
+𰪧	oah	1
+𰰝	uru	1
+𰲩	jvn	1
+𰲭	jju	1
+𰴨	cyf	1
+𰶵	hmu	1
+𰶸	pmu	1
+𰺳	xpv	1
+𰽚	qot	1
+𱀆	bdg	1
+𱍐	fkb	1
+𱎥	wrj	1
+𱏺	mad	1
+𱐀	umy	1
+𱑝	dsd	1
+𱑢	cnb	1
+𱕺	lji	1
+𱘮	dyr	1
+𱙂	vqn	1
+𱙃	vbb	1
+𱙅	vun	1
+𱛆	mbj	1
+𱛖	mlj	1
+𱝃	osd	1
+𱟪	riy	1
+𱟷	srj	1
+𱣆	sdf	1
+𱣟	sed	1
+𱤼	hsh	1
+𱰫	lyt	1
+𱱊	uuv	1
+𱲣	uhf	1
+𱳨	dun	1
+𱸳	oui	1
+𱹪	xtt	1
+𱺻	lpu	1
+𱼁	ebt	1
+𲅋	cpi	1
+𲉰	fbr	1

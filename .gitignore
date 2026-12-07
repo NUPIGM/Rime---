@@ -1,1 +1,6 @@
 /.DS_Store
+/build/
+/pinyin_simp.userdb/
+installation.yaml
+user.yaml
+/*.txt

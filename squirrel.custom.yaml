@@ -15,45 +15,73 @@
 
 patch:
   style:
-    # 选择皮肤，亮色与暗色主题
+    # ============ 主题选择 ============
+    # 亮色模式配色，须存在于下方 preset_color_schemes 中
     color_scheme: wechat
+    # 暗色模式配色，未指定则始终用 color_scheme 的配色
     color_scheme_dark: wechat_dark
 
+    # ============ 布局 ============
+    # 文字方向 + 候选排列组合出四种样式：
+    #   horizontal + linear  = 流行输入法风格（微信/搜狗，横向平铺）
+    #   horizontal + stacked = 智能ABC 风格
+    #   vertical + linear    = Rime 独有，纵向平铺
+    #   vertical + stacked   = Rime 独有，传统纵向堆叠
     text_orientation: horizontal # horizontal | vertical  文字方向
-    candidate_list_layout: stacked #linear-候选词水平排列/stacked-垂直排列（ 1.0.0 之后生效）
+    candidate_list_layout: linear #linear-候选词水平排列/stacked-垂直排列（ 1.0.0 之后生效）
+    # 候选框触屏幕边缘时是否粘住不缩回，避免来回跳动
     memorize_size: true
+    # 编码是否行内显示（编码直接出现在应用光标处，不在候选框里）
     inline_preedit: true
-    corner_radius: 10
-    hilited_corner_radius: 10
-    border_height: 0
-    border_width: 0
-    line_spacing: 5
-    spacing: 10
-    font_face: "Cascadia Code NF"
-    font_point: 14
-    label_font_face: "Cascadia Code NF"
-    label_font_point: 12
-    comment_font_face: "Cascadia Code NF"
-    comment_font_point: 12
-    shadow_size: 8
+
+    # ============ 外观细节 ============
+    corner_radius: 10 # 候选外框圆角大小
+    hilited_corner_radius: 10 # 高亮候选/高亮编码区的圆角大小
+    border_height: 0 # 候选框边缘高度，负值可收窄圆角造成的避让留白
+    border_width: 0 # 候选框边缘宽度，同上
+    line_spacing: 5 # 堆叠模式下候选词行距，可正可负
+    spacing: 10 # 编码区与候选区之间的间距（非行内模式时生效）
+    # ============ 字体 ============
+    # 候选文字字体，可填多个以逗号分隔（逐个回退），用「-」加注粗细
+    # 查可用字体名见 Wiki：鼠鬚管：如何查找合用字體之名
+    font_face: "Maple Mono NF CN" # 候选文字字体
+    font_point: 14 # 候选文字字号
+    label_font_face: "Maple Mono NF CN" # 序号字体，不设则回退到 font_face
+    label_font_point: 12 # 序号字号
+    comment_font_face: "Maple Mono NF CN" # 注释字体，不设则回退到 font_face
+    comment_font_point: 12 # 注释字号
+
+    shadow_size: 8 # 高亮候选的阴影大小，大于 0 有效
+    # 候选词格式占位符：[label] 序号 / [candidate] 候选词 / [comment] 注释
+    # 旧式 %c/%@ 写法自 Squirrel 1.0 起已弃用，建议改为 "[label]. [candidate] [comment]"
     candidate_format: "%c.%@" #设置每个候选词之间的间隔距离，%c 代表备选的数字，%@代表候选字，可以通过输入空格的形式来调整每个候选字之间的间隔距离
+    # ============ 毛玻璃与色域 ============
+    # 模糊候选框背后的内容（背景色需带透明度才看得出）
     blur: true #模糊效果
+    # 添加毛玻璃背景（需配合透明背景色）
     translucency: true #毛玻璃效果
+    # 色值所用色域：display_p3 / srgb
     color_space: display_p3 #色域
+
+  # ============ 配色方案定义 ============
+  # 颜色值：0xBBGGRR（BGR 顺序），带透明度写 0xAABBGGRR
+  # 例：RGB #D1635D → 写 0x5D63D1；50% 透明 → 0x805D63D1
 
   # 皮肤列表
   preset_color_schemes:
     wechat:
+      # name/author 仅展示用，无实际效果
       name: "微信键盘 / WeChat-keyboard" # 配色取自微信键盘
       author: zsakvo
-      back_color: 0xC8F0F0F0
-      comment_text_color: 0x999999
-      hilited_candidate_back_color: 0x75B100
-      hilited_candidate_text_color: 0xFFFFFF
+      back_color: 0xC8F0F0F0 # 候选框背景色（C8 ≈ 78% 不透明）
+      comment_text_color: 0x999999 # 候选注释文字色
+      hilited_candidate_back_color: 0x75B100 # 高亮候选（当前选中）背景色
+      hilited_candidate_text_color: 0xFFFFFF # 高亮候选文字色
       hilited_mark_color: 0xBF616A # 标签前的标记
+      # 旧版 horizontal: true 已弃用，现由 style/candidate_list_layout 控制
       horizontal: true
-      text_color: 0x424242
-      border_color: 0xFFFFFF
+      text_color: 0x424242 # 编码区文字色
+      border_color: 0xFFFFFF # 候选框边框色
       # 选中区域配色
       hilited_candidate_shadow_color: 0xDDDDDD # 阴影
       # 候选框配色
@@ -61,8 +89,8 @@ patch:
     wechat_dark:
       name: "微信键盘_深色 / WeChat-keyboard_dark" # 配色取自微信键盘
       back_color: 0xC85D5D5D #设置输入条的背景色，色值是按照 BGR 的形式 16 进制填写
-      border_color: 0x151515 #输入条边框颜色，似乎在横向模式下不起作用
-      border_color_width: 0 #输入条边框宽度
+      border_color: 0x151515 #输入条边框颜色，横向模式下可能不生效
+      border_color_width: 0 #输入条边框宽度，0 隐藏
       candidate_text_color: 0xFFFFFF #候选字颜色
       text_color: 0xFFFFFF #普通候选字的颜色，非第一候选字
       hilited_candidate_label_color: 0x151515 #第一候选字标签颜色，也就是数字 1
@@ -71,13 +99,25 @@ patch:
       # label_color: 0x888888 #普通标签的颜色(非第一候选字)，也就是候选字数字
       hilited_candidate_shadow_color: 0xDDDDDD # 阴影
 
-  # --- 特定程序定义初始状态的英文输入 ---
+  # ============ 应用专属设置 ============
+  # 按 Bundle ID 为应用设定初始状态：
+  #   ascii_mode: 初始为英文模式
+  #   ascii_punct: 使用西文标点
+  #   no_inline / inline: 禁用/强制行内编辑
+  #   vim_mode: 退出 Vim 插入模式时自动切回原输入状态
+  # 查 Bundle ID：osascript -e 'id of app "应用名"'
+  # 切换通知走系统通知中心（而非悬浮提示）
   show_notifications_via_notification_center: true
+
   app_options:
+    # Termius（终端）默认英文
     com.termius-dmg.mac: # Terminal - Mac
-      ascii_mode: true
+      - ascii_mode: true
+      - ascii_punct: true
+    # VSCode 默认西文标点
     com.microsoft.VSCode:
-      ascli_punct: true
+      - ascii_mode: true
+    # 更多示例（去掉行首 # 启用）：
 #    com.google.Chrome: # Chrome
 #      ascii_mode: true
 #    com.coderforart.MWeb3: # MWeb

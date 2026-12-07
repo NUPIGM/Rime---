@@ -1,7 +1,7 @@
 ---
-name: wubi86_user
+name: user
 version: "2019-01-20"
-last_edit_time: "2025年07月06日"
+last_edit_time: "2026年12月06日"
 dict_grouped: true # 词库管理应用识别：标记该码表为分组模式
 
 sort:

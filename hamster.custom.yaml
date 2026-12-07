@@ -10,6 +10,7 @@ general:
     - ^.*build.*$
     - ^.*SharedSupport.*$
     - ^.*[.]bin$
+    - ^[^/]*[.]txt$   # 根目录的 Rime 用户词典文本快照，不进 iOS
   # 内置文本编辑器参数: 是否自动换行
   textEditorLineWrappingEnabled: true
 

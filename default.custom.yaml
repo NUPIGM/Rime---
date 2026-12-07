@@ -7,7 +7,7 @@
 patch:
   # 菜单中可选的方案列表，可根据喜好自行调整顺序，第一位为默认方案
   schema_list:
-    - schema: wubi98_pura # 五笔
+    - schema: wubi06_pura # 五笔
     - schema: numbers # 大写数字
     # - schema: pinyin_simp # 普通拼音
 
@@ -34,12 +34,11 @@ patch:
   ascii_composer:
     good_old_caps_lock: false # true: 在保持 cap 键原有的特征， false: 点击不会切换大小写
     switch_key:
-      Caps_Lock: clear # 如果想用 cap 键切换中英文输入，就修改为上面三种的任一一种，否则用 noop
+      Caps_Lock: commit_code # 如果想用 cap 键切换中英文输入，就修改为上面三种的任一一种，否则用 noop
       Shift_L: noop # macOs 上 shift 键不区别左右，设置参数同上
       Shift_R: commit_text
       Control_L: noop
       Control_R: noop
-
 
   punctuator:
     full_shape: # 全角符号

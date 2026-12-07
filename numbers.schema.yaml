@@ -18,6 +18,8 @@ schema:
   description: 快捷输入大写数字
 
 switches:
+  # 说明：这里借用 full_shape 开关承载「壹贰叁 / 一二三」大小写数字模式切换，
+  # 不代表全角/半角。punctuator 的 half_shape 映射大写金额字，full_shape 映射小写数字字。
   - name: full_shape
     states: [壹贰叁, 一二三]
 
