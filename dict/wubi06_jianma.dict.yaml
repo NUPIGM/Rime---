@@ -1,10 +1,12 @@
 # Rime 字典：五笔 06 简码汇总（一级/二级/三级）
 # 来源：wubixinshiji.dict.yaml、wubi06_dayitong_jm.dict.yaml、wubi06_dayitong_qm.dict.yaml、wubi06_single_chars.dict.yaml
-# 规则：仅提取编码为 1~3 位的单字条目；同一汉字去重，保留简码级别最低（编码最短）者；
-#       同一编码只保留权重最高（最常用）的字；权重缺失的字回查 wubi06_single_chars 字频，仍缺失视为 0。
+# 规则：仅收录简码；三位编码若属于该字完整全码，则移入 wubi06_quanma，不在此表重复；
+#       同一编码可保留多个汉字，确保同码候选字不会因去重而丢失；排除 Unicode 私用区字符。
+# 权重：参考本地 pinyin_simp.dict.yaml 的单字词频并乘以 1000；未收录者保留原权重，
+#       原来没有权重的条目按可用词频补齐，否则赋值 1。
 ---
 name: wubi06_jianma
-version: "1.0"
+version: "1.3"
 sort: by_weight
 columns:
   - text
@@ -13,5331 +15,4318 @@ columns:
 ...
 
 
-工	a	99454797
-了	b	1477224452
-以	c	418261033
-在	d	1133790406
-有	e	976401164
-地	f	476035359
-一	g	2015124793
-上	h	783204383
-不	i	1435362894
-是	j	1632303407
-中	k	563673763
-国	l	410863159
-同	m	181109711
-民	n	103051753
-为	o	453944671
-这	p	884456705
-我	q	1603337138
-的	r	4220000000
-要	s	421242294
-和	t	427734734
-产	u	367591032
-发	v	395047607
-人	w	1002212710
-经	x	202277809
-主	y	521303258
-戒	aa
-节	ab
-芭	ac
-其	ad
-功	ae
-著	af
-七	ag
-牙	ah
-东	ai
-划	aj
-或	ak
-苗	al
-黄	am
-世	an
-蔗	ao
-劳	ap
-获	aq
-区	ar
-苛	as
-攻	at
-蒋	au
-切	av
-共	aw
-药	ax
-芳	ay
-陈	ba
-子	bb
-取	bc
-随	bd
-阴	be
-际	bf
-卫	bg
-耻	bh
-孙	bi
-阳	bj
-职	bk
-阵	bl
-出	bm
-也	bn
-耿	bo
-院	bp
-隐	bq
-孤	br
-阿	bs
-降	bt
-联	bu
-限	bv
-队	bw
-陛	bx
-及	by
-戏	ca
-邓	cb
-又	cc
-参	cd
-能	ce
-对	cf
-马	cg
-台	ck
-观	cm
-巴	cn
-允	cq
-矣	ct
-艰	cv
-难	cw
-叉	cy
-左	da
-顾	db
-友	dc
-大	dd
-胡	de
-夺	df
-三	dg
-还	dh
-耗	di
-百	dj
-右	dk
-奋	dl
-面	dm
-成	dn
-矿	do
-达	dp
-克	dq
-原	dr
-厅	ds
-故	dt
-磁	du
-碌	dv
-春	dw
-龙	dx
-太	dy
-毁	ea
-服	eb
-肥	ec
-须	ed
-月	ee
-脚	ef
-且	eg
-用	eh
-膛	ei
-胆	ej
-加	ek
-舅	el
-觅	em
-力	en
-脏	eo
-边	ep
-胸	eq
-貌	er
-采	es
-胜	et
-脱	eu
-妥	ev
-办	ew
-脂	ex
-脑	ey
-域	fa
-圾	fb
-去	fc
-城	fd
-协	fe
-土	ff
-二	fg
-起	fh
-示	fi
-进	fj
-喜	fk
-载	fl
-南	fm
-志	fn
-赤	fo
-过	fp
-无	fq
-垢	fr
-霜	fs
-才	ft
-增	fu
-雪	fv
-夫	fw
-盏	fx
-裁	fy
-开	ga
-击	gb
-到	gc
-天	gd
-表	ge
-于	gf
-五	gg
-下	gh
-求	gi
-理	gj
-事	gk
-画	gl
-现	gm
-与	gn
-来	go
-万	gq
-珠	gr
-末	gs
-麦	gt
-平	gu
-妻	gv
-珍	gw
-互	gx
-玉	gy
-虑	ha
-皮	hc
-非	hd
-肯	he
-歧	hf
-睛	hg
-止	hh
-旧	hj
-占	hk
-卤	hl
-贞	hm
-卢	hn
-眯	ho
-瞎	hp
-餐	hq
-盯	hs
-睡	ht
-瞳	hu
-眼	hv
-具	hw
-此	hx
-眩	hy
-江	ia
-池	ib
-汉	ic
-尖	id
-肖	ie
-法	if
-光	ig
-小	ih
-水	ii
-温	ij
-溃	ik
-渐	il
-油	im
-泥	in
-淡	io
-学	ip
-沟	iq
-派	ir
-河	is
-少	it
-洋	iu
-当	iv
-没	iw
-涨	ix
-流	iy
-暴	ja
-最	jb
-紧	jc
-晨	jd
-明	je
-时	jf
-量	jg
-申	jh
-晃	ji
-日	jj
-蝇	jk
-曙	jl
-遇	jm
-电	jn
-显	jo
-晕	jp
-晚	jq
-蝗	jr
-果	js
-昨	jt
-暗	ju
-归	jv
-蛤	jw
-昆	jx
-景	jy
-呀	ka
-啊	kb
-吧	kc
-顺	kd
-另	ke
-叶	kf
-号	kg
-路	kh
-吵	ki
-虽	kj
-吕	kk
-喂	kl
-员	km
-叫	kn
-嘛	ko
-喧	kp
-兄	kq
-听	kr
-呆	ks
-吃	kt
-嗟	ku
-啸	kv
-只	kw
-哟	kx
-咬	ky
-轻	lc
-因	ld
-男	le
-团	lf
-车	lg
-四	lh
-辊	lj
-回	lk
-田	ll
-轴	lm
-思	ln
-连	lp
-罗	lq
-斩	lr
-困	ls
-图	lt
-圈	lu
-轨	lv
-界	lw
-累	lx
-较	ly
-曲	ma
-邮	mb
-峻	mc
-央	md
-骨	me
-周	mf
-峡	mg
-由	mh
-峭	mi
-则	mj
-崭	ml
-山	mm
-岂	mn
-迪	mp
-见	mq
-刚	mr
-崧	ms
-败	mt
-赠	mu
-内	mw
-幽	mx
-丹	my
-展	na
-敢	nb
-怪	nc
-居	nd
-导	nf
-那	ng
-收	nh
-尿	ni
-慢	nj
-避	nk
-惭	nl
-届	nm
-已	nn
-屡	no
-忱	np
-懈	nq
-怕	nr
-必	nt
-习	nu
-恨	nv
-惟	nw
-惯	nx
-心	ny
-度	oa
-籽	ob
-序	oc
-类	od
-粗	oe
-庄	of
-业	og
-店	oh
-应	oi
-烛	oj
-燥	ok
-烟	ol
-庙	om
-断	on
-火	oo
-迷	op
-底	oq
-煌	or
-灯	os
-庭	ot
-料	ou
-数	ov
-府	ow
-庇	ox
-广	oy
-宽	pa
-字	pb
-害	pd
-农	pe
-守	pf
-定	pg
-官	ph
-宵	pi
-审	pj
-宫	pk
-军	pl
-宙	pm
-密	pn
-灾	po
-之	pp
-冤	pq
-宾	pr
-宁	ps
-客	pt
-实	pu
-安	pv
-空	pw
-它	px
-社	py
-错	qa
-迎	qb
-色	qc
-然	qd
-解	qe
-钱	qf
-印	qg
-外	qh
-销	qi
-旬	qj
-名	qk
-甸	ql
-负	qm
-饭	qn
-炙	qo
-锭	qp
-多	qq
-铁	qr
-钉	qs
-儿	qt
-匀	qu
-争	qv
-欠	qw
-锴	qx
-久	qy
-找	ra
-报	rb
-把	rc
-振	rd
-摇	re
-质	rf
-后	rg
-年	rh
-朱	ri
-提	rj
-损	rk
-摆	rl
-制	rm
-气	rn
-扩	ro
-近	rp
-换	rq
-折	rr
-打	rs
-手	rt
-拉	ru
-热	rv
-失	rw
-指	rx
-护	ry
-模	sa
-李	sb
-权	sc
-顶	sd
-棚	se
-村	sf
-本	sg
-相	sh
-档	si
-查	sj
-可	sk
-楞	sl
-贾	sm
-杨	sn
-杰	so
-枕	sp
-构	sq
-析	sr
-林	ss
-格	st
-样	su
-根	sv
-机	sw
-楷	sx
-术	sy
-长	ta
-秀	tb
-么	tc
-知	td
-务	te
-等	tf
-生	tg
-处	th
-秒	ti
-得	tj
-各	tk
-备	tl
-向	tm
-乐	tn
-秋	to
-管	tp
-物	tq
-稀	tr
-条	ts
-笔	tt
-科	tu
-很	tv
-答	tw
-第	tx
-入	ty
-并	ua
-闻	ub
-痛	uc
-头	ud
-前	ue
-斗	uf
-着	ug
-站	uh
-冰	ui
-间	uj
-问	uk
-单	ul
-端	um
-决	un
-普	uo
-次	uq
-亲	us
-道	ut
-立	uu
-兼	uv
-准	uw
-北	ux
-门	uy
-媒	va
-好	vb
-即	vc
-姑	vd
-退	ve
-寻	vf
-建	vg
-录	vi
-旭	vj
-如	vk
-姻	vl
-刀	vn
-灵	vo
-嫁	vp
-婚	vq
-婢	vr
-杂	vs
-九	vt
-嫌	vu
-妇	vv
-姆	vx
-娘	vy
-代	wa
-他	wb
-公	wc
-做	wd
-佣	we
-会	wf
-全	wg
-个	wh
-偿	wi
-介	wj
-保	wk
-佃	wl
-仙	wm
-假	wn
-伙	wo
-你	wq
-风	wr
-体	ws
-八	wt
-位	wu
-分	wv
-从	ww
-化	wx
-信	wy
-红	xa
-级	xb
-弘	xc
-顷	xd
-组	xe
-线	xf
-纯	xg
-引	xh
-纱	xi
-费	xj
-强	xk
-细	xl
-纲	xm
-纪	xn
-继	xo
-缩	xp
-约	xq
-缴	xr
-张	xt
-弱	xu
-绿	xv
-给	xw
-比	xx
-统	xy
-谋	ya
-邡	yb
-充	yc
-诚	yd
-衣	ye
-计	yf
-请	yg
-让	yh
-刘	yj
-就	yk
-谓	yl
-市	ym
-记	yn
-变	yo
-谊	yp
-询	yq
-义	yr
-订	ys
-放	yt
-说	yu
-良	yv
-六	yw
-率	yx
-方	yy
-擊	lb	300
-盡	vh	300
-縣	hi	300
-馬	co	300
-齡	hb	300
-匿	aad
-苷	aaf
-芽	aah
-苣	aan
-荛	aat
-戔	aau
-荫	abe
-茸	abf
-邛	abh
-蒸	abi
-茁	abm
-芤	abn
-艿	abr
-萨	abu
-匜	abv
-芨	aby
-茎	aca
-苔	ack
-茅	acn
-苊	adb
-蕻	adc
-戎	ade
-苦	adf
-葳	adg
-荐	adh
-藉	adi
-若	adk
-项	adm
-藏	adn
-芖	adu
-基	adw
-茂	adx
-莽	ady
-莩	aeb
-荔	aee
-苴	aeg
-茄	aek
-藐	aer
-菜	aes
-散	aet
-藤	aeu
-荽	aev
-苏	aew
-邯	afb
-芸	afc
-甘	afd
-芏	aff
-蒜	afi
-芉	afj
-薹	afk
-蕾	afl
-苇	afn
-荸	afp
-芜	afq
-某	afs
-蓍	aft
-蔷	afu
-芙	afw
-荆	aga
-匡	agd
-莆	age
-芋	agf
-廿	agh
-蕙	agj
-蔌	agk
-芾	agm
-匚	agn
-莱	ago
-葬	agq
-茉	ags
-廾	agt
-苹	agu
-萋	agv
-荑	agx
-蘧	aha
-菲	ahd
-芷	ahf
-菽	ahg
-熙	ahk
-卧	ahn
-雅	aht
-茈	ahx
-蕖	aia
-范	aib
-菹	aie
-薄	aig
-菠	aih
-莎	aii
-藻	aik
-荡	ain
-鸫	aiq
-蒎	air
-菏	ais
-落	ait
-汞	aiu
-茫	aiy
-蕞	ajb
-莫	ajd
-萌	aje
-昔	ajf
-㓚	ajh
-菖	ajj
-蔓	ajl
-葛	ajq
-蓝	ajt
-茧	aju
-郾	ajv
-葺	akb
-叵	akd
-革	akf
-勤	akg
-匮	akh
-颧	akk
-莴	akm
-燕	aku
-蔑	ald
-薯	alf
-莗	alj
-匣	alk
-葸	aln
-莲	alp
-萝	alq
-菌	alt
-匦	alv
-英	amd
-苖	amf
-茼	amg
-匝	amh
-苘	amk
-苋	amq
-贡	amu
-芮	amw
-苠	ana
-艺	anb
-巨	and
-蔚	anf
-蔬	anh
-薜	ank
-贳	anm
-蕊	ann
-芯	anu
-蓼	anw
-荩	any
-蘑	aos
-炗	aou
-薮	aov
-菪	apd
-蒙	apf
-莹	apg
-菅	aph
-荥	api
-萤	apj
-营	apk
-荤	apl
-茕	apn
-荧	apo
-莺	apq
-荣	aps
-荦	apt
-芝	apu
-蓉	apw
-萦	apx
-芪	aqa
-苑	aqb
-萏	aqe
-菳	aqf
-葡	aqg
-荀	aqj
-敬	aqk
-苞	aqn
-菊	aqo
-葱	aqr
-荻	aqt
-芕	aqu
-匹	aqv
-芡	aqw
-芍	aqy
-葩	arc
-菝	ard
-苩	arf
-瓯	arg
-茱	ari
-芹	arj
-匠	ark
-欧	arq
-萆	art
-艾	aru
-殴	arw
-茜	asf
-苯	asg
-葙	ash
-艼	asj
-菥	asr
-㭉	asu
-菘	asw
-苌	ata
-莠	atb
-医	atd
-芊	atf
-董	atg
-蓰	ath
-莉	atj
-蓖	atl
-薇	atm
-蕃	ato
-藜	atq
-莪	atr
-䒘	atu
-萎	atv
-莓	atx
-蒴	aub
-苙	auf
-薏	auj
-菩	auk
-蕲	aul
-蔽	aum
-茨	auq
-薪	aus
-蒺	aut
-蒹	auv
-蔺	auw
-艽	avb
-菇	avd
-茛	ave
-荨	avf
-萧	avi
-茹	avk
-芀	avr
-㓛	avt
-芄	avy
-苍	awb
-蓊	awc
-茯	awd
-蔡	awf
-葵	awg
-莜	awh
-芥	awj
-葆	awk
-恭	awn
-茶	aws
-荏	awt
-蓓	awu
-芬	awv
-巫	aww
-花	awx
-恐	awy
-荭	axa
-芎	axb
-荮	axf
-莼	axg
-蕴	axj
-芗	axt
-苺	axu
-荜	axx
-茺	ayc
-䓂	ayf
-苄	ayh
-弋	ayi
-蔼	ayj
-蓑	ayk
-荒	ayn
-鸢	ayq
-蓠	ayr
-蔟	ayt
-蒂	ayu
-莨	ayv
-萃	ayw
-蓄	ayx
-聀	bay
-陬	bbc
-孕	bbf
-孖	bbg
-耶	bbh
-阤	bbn
-陉	bca
-聂	bcc
-聚	bci
-盈	bcl
-娶	bcv
-隋	bda
-堕	bde
-呄	bdf
-承	bdi
-陌	bdj
-陇	bdx
-阻	beg
-阞	bet
-孺	bfd
-陡	bfh
-阱	bfj
-阮	bfq
-陵	bfw
-陆	bgb
-孒	bgd
-耳	bgh
-隔	bgk
-陋	bgm
-阢	bgq
-陕	bgu
-陂	bhc
-蚩	bhg
-陟	bhh
-屮	bhk
-鼐	bhn
-函	bib
-丞	big
-氶	bii
-隙	bij
-逊	bip
-尕	biu
-阥	biy
-陧	bjf
-刵	bjh
-隅	bjm
-隰	bjx
-亟	bkc
-叾	bkf
-聩	bkh
-陨	bkm
-勐	ble
-孟	blf
-隈	blg
-祟	bmf
-聘	bmg
-粜	bmo
-孭	bmy
-卩	bnh
-孔	bnn
-乃	bnt
-孞	bnu
-恥	bny
-阦	boy
-䢊	bpd
-辸	bpe
-辽	bpk
-耽	bpq
-聍	bps
-迆	bpv
-陀	bpx
-陷	bqe
-孢	bqn
-陶	bqr
-聊	bqt
-阪	brc
-隍	brg
-隗	brq
-陴	brt
-䧈	bsg
-耵	bsh
-朶	bsu
-聒	btd
-陲	btf
-隆	btg
-阼	bth
-孜	bty
-隧	bue
-障	buj
-聪	buk
-隘	buw
-附	bwf
-除	bwg
-阶	bwj
-聆	bwy
-乸	bxi
-孓	byi
-孩	byn
-防	byt
-颈	cad
-劲	cae
-弁	caj
-迳	cap
-巯	cay
-桑	ccc
-㕕	ccu
-双	ccy
-叁	cdd
-毵	cde
-畚	cdl
-䏍	cef
-通	ceh
-劝	cet
-熊	cex
-圣	cff
-怼	cfn
-驱	cga
-骤	cgb
-骚	cgc
-骑	cgd
-驵	cge
-骊	cgg
-骒	cgj
-驶	cgk
-骡	cgl
-骋	cgm
-骣	cgn
-驼	cgp
-驹	cgq
-驳	cgr
-骠	cgs
-骄	cgt
-骥	cgu
-验	cgw
-骗	cgy
-厼	ciu
-邰	ckb
-怠	ckn
-炱	cko
-迨	ckp
-岊	cmj
-貟	cmu
-预	cnh
-厶	cny
-欢	cqw
-鸡	cqy
-牟	ctg
-逡	cwt
-蚤	cyj
-厮	dad
-矼	dag
-砑	dah
-礴	dai
-厝	daj
-砸	dam
-碟	dan
-礞	dap
-奁	dar
-硗	dat
-砌	dav
-礤	daw
-硭	day
-耷	dbf
-矷	dbg
-䂙	dbh
-㚎	dbj
-础	dbm
-厄	dbv
-夿	dcb
-磉	dcc
-碜	dcd
-鬃	dce
-码	dcg
-厷	dcu
-肆	dcv
-雄	dcw
-套	ddc
-磊	ddd
-碱	ddg
-厦	ddh
-硕	ddm
-㚐	ddu
-厌	ddy
-郁	deb
-历	dee
-鹕	deq
-夯	der
-劯	det
-長	deu
-奔	dfa
-磕	dfc
-圧	dfd
-辱	dfe
-奎	dff
-矸	dfh
-奈	dfi
-夲	dfj
-厈	dfk
-夸	dfn
-奢	dft
-压	dfy
-研	dga
-砘	dgb
-古	dgh
-硬	dgj
-感	dgk
-礓	dgl
-碛	dgm
-厉	dgq
-厂	dgt
-砰	dgu
-威	dgv
-戌	dgx
-戛	dha
-存	dhb
-破	dhc
-慧	dhd
-甭	dhe
-歪	dhg
-丰	dhk
-艳	dhq
-夏	dht
-契	dhv
-耩	dia
-耔	dib
-耙	dic
-耨	did
-硝	die
-耕	dif
-耜	dih
-耒	dii
-耦	dij
-耧	dio
-砂	dit
-泵	diu
-耠	diw
-耪	diy
-厚	djb
-厘	djf
-碍	djg
-砷	djh
-夰	djj
-奄	djn
-碣	djq
-夻	dkf
-夼	dkj
-砗	dlh
-厍	dlk
-碘	dma
-冇	dmb
-碳	dmd
-碉	dmf
-硐	dmg
-布	dmh
-而	dmj
-贰	dmn
-砚	dmq
-页	dmu
-碾	dna
-乭	dnb
-臧	dnd
-䎁	dng
-嘏	dnh
-尴	dnj
-尥	dnq
-砀	dnr
-怘	dnu
-尢	dnv
-尬	dnw
-盛	dnx
-尤	dny
-盔	dol
-磷	doq
-灰	dou
-碇	dpg
-碗	dpq
-牵	dpt
-砣	dpx
-砥	dqa
-兢	dqd
-确	dqe
-碒	dqg
-砍	dqw
-矽	dqy
-砶	drg
-斫	drh
-愿	dri
-爽	drr
-碑	drt
-硒	dsg
-厢	dsh
-碴	dsj
-奇	dsk
-㚓	dsu
-邦	dtb
-寿	dtf
-砟	dth
-硌	dtk
-硇	dtl
-砾	dtn
-砭	dtp
-硪	dtr
-厥	dub
-㕇	dud
-辜	duf
-砬	dug
-鹩	duj
-碚	duk
-碰	duo
-冭	duu
-厩	dvc
-砼	dwa
-舂	dwe
-奏	dwg
-仄	dwi
-蠢	dwj
-矶	dwn
-砜	dwr
-秦	dwt
-雁	dww
-礁	dwy
-㔫	dxb
-砩	dxj
-䂗	dxn
-砒	dxx
-袭	dxy
-硫	dyc
-飙	dyd
-丈	dyi
-礅	dyk
-态	dyn
-磅	dyu
-碎	dyw
-戍	dyx
-砇	dyy
-肛	eag
-胨	eai
-舁	eaj
-朦	eap
-郛	ebb
-孚	ebf
-䏪	ebg
-乳	ebn
-胫	eca
-胎	eck
-肱	edc
-胯	edf
-胚	edh
-腌	edj
-腻	edm
-腠	edw
-胧	edx
-肽	edy
-脬	eeb
-勰	eee
-舀	eef
-朋	eeg
-鹏	eeq
-肋	eet
-胁	eew
-肢	efc
-肚	efg
-肝	efh
-肼	efj
-膨	efk
-腩	efm
-肟	efn
-脖	efp
-朊	efq
-豺	eft
-寽	efu
-肤	efw
-肘	efy
-肫	egb
-县	egc
-爰	egd
-助	ege
-膈	egk
-肺	egm
-雎	egw
-胰	egx
-叟	ehc
-腓	ehd
-胩	ehg
-丯	ehk
-胪	ehn
-辵	ehu
-胱	eig
-盥	eil
-刖	ejh
-腽	ejl
-腥	ejt
-驾	ekc
-肿	ekh
-臊	ekk
-贺	ekm
-迦	ekp
-架	eks
-袈	eky
-胭	eld
-舆	elg
-胛	elh
-腮	eln
-爵	elv
-腆	ema
-胴	emg
-肭	emw
-㐍	enb
-脲	eni
-劜	enn
-肠	enr
-鼠	enu
-甩	env
-膦	eoq
-臁	eou
-腑	eow
-脒	eoy
-受	epc
-爱	epd
-脓	epe
-脘	epf
-腚	epg
-腕	epq
-膑	epr
-胺	epv
-腔	epw
-胝	eqa
-兒	eqb
-脆	eqd
-朐	eqk
-胞	eqn
-舄	eqo
-肷	eqw
-豹	eqy
-胍	erc
-胉	erg
-肵	erh
-腺	eri
-遥	erm
-邈	erq
-脎	ers
-脾	ert
-彩	ese
-膘	esf
-腰	esv
-膝	esw
-䝗	esy
-胀	eta
-臼	eth
-腹	etj
-胳	etk
-貔	etl
-彡	ett
-豸	ety
-胼	eua
-腾	eud
-胖	eug
-臆	euj
-腿	eve
-肗	evg
-貂	evk
-肍	evn
-股	ewc
-胗	ewe
-脍	ewf
-脸	ewg
-臾	ewi
-肌	ewn
-貅	ews
-脞	eww
-奚	exd
-胟	exy
-脐	eyj
-膻	eyl
-脉	eyn
-肪	eyt
-膀	eyu
-胶	eyw
-臃	eyx
-堪	fad
-霰	fae
-卋	faf
-卉	faj
-霸	fak
-贲	fam
-堞	fan
-塔	faw
-邗	fbh
-壭	fbj
-凷	fbk
-却	fcb
-动	fce
-盍	fcl
-翅	fcn
-运	fcp
-魂	fcr
-埃	fct
-支	fcu
-雳	fde
-震	fdf
-坧	fdg
-坏	fdh
-埯	fdj
-需	fdm
-塬	fdr
-垅	fdx
-堋	fee
-埒	fef
-霾	fej
-霓	feq
-㔹	fet
-坛	ffc
-圭	fff
-填	ffh
-款	ffi
-恚	ffn
-堵	fft
-寺	ffu
-垤	fgc
-博	fge
-圩	fgf
-干	fgg
-十	fgh
-垣	fgj
-塥	fgk
-垭	fgo
-坪	fgu
-墟	fha
-趣	fhb
-坡	fhc
-霏	fhd
-趄	fhe
-直	fhf
-址	fhg
-赴	fhh
-趟	fhi
-坫	fhk
-盐	fhl
-武	fhn
-趋	fhq
-赵	fhr
-趱	fht
-走	fhu
-超	fhv
-真	fhw
-圤	fhy
-霄	fie
-霈	fig
-未	fii
-嫠	fit
-墚	fiv
-朝	fjf
-坦	fjg
-刊	fjh
-亓	fjj
-井	fjk
-墁	fjl
-塌	fjn
-埸	fjq
-颉	fkd
-袁	fke
-吉	fkf
-埕	fkg
-圳	fkh
-酃	fkk
-埙	fkm
-鼓	fku
-哉	fkx
-戴	fla
-雷	flf
-塄	fly
-垌	fmg
-圸	fmh
-垲	fmn
-献	fmu
-坝	fmy
-堀	fnb
-䨒	fnf
-霞	fnh
-墀	fni
-霹	fnk
-圯	fnn
-声	fnr
-卖	fnu
-亏	fnv
-块	fnw
-坭	fnx
-专	fny
-郝	fob
-赫	fof
-圹	fot
-灻	fou
-塘	fov
-勃	fpb
-垸	fpf
-壹	fpg
-辻	fpk
-毂	fpl
-壶	fpo
-壳	fpw
-索	fpx
-坻	fqa
-元	fqb
-顽	fqd
-鼋	fqk
-雹	fqn
-远	fqp
-均	fqu
-坎	fqw
-坂	frc
-圻	frh
-埤	frt
-坼	fry
-堙	fsf
-圢	fsh
-坷	fsk
-霖	fss
-雬	fsu
-栽	fsx
-教	ftb
-雾	fte
-霆	ftf
-考	ftg
-埏	fth
-者	ftj
-垧	ftm
-圪	ftn
-老	ftx
-坆	fty
-丧	fue
-幸	fuf
-垃	fug
-境	fuj
-培	fuk
-啬	ful
-霎	fuv
-垠	fve
-埭	fvi
-埽	fvp
-替	fwf
-规	fwm
-埠	fwn
-垛	fws
-赍	fww
-零	fwy
-坳	fxe
-坶	fxy
-霅	fyf
-圡	fyi
-霭	fyj
-壤	fyk
-垓	fyn
-雱	fyr
-坊	fyt
-雯	fyu
-坑	fyw
-坟	fyy
-邢	gab
-琪	gad
-形	gae
-甙	gaf
-玒	gag
-琊	gah
-弄	gaj
-瑾	gak
-瑛	gam
-式	gan
-珙	gaw
-珥	gbg
-顿	gbn
-至	gcf
-玛	gcg
-丟	gcu
-㺨	gcy
-瑚	gde
-环	gdh
-蚕	gdj
-吞	gdk
-顼	gdm
-忝	gdn
-琦	gds
-㺯	gdu
-珑	gdx
-青	gef
-瑗	geg
-甫	geh
-豕	gei
-珈	gek
-靓	gem
-逐	gep
-静	geq
-瑶	ger
-玏	get
-珐	gfc
-玕	gfh
-盂	gfl
-玮	gfn
-迂	gfp
-玩	gfq
-琶	ggc
-琢	gge
-王	ggg
-球	ggi
-瑟	ggn
-琴	ggw
-琵	ggx
-珏	ggy
-琥	gha
-玻	ghc
-正	ghd
-焉	ghg
-玷	ghk
-丐	ghn
-璨	ghq
-政	ght
-㺪	ghy
-琐	gim
-救	giy
-亘	gjg
-惠	gjh
-丌	gjk
-更	gjr
-琨	gjx
-吾	gkf
-囊	gkh
-整	gki
-卅	gkk
-副	gkl
-融	gkm
-带	gkp
-吏	gkr
-豆	gku
-玾	glh
-柬	gli
-卌	glk
-琏	glp
-遭	gma
-瑞	gmd
-再	gmf
-刺	gmi
-珊	gmm
-责	gmu
-两	gmw
-丽	gmy
-珉	gna
-㐏	gnb
-琚	gnd
-欤	gng
-瑕	gnh
-㝳	gni
-瓦	gnn
-戸	gnr
-忢	gnu
-丂	gnv
-严	god
-亚	gog
-灭	goi
-赉	gom
-琰	goo
-瑭	gov
-辷	gpd
-琮	gpf
-珲	gpl
-琬	gpq
-琛	gpw
-殛	gqb
-殆	gqc
-殂	gqe
-残	gqf
-琻	gqg
-歹	gqi
-列	gqj
-殒	gqk
-殃	gqm
-迈	gqp
-殉	gqq
-殊	gqr
-熬	gqt
-殚	gqu
-兀	gqv
-殓	gqw
-死	gqx
-玖	gqy
-碧	grd
-珀	grg
-瑰	grq
-玎	gsh
-亍	gsj
-珂	gsk
-琳	gss
-瓒	gtf
-珩	gtg
-珞	gtk
-璁	gtl
-玫	gty
-夹	gud
-璋	guj
-瑙	gvt
-玳	gwa
-瑜	gwg
-玑	gwn
-兲	gwu
-玢	gwv
-玲	gwy
-纛	gxh
-素	gxi
-毒	gxu
-夷	gxw
-琉	gyc
-斑	gyg
-玊	gyi
-琼	gyk
-璃	gyr
-班	gyt
-琅	gyv
-玟	gyy
-虐	haa
-虏	hae
-瞒	hag
-虞	hak
-瞄	hal
-虚	hao
-眍	har
-虍	hav
-虎	haw
-虔	hay
-眲	hbg
-齒	hbj
-颇	hcd
-眙	hck
-眸	hct
-攴	hcu
-睃	hcw
-睚	hdf
-辈	hdh
-眀	heg
-瞍	heh
-瞬	hep
-睨	heq
-睬	hes
-䀐	het
-瞌	hfc
-眭	hff
-盰	hfh
-睹	hft
-睦	hfw
-盹	hgb
-丄	hgd
-盱	hgf
-卡	hgh
-叔	hgi
-忐	hgn
-睐	hgo
-睫	hgv
-频	hhd
-䀠	hhg
-目	hhh
-丨	hhl
-步	hhr
-歨	hhu
-瞿	hhw
-眦	hhx
-卜	hhy
-瞠	hip
-眇	hit
-卓	hjf
-桌	hjs
-战	hka
-觇	hkm
-乩	hkn
-点	hko
-盀	hlf
-鹾	hlr
-卣	hmn
-眠	hna
-瞰	hnb
-鼎	hnd
-凹	hnm
-鸬	hnq
-瞩	hnt
-瞵	hoq
-㢟	hpd
-睿	hpg
-瞑	hpj
-眈	hpq
-見	hqb
-粲	hqc
-瞻	hqd
-眺	hqi
-眵	hqq
-歺	hqu
-睁	hqv
-盺	hrh
-睥	hrt
-瞟	hsf
-瞅	hto
-眨	htp
-睇	hux
-龄	hwb
-瞪	hwg
-盼	hwv
-瞧	hwy
-砦	hxd
-些	hxf
-赀	hxm
-觜	hxq
-柴	hxs
-雌	hxw
-紫	hxx
-訾	hxy
-眆	hyt
-盿	hyy
-湛	iad
-泔	iaf
-满	iag
-漠	iaj
-灌	iak
-潢	iam
-汇	ian
-涝	iap
-鸿	iaq
-沤	iar
-柒	ias
-浇	iat
-沏	iav
-洪	iaw
-㳀	iay
-滠	ibc
-泐	ibe
-洱	ibg
-涵	ibi
-凼	ibk
-氾	ibn
-滁	ibw
-汲	iby
-泾	ica
-渗	icd
-涌	ice
-泽	icg
-治	ick
-滩	icw
-汊	icy
-湖	ide
-涯	idf
-沽	idg
-沣	idh
-尜	idi
-淹	idj
-湎	idm
-源	idr
-涛	idt
-潦	idu
-溱	idw
-泷	idx
-汰	idy
-浮	ieb
-淝	iec
-滔	iee
-㳫	ief
-沮	ieg
-溲	ieh
-削	iej
-逍	iep
-淫	iet
-溪	iex
-灞	ifa
-溘	ifc
-濡	ifd
-尘	iff
-汢	ifg
-汗	ifh
-潮	ifj
-洁	ifk
-污	ifn
-渤	ifp
-沅	ifq
-渚	ift
-潜	ifw
-浅	ifx
-沌	igb
-添	igd
-清	ige
-汪	igg
-沔	igh
-洹	igj
-滞	igk
-沛	igm
-涞	igo
-耀	igq
-沫	igs
-浃	igu
-举	igw
-滤	iha
-波	ihc
-泪	ihg
-涉	ihh
-渺	ihi
-淖	ihj
-沾	ihk
-浈	ihm
-泸	ihn
-瀣	ihq
-濉	ihw
-消	iie
-淼	iii
-淌	iim
-沙	iit
-沝	iiy
-瀑	ija
-沓	ijf
-汨	ijg
-漫	ijl
-溻	ijn
-湿	ijo
-渴	ijq
-滥	ijt
-混	ijx
-浊	ijy
-涓	ike
-呇	ikf
-汌	ikh
-渑	ikj
-澡	ikk
-涡	ikm
-涸	ild
-渭	ile
-涠	ilf
-泗	ilg
-㳌	ilh
-単	ilj
-洄	ilk
-涟	ilp
-泅	ilw
-漯	ilx
-澧	ima
-湍	imd
-滑	ime
-溅	imf
-洞	img
-汕	imh
-测	imj
-尚	imk
-涔	imw
-浿	imy
-泯	ina
-潺	inb
-漏	inf
-渥	ing
-湄	inh
-涮	inm
-汜	inn
-汤	inr
-泼	int
-濯	inw
-沁	iny
-渡	ioa
-瀵	iol
-漉	ion
-㲿	iot
-濂	iou
-溏	iov
-洣	ioy
-黉	ipa
-浓	ipe
-尝	ipf
-演	ipg
-涫	iph
-泶	ipi
-溟	ipj
-党	ipk
-浑	ipl
-觉	ipm
-沈	ipq
-滨	ipr
-泞	ips
-喾	ipt
-滓	ipu
-深	ipw
-沱	ipx
-澹	iqd
-淦	iqg
-洮	iqi
-洵	iqj
-浼	iqk
-涣	iqm
-泡	iqn
-淘	iqr
-漪	iqt
-汐	iqy
-汹	irb
-淆	ird
-泊	irg
-沂	irh
-洙	iri
-汽	irn
-浙	irr
-激	iry
-漂	isf
-洒	isg
-汀	ish
-潭	isj
-淅	isr
-淋	iss
-漆	isw
-沐	isy
-洚	ita
-沲	itb
-活	itd
-劣	ite
-浩	itf
-省	ith
-潲	iti
-洛	itk
-洫	itl
-澳	itm
-泺	itn
-潘	ito
-泛	itp
-涤	its
-滗	itt
-海	itx
-汷	ity
-溯	iub
-湔	iue
-泣	iug
-涧	iuj
-涪	iuk
-溢	iuw
-滋	iux
-溉	ivc
-汝	ivg
-渌	ivi
-沼	ivk
-淄	ivl
-氿	ivn
-浸	ivp
-染	ivs
-梁	ivw
-涩	ivy
-沧	iwb
-脊	iwe
-浍	iwf
-涂	iwg
-沿	iwk
-㲹	iwn
-濮	iwo
-滏	iwr
-氼	iwu
-汾	iwv
-浴	iww
-沦	iwx
-淮	iwy
-泓	ixc
-澠	ixg
-沸	ixj
-溺	ixu
-潍	ixw
-澈	iyc
-注	iyg
-汴	iyh
-济	iyj
-淳	iyk
-澶	iyl
-沪	iyn
-湾	iyo
-漓	iyr
-洲	iyt
-滴	iyu
-浪	iyv
-液	iyw
-泫	iyx
-汶	iyy
-蟒	jad
-蚶	jaf
-虹	jag
-蚜	jah
-蜡	jaj
-蜮	jak
-蠛	jal
-蟥	jam
-蝶	jan
-蠓	jap
-晓	jat
-㫗	jbf
-虸	jbg
-蜢	jbl
-虵	jbn
-肾	jce
-坚	jcf
-蚂	jcg
-贤	jcm
-蚆	jcn
-蛑	jct
-竖	jcu
-蝴	jde
-蝰	jdf
-蛄	jdg
-蚌	jdh
-晟	jdn
-螈	jdr
-旲	jdu
-螓	jdw
-蜉	jeb
-冐	jef
-暖	jeg
-螋	jeh
-盟	jel
-暧	jep
-㫑	jet
-野	jfc
-里	jfd
-蛙	jff
-旰	jfh
-昧	jfi
-早	jfj
-蟛	jfk
-蝻	jfm
-暑	jft
-蚨	jfw
-䖞	jfy
-蛭	jgc
-昊	jgd
-晴	jge
-旦	jgf
-旺	jgg
-题	jgh
-蟪	jgj
-晤	jgk
-师	jgm
-蛱	jgu
-勖	jhe
-冒	jhf
-刂	jhh
-曱	jhk
-虫	jhn
-虲	jhy
-蛸	jie
-螳	jip
-曝	jja
-昌	jjf
-昍	jjg
-晶	jjj
-蝎	jjq
-蜾	jjs
-䖵	jjy
-蜈	jkg
-蜗	jkm
-曼	jlc
-蛊	jlf
-蝈	jlg
-蛼	jlh
-蛔	jlk
-螺	jlx
-蛐	jma
-映	jmd
-蜩	jmf
-蚰	jmg
-愚	jmh
-旵	jmj
-蚬	jmq
-蚋	jmw
-蛽	jmy
-蛡	jng
-暇	jnh
-虬	jnn
-遢	jnp
-曜	jnw
-昵	jnx
-旷	jot
-炅	jou
-蝼	jov
-炚	joy
-暄	jpg
-螟	jpj
-晖	jpl
-蜿	jpq
-晏	jpv
-蛇	jpx
-昂	jqb
-蟾	jqd
-晁	jqi
-冕	jqk
-易	jqr
-昴	jqt
-昀	jqu
-歇	jqw
-蚯	jrg
-昕	jrh
-蛛	jri
-蜱	jrt
-颗	jsd
-螵	jsf
-晒	jsg
-虰	jsh
-蚵	jsk
-夥	jsq
-晰	jsr
-杲	jsu
-蚞	jsy
-蜂	jtd
-蜓	jtf
-星	jtg
-蜊	jtj
-晌	jtm
-虼	jtn
-蟠	jto
-蛾	jtr
-蝌	jtu
-晦	jtx
-临	jty
-蜷	jud
-昱	juf
-曦	jug
-蟑	juj
-蜕	juk
-蝉	jul
-蝤	jus
-旯	jvb
-妟	jvf
-照	jvk
-旫	jvt
-蚣	jwc
-蜍	jwg
-㬰	jwi
-蚧	jwj
-虮	jwn
-晔	jwx
-晗	jwy
-㫐	jxb
-曳	jxe
-蠅	jxg
-蚓	jxh
-蚍	jxx
-蛀	jyg
-蛴	jyj
-影	jyk
-蝙	jyn
-蚁	jyr
-昉	jyt
-旻	jyu
-螂	jyv
-蛟	jyw
-蟀	jyx
-蚊	jyy
-嘶	kad
-叿	kag
-噶	kaj
-嘞	kak
-喵	kal
-咂	kam
-呓	kan
-唠	kap
-哎	kar
-哓	kat
-哄	kaw
-嚆	kay
-嗫	kbc
-咠	kbf
-吇	kbg
-叩	kbh
-咄	kbm
-吼	kbn
-戢	kbx
-吸	kby
-邑	kcb
-嗓	kcc
-嗵	kce
-吗	kcg
-吮	kcq
-唉	kct
-唆	kcw
-叹	kcy
-呃	kdb
-呖	kde
-喹	kdf
-咕	kdg
-嘎	kdh
-喱	kdj
-咴	kdo
-哒	kdp
-嘹	kdu
-嗪	kdw
-咙	kdx
-吠	kdy
-肙	kef
-咀	keg
-嗖	keh
-别	kej
-咖	kek
-嚼	kel
-嗳	kep
-鹃	keq
-叻	ket
-喷	kfa
-吱	kfc
-嚅	kfd
-哇	kff
-吐	kfg
-嗔	kfh
-味	kfi
-嘲	kfj
-嘻	kfk
-鄙	kfl
-喃	kfm
-哧	kfo
-嗦	kfp
-呒	kfq
-嗜	kft
-嚯	kfw
-吋	kfy
-吨	kgb
-吴	kgd
-哺	kge
-呈	kgf
-㕵	kgg
-吓	kgh
-哽	kgj
-嗽	kgk
-嘈	kgm
-饕	kgn
-哑	kgo
-逞	kgp
-咧	kgq
-唛	kgt
-咦	kgx
-距	kha
-蹑	khb
-踊	khc
-跨	khd
-踩	khe
-践	khf
-贵	khg
-趾	khh
-踏	khi
-踢	khj
-躁	khk
-盅	khl
-蹦	khm
-忠	khn
-踱	kho
-踪	khp
-跑	khq
-跌	khr
-跃	kht
-足	khu
-跟	khv
-趴	khw
-嘴	khx
-卟	khy
-哨	kie
-咣	kig
-啵	kih
-唢	kim
-嗨	kit
-嘬	kjb
-哩	kjf
-呻	kjh
-唱	kjj
-喁	kjm
-黾	kjn
-喝	kjq
-骂	kkc
-器	kkd
-鄂	kkf
-吅	kkg
-串	kkh
-品	kkk
-鼍	kkl
-咒	kkw
-咽	kld
-喟	kle
-嘿	klf
-呬	klg
-呷	klh
-嗣	kma
-郧	kmb
-喘	kmd
-勋	kme
-啁	kmf
-吊	kmh
-嘤	kmm
-哕	kmq
-呐	kmw
-呗	kmy
-哪	kng
-噼	knk
-唰	knm
-嘱	knt
-呢	knx
-吣	kny
-噗	kog
-啖	koo
-喽	kov
-咪	koy
-噻	kpa
-哝	kpe
-啶	kpg
-嘧	kpn
-咛	kps
-喀	kpt
-嚓	kpw
-噜	kqg
-唤	kqm
-呜	kqn
-哆	kqq
-吻	kqr
-吹	kqw
-鸣	kqy
-唣	kra
-呱	krc
-唏	krd
-哌	kre
-㕷	krg
-史	kri
-啪	krr
-啤	krt
-啦	kru
-嘌	ksf
-哂	ksg
-叮	ksh
-喳	ksj
-呵	ksk
-噤	kss
-㕲	ksy
-噬	kta
-唾	ktf
-咱	kth
-咯	ktk
-响	ktm
-啾	kto
-哦	ktr
-呼	ktu
-呚	kty
-嗍	kub
-咩	kug
-吖	kuh
-噫	kuj
-噌	kul
-唼	kuv
-嗌	kuw
-唧	kvc
-哏	kve
-㕤	kvn
-叧	kvr
-叨	kvt
-呛	kwb
-嗡	kwc
-啥	kwf
-哈	kwg
-叽	kwn
-嗲	kwr
-咻	kws
-吩	kwv
-唑	kww
-哗	kwx
-叭	kwy
-呦	kxe
-喙	kxg
-吲	kxh
-叱	kxn
-哔	kxx
-吆	kxy
-唷	kyc
-唁	kyg
-哜	kyj
-嚷	kyk
-咳	kyn
-嗾	kyt
-啼	kyu
-啷	kyv
-吭	kyw
-呅	kyy
-羁	lak
-囝	lbd
-辄	lbn
-墼	lbw
-轰	lcc
-囜	lci
-轭	ldb
-固	ldd
-囿	lde
-罟	ldf
-轱	ldg
-罘	ldh
-罨	ldj
-恩	ldn
-畸	lds
-畴	ldt
-辏	ldw
-軑	ldy
-㘞	lee
-胃	lef
-䢁	leg
-㽖	let
-嬲	lev
-罢	lfc
-畦	lff
-轩	lfh
-団	lfi
-䍐	lfj
-辕	lfk
-罱	lfm
-转	lfn
-黑	lfo
-园	lfq
-署	lft
-圉	lfu
-轼	lga
-囤	lgb
-轾	lgc
-囯	lgd
-辅	lge
-軖	lgg
-罡	lgh
-畀	lgj
-辐	lgk
-辆	lgm
-罪	lhd
-罩	lhj
-㐃	lhk
-甲	lhn
-囦	lii
-眔	liu
-辑	lkb
-軎	lkf
-甽	lkh
-圆	lkm
-轵	lkw
-畕	llf
-圜	llg
-䡛	llh
-㘡	llk
-軕	lmh
-辋	lmu
-辗	lna
-翈	lng
-轧	lnn
-罹	lnw
-辘	lon
-辚	loq
-䍘	lou
-辖	lpd
-畹	lpq
-蜀	lqj
-逻	lqp
-囫	lqr
-软	lqw
-鸭	lqy
-畈	lrc
-堑	lrf
-斬	lrh
-暂	lrj
-錾	lrq
-椠	lrs
-轶	lrw
-町	lsh
-甼	lsj
-轲	lsk
-䍒	lsu
-轿	ltd
-囷	lti
-略	ltk
-轹	ltn
-轷	ltu
-畋	lty
-畔	lug
-疃	luj
-罾	lul
-囡	lvd
-婁	lvf
-轺	lvk
-辎	lvl
-軌	lvn
-轫	lvy
-轸	lwe
-输	lwg
-囚	lwi
-䡄	lwn
-轮	lwx
-囹	lwy
-毗	lxx
-辙	lyc
-圁	lyd
-詈	lyf
-罚	lyj
-嵌	maf
-屸	mag
-岈	mah
-岽	mai
-冊	mak
-嵘	map
-岖	mar
-典	maw
-戝	may
-㕀	mbb
-㞨	mbg
-邖	mbh
-貤	mbn
-㞧	mbr
-屷	mbt
-岌	mby
-岜	mcb
-峄	mcg
-禸	mci
-贻	mck
-贿	mde
-岩	mdf
-岵	mdg
-酆	mdh
-崦	mdj
-盎	mdl
-颛	mdm
-炭	mdo
-鸯	mdq
-屵	mdr
-崎	mds
-髓	med
-崩	mee
-胄	mef
-岄	meg
-髁	mej
-髑	mel
-髅	meo
-髋	mep
-鹘	meq
-屴	mer
-骼	met
-骰	mew
-骸	mey
-岐	mfc
-冉	mfd
-峙	mff
-赋	mfh
-雕	mfk
-赎	mfn
-财	mft
-贱	mfx
-岍	mga
-赙	mge
-赇	mgi
-屿	mgn
-崃	mgo
-帱	mhd
-帏	mhf
-幅	mhg
-帖	mhh
-帽	mhj
-巾	mhk
-帼	mhl
-冂	mhn
-幞	mho
-帕	mhr
-帐	mht
-幢	mhu
-帆	mhw
-汖	miu
-嵴	miw
-㞱	mjf
-赐	mjq
-岿	mjv
-冋	mkd
-迥	mkp
-贶	mkq
-崮	mld
-岬	mlh
-崽	mln
-峀	mmf
-册	mmg
-屾	mmh
-岀	mmj
-岘	mmq
-岗	mmr
-婴	mmv
-賏	mmy
-岷	mna
-崛	mnb
-嵋	mnh
-剀	mnj
-觊	mnm
-屺	mnn
-囘	mnv
-凯	mnw
-赆	mny
-赃	mof
-赕	moo
-嶙	moq
-嵝	mov
-廸	mpd
-崇	mpf
-贮	mpg
-䢙	mpi
-辿	mpk
-㞫	mpu
-崆	mpw
-购	mqc
-赡	mqd
-崟	mqf
-崯	mqg
-峋	mqj
-岣	mqk
-峁	mqt
-岁	mqu
-峥	mqv
-贩	mrc
-崤	mrd
-岶	mrg
-岓	mrh
-冈	mri
-嵬	mrq
-网	mrr
-岢	msk
-崾	msv
-账	mta
-峰	mtd
-赂	mtk
-屹	mtn
-贬	mtp
-峨	mtr
-嵊	mtu
-巍	mtv
-岦	muf
-嵯	mug
-嶂	muj
-赔	muk
-赚	muv
-嵫	mux
-罔	muy
-屶	mvr
-赊	mwf
-嶝	mwg
-岚	mwr
-㞤	mwu
-肉	mww
-岭	mwy
-嶷	mxt
-㟂	mxy
-彤	mye
-訔	myf
-嵩	myk
-赅	myn
-㞵	myu
-㞶	myy
-羾	nag
-异	naj
-懵	nal
-屉	nan
-怄	nar
-懂	nat
-殿	naw
-慌	nay
-孱	nbb
-慑	nbc
-㞌	nbd
-邔	nbh
-屈	nbm
-忚	nbn
-屙	nbs
-憨	nbt
-惨	ncd
-怿	ncg
-㞋	nci
-怡	nck
-㞎	ncv
-悛	ncw
-惰	nda
-恹	ndd
-怙	ndg
-怀	ndh
-剧	ndj
-怖	ndm
-忧	ndn
-恢	ndo
-忕	ndy
-忇	net
-愤	nfa
-层	nfc
-懦	nfd
-恃	nff
-慎	nfh
-慰	nfi
-卂	nfk
-迅	nfp
-怃	nfq
-屠	nft
-悻	nfu
-忖	nfy
-屋	ngc
-刁	ngd
-情	nge
-䍿	ngf
-忹	ngg
-怔	ngh
-恒	ngj
-司	ngk
-怦	ngu
-愫	ngx
-眉	nhd
-胥	nhe
-丑	nhf
-疋	nhi
-蛋	nhj
-丩	nhk
-鹛	nhq
-惧	nhw
-疏	nhy
-屑	nie
-恍	nig
-氹	nii
-惝	nim
-犀	nit
-悭	njc
-悍	njf
-怛	njg
-愠	njl
-惕	njq
-惺	njt
-憬	njy
-悒	nkc
-吢	nkf
-忡	nkh
-愕	nkk
-壁	nku
-翼	nla
-乪	nld
-怬	nlg
-悃	nls
-愣	nly
-惴	nmd
-惆	nmf
-恫	nmg
-刷	nmh
-屃	nmi
-恻	nmj
-恺	nmn
-惘	nmu
-巽	nna
-己	nng
-书	nnh
-局	nnk
-乙	nnl
-忆	nnn
-忌	nnu
-乜	nnv
-快	nnw
-怩	nnx
-羽	nny
-惦	noh
-屎	noi
-慷	nov
-迉	npe
-恽	npl
-惋	npq
-惍	nqg
-恂	nqj
-惚	nqr
-習	nrf
-惶	nrg
-忻	nrh
-忾	nrn
-愧	nrq
-恓	nsg
-忊	nsh
-杘	nsi
-憷	nss
-怵	nsy
-怅	nta
-悸	ntb
-恬	ntd
-尾	ntf
-性	ntg
-屣	nth
-虱	ntj
-属	ntk
-恤	ntl
-懊	ntm
-愀	nto
-履	ntt
-悔	ntx
-改	nty
-屏	nua
-买	nud
-翌	nuf
-翋	nug
-飞	nui
-憧	nuj
-悦	nuk
-憎	nul
-慊	nuv
-悌	nux
-悯	nuy
-慨	nvc
-妀	nvg
-怊	nvk
-忉	nvt
-尻	nvv
-怆	nwb
-忪	nwc
-戮	nwe
-恰	nwg
-乆	nwi
-凥	nwv
-怜	nwy
-憴	nxg
-怫	nxj
-尼	nxv
-屁	nxx
-忭	nyh
-尺	nyi
-昼	nyj
-惊	nyk
-懔	nyl
-忙	nyn
-迟	nyp
-恼	nyr
-㤃	nyt
-尽	nyu
-翠	nyw
-忟	nyy
-煤	oaf
-灴	oag
-㡲	oai
-灷	oaj
-廑	oak
-席	oam
-炼	oan
-遮	oao
-烧	oat
-粪	oaw
-邝	obh
-灺	obn
-鬯	obx
-烃	oca
-糁	ocd
-広	oci
-粑	ocn
-糊	ode
-炻	odg
-庆	odi
-庵	odj
-烦	odm
-燎	odu
-庞	odx
-爝	oel
-庾	oew
-庋	ofc
-糯	ofd
-灶	ofg
-籵	ofh
-炜	ofn
-庑	ofq
-烤	oft
-籿	ofy
-炖	ogb
-精	oge
-粳	ogj
-焐	ogk
-糟	ogm
-廒	ogq
-凿	ogu
-焯	ohj
-粘	ohk
-炒	oit
-爆	oja
-焊	ojf
-灲	ojh
-熳	ojl
-煜	oju
-炽	okw
-畨	olf
-畑	olg
-炠	olh
-库	olk
-粙	omg
-灿	omh
-炯	omk
-㐘	onb
-糈	onh
-応	oni
-鹿	onj
-熠	onr
-废	ont
-廖	onw
-烬	ony
-郯	oob
-剡	ooj
-焱	ooo
-炎	oou
-糖	oov
-炏	ooy
-烷	opf
-煊	opg
-熔	opw
-粼	oqa
-灮	oqb
-燃	oqd
-焰	oqe
-焕	oqm
-炮	oqn
-炊	oqw
-灼	oqy
-烯	ord
-粕	org
-炘	orh
-庍	ork
-庳	ort
-粞	osg
-床	osi
-庁	osk
-麻	oss
-炑	osy
-烽	otd
-糙	otf
-炸	oth
-烙	otk
-燠	otm
-烁	otn
-燔	oto
-烀	otu
-敉	oty
-烂	oud
-燧	oue
-粒	oug
-焙	ouk
-焖	oun
-廉	ouv
-糍	oux
-㶢	ovb
-庸	ove
-娄	ovf
-籹	ovg
-唐	ovh
-康	ovi
-灱	ovt
-庚	ovw
-炝	owb
-煅	owd
-腐	owf
-庂	owi
-籶	own
-庥	ows
-粉	owv
-座	oww
-烨	owx
-焓	owy
-糨	oxk
-庀	oxv
-㢇	oyd
-炷	oyg
-廓	oyk
-廪	oyl
-炉	oyn
-米	oyt
-熵	oyu
-粮	oyv
-粹	oyw
-炫	oyx
-炆	oyy
-宦	pah
-寞	paj
-赛	paw
-㝋	pbj
-㝊	pcu
-宏	pdc
-寡	pde
-宕	pdf
-割	pdh
-寄	pds
-寮	pdu
-宠	pdx
-肎	pef
-宜	peg
-宗	pfi
-完	pfq
-室	pgc
-家	pge
-宇	pgf
-宣	pgj
-富	pgk
-寅	pgm
-写	pgn
-宝	pgy
-寂	phg
-逭	phn
-㓀	phu
-㲾	piu
-幂	pjd
-寓	pjm
-宴	pjv
-冥	pjy
-郓	plb
-寰	plg
-皲	plh
-冚	pmj
-甯	pne
-寐	pnh
-蜜	pnt
-寥	pnw
-廴	pny
-冞	pou
-㝎	ppu
-宛	pqb
-鸩	pqq
-冘	pqv
-宋	psu
-宅	pta
-宪	ptf
-牢	ptg
-额	ptk
-褡	pua
-衩	puc
-褥	pud
-衫	pue
-衬	puf
-袜	pug
-被	puh
-裆	pui
-裸	puj
-裎	puk
-裢	pul
-袖	pum
-褶	pun
-裤	puo
-袍	puq
-裨	pur
-襟	pus
-袄	put
-褙	puu
-初	puv
-裕	puw
-襁	pux
-褊	puy
-宄	pvb
-案	pvs
-穿	pwa
-窿	pwb
-突	pwd
-穷	pwe
-察	pwf
-窒	pwg
-窠	pwj
-窝	pwk
-帘	pwm
-窟	pwn
-窭	pwo
-窕	pwq
-窑	pwr
-窗	pwt
-穴	pwu
-究	pwv
-容	pww
-穹	pwx
-鹤	pwy
-宆	pxb
-祺	pya
-祁	pyb
-祷	pyd
-祖	pye
-禧	pyf
-福	pyg
-祯	pyh
-神	pyj
-祝	pyk
-视	pym
-礼	pyn
-祗	pyq
-祈	pyr
-祚	pyt
-祥	pyu
-禄	pyv
-禳	pyy
-锘	qad
-钳	qaf
-釭	qag
-桀	qah
-昏	qaj
-钷	qak
-锚	qal
-钜	qan
-铹	qap
-铙	qat
-氏	qav
-镬	qaw
-邸	qay
-镊	qbc
-铒	qbg
-钌	qbh
-锰	qbl
-怨	qbn
-鸳	qbq
-锕	qbs
-釢	qbt
-铎	qcg
-勾	qci
-钯	qcn
-钗	qcy
-危	qdb
-钹	qdc
-铕	qde
-锛	qdf
-钴	qdg
-锲	qdh
-钸	qdm
-铖	qdn
-厃	qdr
-铸	qdt
-镣	qdu
-詹	qdw
-钛	qdy
-臽	qef
-钥	qeg
-角	qeh
-钐	qet
-勻	qfd
-钍	qfg
-针	qfh
-镭	qfl
-锗	qft
-鲽	qga
-钝	qgb
-鲐	qgc
-鱿	qgd
-铺	qge
-鱼	qgf
-鲠	qgg
-钙	qgh
-鲁	qgj
-鳄	qgk
-鳃	qgl
-鲷	qgm
-钺	qgn
-鳞	qgo
-鲩	qgp
-鲍	qgq
-鳇	qgr
-鳔	qgs
-稣	qgt
-鲜	qgu
-鲫	qgv
-鲋	qgw
-鲸	qgy
-铍	qhc
-䀏	qhd
-钼	qhg
-亇	qhj
-钻	qhk
-钋	qhy
-鼗	qif
-玺	qig
-兆	qii
-锁	qim
-铴	qin
-逃	qip
-钞	qit
-尔	qiu
-铛	qiv
-釥	qiy
-郇	qjb
-铿	qjc
-锂	qjf
-鈤	qjg
-钊	qjh
-镘	qjl
-龟	qjn
-锡	qjq
-锞	qjs
-锟	qjx
-鉵	qjy
-句	qkd
-象	qke
-锃	qkg
-钏	qkh
-铝	qkk
-锅	qkm
-够	qkq
-锢	qld
-钿	qlg
-钾	qlh
-锶	qln
-链	qlp
-锣	qlq
-镙	qlx
-奂	qmd
-铀	qmg
-铡	qmj
-铠	qmn
-钢	qmr
-钠	qmw
-钡	qmy
-饶	qna
-饣	qnb
-饴	qnc
-锯	qnd
-馁	qne
-饯	qnf
-乌	qng
-钮	qnh
-蚀	qnj
-馈	qnk
-钇	qnn
-馆	qnp
-饮	qnq
-饩	qnr
-馇	qns
-饰	qnt
-饼	qnu
-包	qnv
-饥	qnw
-铌	qnx
-饺	qny
-镀	qoa
-镤	qog
-匊	qoi
-镳	qon
-锬	qoo
-镰	qou
-镂	qov
-钬	qoy
-夤	qpg
-镔	qpr
-铵	qpv
-镲	qpw
-铊	qpx
-钩	qqc
-鍂	qqg
-匇	qqi
-铭	qqk
-钨	qqn
-金	qqq
-锪	qqr
-铆	qqt
-钧	qqu
-铮	qqv
-钦	qqw
-钓	qqy
-匈	qrb
-钣	qrc
-勿	qre
-铂	qrg
-釿	qrh
-匁	qri
-刎	qrj
-锦	qrm
-忽	qrn
-锨	qrq
-铩	qrs
-匆	qry
-镖	qsf
-钵	qsg
-镡	qsj
-钶	qsk
-鈢	qsy
-猎	qta
-犯	qtb
-猱	qtc
-锋	qtd
-狙	qte
-猪	qtf
-狂	qtg
-镍	qth
-独	qtj
-铬	qtk
-猥	qtl
-猾	qtm
-夕	qtn
-狄	qto
-狞	qtp
-狗	qtq
-狐	qtr
-猹	qts
-犭	qtt
-獐	qtu
-狠	qtv
-猴	qtw
-狒	qtx
-狼	qty
-锩	qud
-锌	quf
-镁	qug
-镜	quj
-锐	quk
-钔	qun
-镨	quo
-锵	quq
-铲	qut
-镒	quw
-锑	qux
-邹	qvb
-银	qve
-刍	qvf
-钕	qvg
-皱	qvh
-铷	qvk
-锱	qvl
-急	qvn
-锓	qvp
-煞	qvt
-勼	qvv
-雏	qvw
-锻	qwd
-铨	qwg
-勽	qwi
-铅	qwk
-釠	qwn
-锉	qww
-铧	qwx
-铃	qwy
-镄	qxj
-镪	qxk
-匂	qxv
-鉧	qxy
-铳	qyc
-訇	qyd
-铱	qye
-䚻	qyf
-勺	qyi
-镶	qyk
-铈	qym
-鸟	qyn
-灸	qyo
-钫	qyt
-镑	qyu
-留	qyv
-铰	qyw
-铉	qyx
-鈫	qyy
-皂	rab
-撕	rad
-撒	rae
-扛	rag
-措	raj
-描	ral
-拒	ran
-捞	rap
-抠	rar
-挠	rat
-搭	raw
-揶	rbb
-摄	rbc
-挕	rbg
-邤	rbh
-拯	rbi
-凶	rbk
-拙	rbm
-扡	rbn
-扔	rbt
-拚	rca
-掇	rcc
-掺	rcd
-捅	rce
-择	rcg
-反	rci
-抬	rck
-抒	rcn
-返	rcp
-挨	rct
-㿝	rcu
-摊	rcw
-瓜	rcy
-扼	rdb
-拔	rdc
-肴	rde
-拜	rdf
-拓	rdg
-掩	rdj
-希	rdm
-扰	rdn
-挞	rdp
-掎	rds
-撩	rdu
-捧	rdw
-拢	rdx
-捋	ref
-援	reg
-拥	reh
-授	rep
-劤	ret
-技	rfc
-持	rff
-扗	rfg
-盾	rfh
-皁	rfj
-拮	rfk
-擂	rfl
-抟	rfn
-挝	rfp
-抚	rfq
-拷	rft
-扶	rfw
-拭	rga
-邱	rgb
-丘	rgd
-搏	rge
-皇	rgf
-抂	rgg
-扌	rgh
-捂	rgk
-岳	rgm
-遑	rgp
-抹	rgs
-乒	rgt
-挟	rgu
-捷	rgv
-兵	rgw
-乓	rgy
-掳	rha
-卸	rhb
-披	rhc
-排	rhd
-看	rhf
-扯	rhg
-攫	rhh
-掉	rhj
-拈	rhk
-扑	rhy
-邾	rib
-捎	rie
-搅	rip
-抄	rit
-泉	riu
-挡	riv
-撮	rjb
-捏	rjf
-担	rjg
-刈	rjh
-揭	rjq
-揽	rjt
-拽	rjx
-揖	rkb
-挹	rkc
-拐	rke
-扣	rkg
-捉	rkh
-操	rkk
-摁	rld
-畠	rlf
-舞	rlg
-押	rlh
-捆	rls
-撂	rlt
-摞	rlx
-罐	rma
-揣	rmd
-抽	rmg
-掣	rmh
-缶	rmk
-撄	rmm
-缺	rmn
-摧	rmw
-抿	rna
-掘	rnb
-氢	rnc
-据	rnd
-握	rng
-扭	rnh
-氲	rnj
-氚	rnk
-氤	rnl
-氙	rnm
-扎	rnn
-氮	rno
-氨	rnp
-所	rnr
-拨	rnt
-氧	rnu
-氯	rnv
-氛	rnw
-氟	rnx
-拟	rny
-摭	roa
-掂	roh
-搂	rov
-迫	rpd
-皖	rpf
-揎	rpg
-挥	rpl
-摈	rpr
-拧	rps
-按	rpv
-控	rpw
-抵	rqa
-抑	rqb
-鬼	rqc
-掐	rqe
-捦	rqg
-挑	rqi
-挽	rqk
-抱	rqn
-掬	rqo
-揿	rqq
-掏	rqr
-挣	rqv
-欣	rqw
-捣	rqy
-扳	rrc
-拍	rrg
-抓	rrh
-蜇	rrj
-哲	rrk
-逝	rrp
-掀	rrq
-白	rrr
-捭	rrt
-爻	rru
-拆	rry
-弑	rsg
-刹	rsj
-杀	rsu
-托	rta
-拖	rtb
-括	rtd
-搬	rte
-插	rtf
-攥	rth
-播	rto
-斤	rtt
-乂	rty
-拼	rua
-搠	rub
-拦	rud
-抖	ruf
-搓	rug
-撞	ruj
-掊	ruk
-掸	rul
-撇	rum
-扪	run
-撙	rus
-搁	rut
-接	ruv
-抛	rve
-扫	rvg
-招	rvk
-殷	rvn
-拶	rvq
-捃	rvt
-势	rvy
-抢	rwb
-投	rwc
-拊	rwf
-拾	rwg
-迭	rwp
-㒵	rwu
-扮	rwv
-挫	rww
-抡	rwx
-扒	rwy
-皀	rxb
-拗	rxe
-掼	rxf
-掾	rxg
-拂	rxj
-㧈	rxn
-搦	rxu
-批	rxx
-拇	rxy
-撤	ryc
-拄	ryg
-斥	ryi
-挤	ryj
-搞	ryk
-擅	ryl
-掮	ryn
-邀	ryt
-摘	ryu
-抗	ryw
-摔	ryx
-抆	ryy
-械	saa
-栉	sab
-棋	sad
-柑	saf
-杠	sag
-榧	sah
-栋	sai
-槿	sak
-横	sam
-柜	san
-檬	sap
-柩	saq
-枢	sar
-桡	sat
-椰	sbb
-楹	sbc
-椭	sbd
-杍	sbg
-邒	sbh
-杝	sbn
-㭁	sbt
-极	sby
-桶	sce
-树	scf
-杩	scg
-杷	scn
-梭	scw
-杈	scy
-枥	sde
-枯	sdg
-杯	sdh
-椅	sds
-梆	sdt
-橛	sdu
-棒	sdw
-栊	sdx
-杖	sdy
-桴	seb
-桕	seg
-枷	sek
-杉	set
-鄄	sfb
-枝	sfc
-桂	sff
-杜	sfg
-杆	sfh
-票	sfi
-桔	sfk
-檑	sfl
-楠	sfm
-椟	sfn
-材	sft
-樯	sfu
-棱	sfw
-栈	sfx
-醋	sga
-酏	sgb
-酸	sgc
-酉	sgd
-酹	sge
-酵	sgf
-枉	sgg
-丁	sgh
-醒	sgj
-梧	sgk
-楝	sgl
-槽	sgm
-配	sgn
-醚	sgo
-酡	sgp
-酌	sgq
-酗	sgr
-酊	sgs
-酷	sgt
-枰	sgu
-酚	sgw
-酯	sgx
-醉	sgy
-椒	shg
-棹	shj
-桢	shm
-想	shn
-朴	shy
-梢	sie
-榉	sig
-桫	sii
-樘	sip
-杪	sit
-㭂	siy
-杳	sjf
-榻	sjn
-棵	sjs
-槛	sjt
-棍	sjx
-楫	skb
-杏	skf
-枵	skg
-杊	skh
-榀	skk
-哥	sks
-枳	skw
-㭗	slf
-柶	slg
-柙	slh
-椤	slq
-柚	smg
-杣	smh
-栅	smm
-桤	smn
-枧	smq
-枘	smw
-梖	smy
-朰	snb
-椐	snd
-栩	sng
-楣	snh
-樨	sni
-札	snn
-杺	sny
-桩	sof
-粟	sou
-楼	sov
-廼	spd
-棕	spf
-楦	spg
-棺	sph
-槟	spr
-柠	sps
-桉	spv
-榷	spw
-柁	spx
-柢	sqa
-桅	sqd
-桷	sqe
-橹	sqg
-桃	sqi
-橡	sqk
-柳	sqt
-榴	sqy
-板	src
-槔	srd
-柏	srg
-杽	srh
-株	sri
-棉	srm
-槐	srq
-攀	srr
-檄	sry
-郴	ssb
-彬	sse
-禁	ssf
-栖	ssg
-朾	ssh
-楂	ssj
-柯	ssk
-楚	ssn
-焚	sso
-梦	ssq
-森	sss
-栗	ssu
-婪	ssv
-梵	ssw
-枨	sta
-桥	std
-橇	stf
-桁	stg
-柞	sth
-榭	stm
-栎	stn
-楸	sto
-覆	stt
-䅇	stu
-梅	stx
-枚	sty
-栏	sud
-梓	suf
-槎	sug
-樟	suj
-榈	suk
-樽	sus
-梯	sux
-概	svc
-楗	svg
-棣	svi
-朹	svn
-棂	svo
-朷	svt
-枪	swb
-松	swc
-椴	swd
-桧	swf
-检	swg
-槌	swn
-枫	swr
-枞	sww
-桦	swx
-椎	swy
-椽	sxg
-朼	sxn
-枇	sxx
-栂	sxy
-梳	syc
-槠	syf
-柱	syg
-槁	syk
-檀	syl
-柿	sym
-核	syn
-述	syp
-枋	syt
-榜	syu
-榔	syv
-校	syw
-筇	tab
-箕	tad
-笁	taf
-筐	tag
-逄	tah
-升	tak
-簧	tam
-簪	taq
-䇝	tau
-乇	tav
-筑	taw
-牫	tay
-竾	tbb
-季	tbf
-秄	tbg
-䄦	tbh
-彵	tbn
-透	tbp
-䄧	tbt
-笈	tby
-径	tca
-笆	tcb
-笃	tcg
-笞	tck
-㸭	tcn
-私	tcy
-甜	tda
-舌	tdd
-䇢	tdf
-牯	tdg
-逢	tdh
-夭	tdi
-乔	tdj
-智	tdk
-岙	tdm
-乱	tdn
-适	tdp
-舐	tdq
-犄	tds
-敌	tdt
-矢	tdu
-雉	tdw
-笼	tdx
-㣕	tdy
-舡	tea
-艋	teb
-稻	tee
-租	teg
-舻	teh
-舟	tei
-笳	tek
-盘	tel
-舰	tem
-艉	ten
-舵	tep
-舶	ter
-舸	tes
-艇	tet
-艏	teu
-般	tew
-舭	tex
-航	tey
-垂	tfa
-丢	tfc
-壬	tfd
-歃	tfe
-竺	tff
-牡	tfg
-秆	tfh
-午	tfj
-千	tfk
-德	tfl
-毛	tfn
-廷	tfp
-先	tfq
-箸	tft
-乖	tfu
-笺	tfx
-笄	tga
-箐	tge
-竽	tgf
-彺	tgg
-征	tgh
-重	tgj
-牛	tgk
-熏	tgl
-策	tgm
-徕	tgo
-行	tgs
-秤	tgu
-秉	tgv
-算	tha
-彼	thc
-自	thd
-怎	thf
-片	thg
-徙	thh
-昝	thj
-咎	thk
-鼻	thl
-息	thn
-延	thp
-臬	ths
-竹	tht
-犋	thw
-稍	tie
-簿	tig
-徜	tim
-箔	tir
-尓	tiu
-香	tjf
-筛	tjg
-利	tjh
-䖝	tji
-梨	tjs
-复	tjt
-㕿	tkf
-程	tkg
-种	tkh
-稆	tkk
-禹	tkm
-积	tkw
-血	tld
-睾	tlf
-牭	tlg
-笚	tlj
-徊	tlk
-惫	tln
-粤	tlo
-箩	tlq
-囟	tlr
-衅	tlu
-稷	tlw
-身	tmd
-笛	tmf
-微	tmg
-币	tmh
-屲	tmj
-奥	tmo
-秽	tmq
-筫	tmu
-㸽	tmy
-乞	tnb
-笥	tng
-筷	tnn
-迄	tnp
-秘	tnt
-释	toc
-釆	toi
-翻	tol
-釉	tom
-愁	ton
-夈	tou
-篓	tov
-稼	tpg
-箢	tpq
-乏	tpu
-箜	tpw
-禿	tqb
-衡	tqd
-衔	tqg
-称	tqi
-徇	tqj
-笱	tqk
-移	tqq
-笏	tqr
-黎	tqt
-稳	tqv
-箍	tra
-箨	trc
-循	trf
-徨	trg
-御	trh
-穆	tri
-筘	trk
-籀	trq
-稗	trt
-秩	trw
-鹅	trx
-徼	try
-䇴	tsf
-牺	tsg
-箱	tsh
-簟	tsj
-篥	tss
-秫	tsy
-笑	ttd
-牦	ttf
-牲	ttg
-筵	tth
-篦	ttl
-秭	ttn
-禾	ttt
-牧	tty
-箭	tue
-笠	tuf
-徉	tug
-简	tuj
-税	tuk
-箪	tul
-乊	tur
-冬	tuu
-乘	tux
-委	tvf
-律	tvg
-箫	tvi
-笤	tvk
-逶	tvp
-魏	tvr
-笋	tvt
-筏	twa
-秃	twb
-役	twc
-颓	twd
-符	twf
-徐	twg
-筱	twh
-黏	twi
-篌	twn
-秂	twu
-凢	twv
-稚	twy
-龜	txd
-胤	txe
-篆	txg
-系	txi
-牝	txn
-繁	txt
-每	txu
-筚	txx
-牳	txy
-䇾	tyf
-往	tyg
-汆	tyi
-稿	tyk
-篇	tyn
-籴	tyo
-篱	tyr
-彷	tyt
-稂	tyv
-疘	uad
-疳	uaf
-瓶	uag
-冻	uai
-瘼	uaj
-阈	uak
-癀	uam
-迸	uap
-瘩	uaw
-䇅	uay
-疓	ube
-兯	ubj
-疗	ubk
-瘾	ubq
-塑	ubt
-痉	uca
-冯	ucg
-冶	uck
-疤	ucv
-瘫	ucw
-瘙	ucy
-卷	udb
-闳	udc
-闫	udd
-疬	ude
-兰	udf
-减	udg
-眷	udh
-阉	udj
-疣	udn
-送	udp
-鲞	udq
-拳	udr
-桊	uds
-关	udu
-券	udv
-凑	udw
-辫	udx
-状	udy
-閰	ued
-疽	ueg
-瘦	ueh
-剪	uej
-瘸	uek
-遂	uep
-阋	ueq
-豙	ueu
-毅	uew
-阖	ufc
-㽵	ufd
-闺	uff
-壮	ufg
-癫	ufh
-疛	ufi
-辛	ufj
-閈	ufk
-痣	ufn
-羌	ufq
-闭	uft
-养	ufw
-装	ufy
-差	uga
-羟	ugc
-闰	ugd
-靖	uge
-症	ugh
-羊	ugj
-半	ugk
-盖	ugl
-病	ugm
-羞	ugn
-羹	ugo
-冽	ugq
-叛	ugr
-羲	ugt
-善	ugu
-姜	ugv
-羚	ugw
-痍	ugx
-癍	ugy
-疲	uhc
-阒	uhd
-癯	uhh
-䇂	uhj
-丫	uhk
-疵	uhx
-閖	uii
-阔	uit
-瘠	uiw
-音	ujf
-疸	ujg
-闽	uji
-阊	ujj
-瘟	ujl
-意	ujn
-竟	ujq
-韶	ujv
-部	ukb
-咅	ukf
-瓿	ukg
-冲	ukh
-剖	ukj
-癌	ukk
-总	ukn
-况	ukq
-郸	ulb
-痼	uld
-兽	ulg
-曾	ulj
-闸	ulk
-冁	uln
-阃	uls
-瘰	ulx
-㾄	umd
-凋	umf
-弊	umi
-疝	umk
-瘿	umm
-癜	una
-阚	unb
-翊	ung
-瘕	unh
-闷	uni
-癖	unk
-䇃	unn
-疡	unr
-㽶	unv
-瘳	unw
-焛	uoi
-痰	uoo
-瘘	uov
-阍	uqa
-奖	uqd
-阎	uqe
-将	uqf
-癣	uqg
-浆	uqi
-阄	uqj
-痪	uqm
-疱	uqn
-酱	uqs
-净	uqv
-资	uqw
-瘤	uqy
-䦐	urk
-閪	usd
-瘭	usf
-尊	usg
-闲	usi
-疔	usk
-鹇	usq
-新	usr
-凇	usw
-疾	utd
-颜	ute
-冼	utf
-首	uth
-痢	utj
-阁	utk
-疙	utn
-疼	utu
-痿	utv
-阙	uub
-閚	uud
-痒	uug
-瘴	uuj
-阅	uuk
-阐	uul
-痫	uus
-痕	uve
-妾	uvf
-妆	uvg
-歉	uvo
-阀	uwa
-疮	uwb
-疫	uwc
-疹	uwe
-瘵	uwf
-痊	uwg
-闪	uwi
-疥	uwj
-益	uwl
-竌	uwn
-疯	uwr
-痤	uww
-冷	uwy
-邶	uxb
-背	uxe
-弟	uxh
-冀	uxl
-凝	uxt
-疕	uxv
-兹	uxx
-訚	uyd
-閍	uye
-冫	uyg
-闵	uyi
-凉	uyk
-凛	uyl
-闹	uym
-阂	uyn
-丷	uyt
-阆	uyv
-瘁	uyw
-痃	uyx
-妅	vag
-姬	vah
-嫫	vaj
-媾	vam
-妪	var
-娆	vat
-㜽	vbf
-㛅	vbg
-邚	vbh
-她	vbn
-婀	vbs
-奶	vbt
-既	vca
-孥	vcb
-驽	vcc
-努	vce
-妈	vcg
-始	vck
-帑	vcm
-怒	vcn
-厹	vcu
-弩	vcx
-奴	vcy
-娠	vdf
-妬	vdg
-㚑	vdu
-垦	vef
-姐	veg
-嫂	veh
-艮	vei
-恳	ven
-嫒	vep
-妓	vfc
-娃	vff
-奸	vfh
-妹	vfi
-卆	vfj
-嬉	vfk
-妩	vfq
-孀	vfs
-姥	vft
-嫱	vfu
-妍	vga
-婊	vge
-嫣	vgh
-聿	vgk
-娅	vgo
-婕	vgv
-姨	vgx
-肀	vhk
-隶	vii
-肃	vij
-逮	vip
-妙	vit
-旮	vjf
-妲	vjg
-娼	vjj
-媪	vjl
-巢	vjs
-邵	vkb
-邕	vkc
-娟	vke
-召	vkf
-娱	vkg
-娲	vkm
-恕	vkn
-迢	vkp
-絮	vkx
-甾	vlf
-㚼	vlg
-邋	vlr
-嫘	vlx
-妯	vmg
-奾	vmh
-㞪	vmj
-姗	vmm
-㛝	vmy
-㐇	vnb
-娜	vng
-婿	vnh
-妃	vnn
-娓	vnt
-㣽	vnu
-妮	vnx
-姒	vny
-嬷	vos
-㚧	vot
-辺	vpe
-婶	vpj
-帚	vpm
-婉	vpq
-嫔	vpr
-姹	vpt
-巡	vpv
-姚	vqi
-娩	vqk
-夛	vqu
-鸠	vqy
-妡	vrh
-姝	vri
-嫖	vsf
-㛉	vsg
-奵	vsh
-娇	vtd
-尹	vte
-妊	vtf
-姓	vtg
-媳	vth
-群	vtk
-媲	vtl
-姊	vtn
-娥	vtr
-姀	vty
-姘	vua
-嫜	vuj
-婵	vul
-娴	vus
-嫉	vut
-娣	vux
-㚣	vvf
-奻	vvg
-女	vvv
-刅	vwi
-妗	vwy
-妣	vxx
-訄	vyd
-娮	vyg
-刃	vyi
-婷	vyk
-嬗	vyl
-忍	vyn
-妨	vyt
-嫡	vyu
-姣	vyw
-妏	vyy
-偌	wad
-仝	waf
-仜	wag
-伢	wah
-借	waj
-儆	waq
-伛	war
-侥	wat
-供	waw
-伐	way
-戗	wba
-仓	wbb
-仔	wbg
-䢳	wbh
-创	wbj
-仍	wbt
-颂	wcd
-俑	wce
-瓮	wcg
-凤	wci
-翁	wcn
-俟	wct
-殳	wcu
-俊	wcw
-仅	wcy
-佐	wda
-侑	wde
-侉	wdf
-估	wdg
-俺	wdj
-佑	wdk
-优	wdn
-倚	wds
-僚	wdu
-段	wdw
-伏	wdy
-俘	web
-䏌	wef
-仴	weg
-伽	wek
-倪	weq
-㐱	wer
-仂	wet
-偾	wfa
-伎	wfc
-儒	wfd
-佳	wff
-仁	wfg
-什	wfh
-祭	wfi
-仐	wfj
-舍	wfk
-传	wfn
-佬	wft
-佞	wfv
-付	wfy
-倒	wgc
-癸	wgd
-傅	wge
-亼	wgf
-伍	wgg
-剑	wgi
-便	wgj
-合	wgk
-僵	wgl
-俩	wgm
-兮	wgn
-俨	wgo
-例	wgq
-余	wgs
-侠	wgu
-凪	whd
-企	whf
-佧	whg
-倬	whj
-侦	whm
-候	whn
-修	wht
-俱	whw
-仆	why
-俏	wie
-倘	wim
-傥	wip
-氽	wiu
-仦	wiy
-俚	wjf
-但	wjg
-伸	wjh
-倡	wjj
-偶	wjm
-偈	wjq
-倮	wjs
-㕣	wkf
-俣	wkg
-促	wkh
-侣	wkk
-偎	wlg
-伡	wlh
-儡	wll
-倜	wmf
-侗	wmg
-侧	wmj
-催	wmw
-倔	wnb
-倨	wnd
-伺	wng
-僻	wnk
-亿	wnn
-侯	wnt
-亾	wnv
-伲	wnx
-似	wny
-㶡	woi
-偻	wov
-俯	wow
-侎	woy
-侬	wpe
-伫	wpg
-倌	wph
-傧	wpr
-倥	wpw
-佗	wpx
-低	wqa
-仰	wqb
-儋	wqd
-釡	wqf
-您	wqi
-像	wqk
-侈	wqq
-偬	wqr
-㐴	wqy
-爷	wrb
-爸	wrc
-飕	wre
-釜	wrf
-伯	wrg
-伒	wrh
-侏	wri
-飚	wro
-爹	wrq
-斧	wrr
-俾	wrt
-父	wru
-佚	wrw
-価	wsg
-仃	wsh
-凩	wsi
-剁	wsj
-何	wsk
-僳	wso
-鸺	wsq
-傈	wss
-朵	wsu
-休	wsy
-伥	wta
-仫	wtc
-侨	wtd
-伤	wte
-任	wtf
-件	wtg
-作	wth
-俐	wtj
-傻	wtl
-几	wtn
-俄	wtr
-佟	wtu
-倭	wtv
-侮	wtx
-倦	wud
-伞	wuf
-伴	wug
-僮	wuj
-倍	wuk
-僧	wul
-们	wun
-仒	wuu
-颁	wvd
-坌	wvf
-健	wvg
-盆	wvl
-贫	wvm
-仇	wvn
-侵	wvp
-伊	wvt
-仞	wvy
-耸	wwb
-俎	wwe
-坐	wwf
-丛	wwg
-价	wwj
-谷	wwk
-仉	wwn
-仌	wwu
-份	wwv
-众	www
-伦	wwx
-伶	wwy
-仑	wxb
-倾	wxd
-华	wxf
-僶	wxg
-佛	wxj
-货	wxm
-偕	wxx
-㑄	wxy
-隽	wyb
-令	wyc
-依	wye
-储	wyf
-隹	wyg
-凡	wyi
-侪	wyj
-停	wyk
-今	wyn
-焦	wyo
-仪	wyr
-集	wys
-仿	wyt
-傍	wyu
-食	wyv
-佼	wyw
-伩	wyy
-绒	xad
-绀	xaf
-缂	xak
-练	xan
-绕	xat
-弭	xbg
-鄳	xbh
-绌	xbm
-弛	xbn
-弪	xca
-缀	xcc
-绎	xcg
-绐	xck
-弝	xcn
-绂	xdc
-毋	xdd
-绔	xdf
-缄	xdg
-弼	xdj
-缅	xdm
-绮	xds
-绑	xdt
-缭	xdu
-绷	xee
-缓	xeg
-绶	xep
-幼	xet
-绥	xev
-纭	xfc
-毌	xfd
-疆	xfg
-缜	xfh
-结	xfk
-贯	xfm
-续	xfn
-鸨	xfq
-绪	xft
-绫	xfw
-纣	xfy
-彑	xgd
-缚	xge
-弖	xgf
-绠	xgj
-缰	xgl
-绩	xgm
-彝	xgo
-彘	xgt
-绯	xhd
-䊼	xhg
-缈	xhi
-绰	xhj
-弔	xhk
-颍	xid
-绡	xie
-绱	xim
-糸	xiu
-旨	xjf
-缇	xjg
-绅	xjh
-弗	xjk
-缦	xjl
-艴	xjq
-缆	xjt
-绲	xjx
-缉	xkb
-绢	xke
-紃	xkh
-绳	xkj
-缲	xkk
-织	xkw
-缳	xlg
-缌	xln
-缧	xlx
-绸	xmf
-紬	xmg
-㢫	xmh
-缨	xmm
-纳	xmw
-缗	xna
-弓	xng
-纠	xnh
-幻	xnn
-缪	xnw
-缠	xoj
-纩	xot
-缕	xov
-粥	xox
-䋛	xoy
-综	xpf
-绽	xpg
-绾	xph
-缤	xpr
-纸	xqa
-绝	xqc
-䋮	xqg
-弥	xqi
-绚	xqj
-绉	xqv
-弧	xrc
-絈	xrg
-紤	xrh
-绵	xrm
-缥	xsf
-絤	xsg
-糽	xsh
-䊾	xsy
-绛	xta
-绣	xtb
-疑	xtd
-乡	xte
-纤	xtf
-绗	xtg
-绺	xth
-络	xtk
-匕	xtn
-绦	xts
-终	xtu
-飨	xtw
-绻	xud
-绊	xug
-弹	xul
-缣	xuv
-缢	xuw
-绨	xux
-缫	xvj
-绍	xvk
-缁	xvl
-䊵	xvn
-糿	xvt
-纫	xvy
-缎	xwd
-绘	xwf
-缏	xwg
-缒	xwn
-纷	xwv
-纵	xww
-纶	xwx
-维	xwy
-畿	xxa
-毕	xxf
-丝	xxg
-绋	xxj
-毖	xxn
-皆	xxr
-幺	xxx
-缟	xyk
-编	xyn
-缡	xyr
-纺	xyt
-缔	xyu
-绞	xyw
-弦	xyx
-纹	xyy
-诫	yaa
-诺	yad
-讧	yag
-讶	yah
-谟	yaj
-谨	yak
-谍	yan
-谮	yaq
-讴	yar
-诬	yaw
-谎	yay
-诹	ybc
-斈	ybf
-誀	ybg
-㓙	ybk
-诎	ybm
-訑	ybn
-䚮	ybt
-弃	yca
-育	yce
-译	ycg
-诒	yck
-谲	ycn
-诶	yct
-诂	ydg
-诔	ydi
-斋	ydm
-诙	ydo
-彣	yee
-诅	yeg
-裔	yem
-谣	yer
-䚲	yet
-谀	yew
-诗	yff
-讦	yfh
-讲	yfj
-诘	yfk
-谳	yfm
-读	yfn
-诸	yft
-讨	yfy
-试	yga
-诼	yge
-证	ygh
-㪯	ygj
-语	ygk
-谏	ygl
-评	ygu
-谑	yha
-诽	yhd
-訨	yhg
-卞	yhu
-讣	yhy
-诮	yie
-氷	yii
-谠	yip
-䚱	yiy
-斉	yjf
-齑	yjh
-齐	yjj
-谩	yjl
-谒	yjq
-课	yjs
-蚉	yju
-郭	ykb
-哀	yke
-吝	ykf
-误	ykg
-训	ykh
-京	yki
-襄	ykk
-高	ykm
-亮	ykp
-识	ykw
-亩	ylf
-訵	ylg
-䛅	ylh
-颤	ylk
-谡	ylw
-调	ymf
-䛆	ymg
-讪	ymh
-讷	ymw
-邙	ynb
-戾	ynd
-户	yne
-讯	ynf
-诩	yng
-盲	ynh
-永	yni
-启	ynk
-遍	ynm
-忘	ynn
-刻	ynt
-忞	ynu
-亡	ynv
-雇	ynw
-房	yny
-弈	yoa
-孪	yob
-奕	yod
-蛮	yoj
-峦	yom
-恋	yon
-谈	yoo
-迹	yop
-銮	yoq
-挛	yor
-栾	yos
-亦	you
-娈	yov
-弯	yox
-詸	yoy
-這	ypd
-䢍	ype
-诨	ypl
-诧	ypt
-诋	yqa
-诡	yqd
-谄	yqe
-谗	yqk
-诳	yqt
-诌	yqv
-离	yrb
-诟	yrg
-訢	yrh
-诛	yri
-旆	yrm
-亵	yrv
-诉	yry
-谭	ysj
-诃	ysk
-旗	yta
-施	ytb
-话	ytd
-旅	yte
-许	ytf
-诞	yth
-谢	ytm
-旋	ytn
-族	ytt
-诿	ytv
-诲	ytx
-州	yty
-谫	yue
-详	yug
-谙	yuj
-商	yum
-谱	yuo
-帝	yup
-谘	yuq
-谚	yut
-谦	yuv
-谥	yuw
-朗	yvc
-诏	yvk
-訅	yvn
-亢	ywb
-设	ywc
-颃	ywd
-诊	ywe
-谕	ywg
-褒	ywk
-讥	ywn
-交	ywr
-夜	ywt
-於	ywu
-卒	yww
-论	ywx
-认	ywy
-譝	yxg
-紊	yxi
-诣	yxj
-畜	yxl
-䚰	yxn
-雍	yxt
-玄	yxu
-谐	yxx
-文	yyg
-谅	yyk
-丶	yyl
-该	yyn
-议	yyr
-访	yyt
-谤	yyu
-谇	yyw
-言	yyy
-薀	ail
-磈	drq
-砫	dyg
-璥	gaq
-珪	gff
-璟	gjy
-琇	gtb
-哃	kmg
-懮	nde
-焗	onn
-廘	oon
-扙	rdy
-柺	ske
-稪	ttj
-偋	wnu
-⺷	ugf	300
-亂	ecm	300
-亞	gfg	300
-佈	wdm	300
-佔	whk	300
-併	wua	300
-侶	wkt	300
-個	wld	300
-僅	wak	300
-僕	wog	300
-價	wsm	300
-儘	wvh	300
-儸	wlx	300
-兇	rbq	300
-兌	wkq	300
-兩	gmh	300
-凈	uev	300
-別	kqj	300
-刪	maj	300
-剋	dqj	300
-剎	rsy	300
-剝	xgi	300
-剷	utt	300
-劑	yuh	300
-勁	gva	300
-勞	oop	300
-勣	gme	300
-吳	knd	300
-吶	kmt	300
-嗎	kco	300
-嚐	kip	300
-嚕	kqo	300
-囉	klx	300
-囌	kaq	300
-囑	kni	300
-圍	lnk	300
-塊	frq	300
-壇	fyl	300
-壓	dje	300
-壩	ffa	300
-壽	fna	300
-奧	tmt	300
-姍	vma	300
-婦	vvp	300
-婭	vgf	300
-媽	vco	300
-孫	btx	300
-學	err	300
-實	pxf	300
-寧	pnl	300
-審	pto	300
-寶	pgr	300
-尋	vak	300
-屍	ngq	300
-屬	nil	300
-峽	mdw	300
-崑	mjx	300
-崗	mmu	300
-崢	mev	300
-嵐	mwt	300
-巋	mwn	300
-幾	xxd	300
-廁	omj	300
-廄	ovc	300
-廈	odh	300
-廚	ofk	300
-廟	ofj	300
-廠	oim	300
-廱	ovk	300
-強	xcj	300
-彌	xgw	300
-彙	xgp	300
-從	tww	300
-徬	tyu	300
-徹	tyc	300
-悅	nwk	300
-慘	ncc	300
-慚	nlr	300
-憂	dep	300
-憲	pgl	300
-懞	nap	300
-懼	nhh	300
-拑	raf	300
-掙	rev	300
-採	res	300
-揀	rgl	300
-摟	rlv	300
-撈	roo	300
-撫	rrl	300
-撲	rog	300
-撻	rfu	300
-擔	rqd	300
-擬	rxt	300
-擰	rpn	300
-擺	rlc	300
-攏	rue	300
-攤	rak	300
-攬	rah	300
-昇	jta	300
-晉	gcc	300
-暢	jhj	300
-朧	eue	300
-朮	fqy	300
-東	gji	300
-柵	sma	300
-梱	sls	300
-楓	swt	300
-極	sbk	300
-樓	slv	300
-樸	sog	300
-檸	spn	300
-歲	hdg	300
-歷	dtt	300
-殘	gqa	300
-殺	rsw	300
-汙	igf	300
-況	ikq	300
-淨	iev	300
-淺	iaa	300
-渦	imn	300
-溼	igx	300
-滌	iwh	300
-滷	ihl	300
-漁	iqo	300
-漸	ilr	300
-潟	ieq	300
-濁	ilq	300
-濘	ipn	300
-濫	iah	300
-瀆	ifl	300
-烴	ogv	300
-煉	ogl	300
-煒	onk	300
-熾	ouj	300
-燈	owg	300
-燒	off	300
-燦	ohq	300
-燬	oea	300
-燭	olq	300
-燻	otg	300
-爍	orx	300
-爐	oha	300
-爭	evh	300
-爾	gwm	300
-牽	yxp	300
-玆	yxy	300
-琺	gif	300
-瑪	gco	300
-環	glg	300
-璿	ghp	300
-畝	ylq	300
-畫	vfl	300
-瘋	uwt	300
-瘧	uha	300
-癬	uqo	300
-癰	uvk	300
-發	wxw	300
-盜	iqw	300
-盞	aal	300
-眾	lww	300
-睜	hev	300
-瞞	ham	300
-瞭	hdu	300
-矇	hap	300
-矚	hni	300
-砲	dqn	300
-確	dpw	300
-碼	dco	300
-礫	drx	300
-祿	pyx	300
-稅	twk	300
-箋	taa	300
-節	tvc	300
-範	tlb	300
-簍	tlv	300
-籮	tlx	300
-糞	ola	300
-糧	ojg	300
-絲	xxi	300
-經	xgv	300
-綱	xmu	300
-緯	xnk	300
-縷	xlv	300
-繃	xme	300
-織	xuj	300
-繞	xff	300
-繡	xvf	300
-繳	xry	300
-繹	xlf	300
-續	xfl	300
-纔	xqk	300
-纜	xah	300
-罈	rms	300
-罵	lco	300
-羅	lxw	300
-聖	bkg	300
-聰	btl	300
-聽	bgf	300
-脈	ere	300
-脫	ewk	300
-脹	ede	300
-腦	evt	300
-膠	enw	300
-臘	evl	300
-舉	egn	300
-萬	ajm	300
-蔭	abw	300
-蕩	aij	300
-蕪	arl	300
-蘊	axl	300
-蘿	alx	300
-虛	haj	300
-蛻	jwk	300
-蝸	jmn	300
-螞	jco	300
-規	fwh	300
-覓	ehq	300
-親	ush	300
-誇	ydf	300
-認	yvy	300
-誠	ydn	300
-謀	yaf	300
-謅	yqb	300
-講	yam	300
-謠	yqr	300
-讀	yfl	300
-貍	ejf	300
-貓	eal	300
-貯	mps	300
-貳	afm	300
-費	xjm	300
-賤	maa	300
-質	rrm	300
-購	mam	300
-贈	mul	300
-贓	mdn	300
-贖	mfl	300
-趕	fhj	300
-躚	khs	300
-軾	laa	300
-載	flx	300
-輕	lgv	300
-迴	lkp	300
-進	wyp	300
-運	plp	300
-違	nka	300
-遠	fkw	300
-遷	sdn	300
-鄉	xty	300
-鐸	qlf	300
-鑄	qfn	300
-鑪	qha	300
-鑷	qbb	300
-門	uhn	300
-閱	uwk	300
-陜	bdw	300
-陝	bdt	300
-靜	gee	300
-韻	ujk	300
-顏	yde	300
-飛	nut	300
-飲	wyq	300
-餞	wya	300
-餵	wyl	300
-饑	wyx	300
-馮	uco	300
-駁	cor	300
-駐	coy	300
-駒	coq	300
-駛	cok	300
-駝	cop	300
-騁	com	300
-騎	cod	300
-騷	coc	300
-騾	col	300
-驃	cos	300
-驅	coa	300
-驕	cot	300
-驗	cow	300
-驟	cob	300
-驢	coh	300
-髒	mea	300
-鬧	hgg	300
-魯	qoj	300
-鮑	qoq	300
-鯇	qop	300
-鰓	qol	300
-鱈	qof	300
-鱸	qoh	300
-鳳	wdh	300
-鴆	pqw	300
-鴛	qbw	300
-鴨	lwv	300
-鵑	kew	300
-鵲	ajw	300
-齲	hbt	300
+工	a	5450000
+了	b	1500186000
+以	c	100400000
+在	d	974740000
+有	e	613906000
+地	f	101785000
+一	g	134392000
+上	h	284918000
+不	i	590643000
+是	j	1180957000
+中	k	243213000
+国	l	10112000
+同	m	24012000
+民	n	4896000
+为	o	210479000
+这	p	178109000
+我	q	1192789000
+的	r	4828294000
+要	s	396900000
+和	t	664874000
+产	u	2648000
+发	v	69515000
+人	w	250285000
+经	x	13284000
+主	y	10842000
+戒	aa	1266000
+节	ab	5152000
+芭	ac	284000
+其	ad	58168000
+功	ae	2090000
+著	af	3225000
+七	ag	6313000
+牙	ah	3233000
+东	ai	8696000
+划	aj	1591000
+或	ak	83282000
+苗	al	1723000
+黄	am	16135000
+世	an	3253000
+蔗	ao	100000
+劳	ap	1126000
+获	aq	3801000
+区	ar	25334000
+苛	as	119000
+攻	at	1880000
+蒋	au	2451000
+切	av	9716000
+共	aw	9924000
+药	ax	7930000
+芳	ay	2403000
+陈	ba	12941000
+子	bb	19769000
+取	bc	15876000
+随	bd	5721000
+阴	be	2194000
+际	bf	451000
+卫	bg	2059000
+耻	bh	389000
+孙	bi	5484000
+阳	bj	6013000
+职	bk	1051000
+阵	bl	1729000
+出	bm	55547000
+也	bn	404388000
+耿	bo	635000
+院	bp	3519000
+隐	bq	1272000
+孤	br	1092000
+阿	bs	15389000
+降	bt	3488000
+联	bu	3141000
+限	bv	1635000
+队	bw	10367000
+陛	bx	58000
+及	by	77186000
+戏	ca	4360000
+邓	cb	2554000
+又	cc	132893000
+参	cd	1023000
+能	ce	161410000
+对	cf	279642000
+马	cg	12498000
+台	ck	13451000
+观	cm	3281000
+巴	cn	3193000
+允	cq	476000
+矣	ct	1276000
+艰	cv	104000
+难	cw	15640000
+叉	cy	853000
+左	da	7716000
+顾	db	3015000
+友	dc	4041000
+大	dd	106058000
+胡	de	6006000
+夺	df	1083000
+三	dg	26761000
+还	dh	279642000
+耗	di	1100000
+百	dj	4588000
+右	dk	3635000
+奋	dl	277000
+面	dm	13022000
+成	dn	33117000
+矿	do	2400000
+达	dp	9692000
+克	dq	7151000
+原	dr	11213000
+厅	ds	2289000
+故	dt	4669000
+磁	du	544000
+碌	dv	39000
+春	dw	5269000
+龙	dx	9924000
+太	dy	71180000
+毁	ea	1200000
+服	eb	4634000
+肥	ec	2808000
+须	ed	5622000
+月	ee	65397000
+脚	ef	5573000
+且	eg	12175000
+用	eh	168186000
+膛	ei	91000
+胆	ej	1035000
+加	ek	44110000
+舅	el	250000
+觅	em	389000
+力	en	8983000
+脏	eo	1786000
+边	ep	14352000
+胸	eq	1827000
+貌	er	389000
+采	es	2263000
+胜	et	3699000
+脱	eu	2753000
+妥	ev	361000
+办	ew	17518000
+脂	ex	610000
+脑	ey	2258000
+域	fa	1643000
+圾	fb	20000
+去	fc	330876000
+城	fd	7812000
+协	fe	907000
+土	ff	5101000
+二	fg	20319000
+起	fh	29383000
+示	fi	642000
+进	fj	24648000
+喜	fk	3558000
+载	fl	2159000
+南	fm	7350000
+志	fn	3436000
+赤	fo	1130000
+过	fp	111897000
+无	fq	32585000
+垢	fr	203000
+霜	fs	1629000
+才	ft	69949000
+增	fu	2658000
+雪	fv	7151000
+夫	fw	2742000
+盏	fx	292000
+裁	fy	526000
+开	ga	54927000
+击	gb	1074000
+到	gc	296879000
+天	gd	44055000
+表	ge	18141000
+于	gf	73708000
+五	gg	12861000
+下	gh	163638000
+求	gi	6812000
+理	gj	7822000
+事	gk	38942000
+画	gl	8040000
+现	gm	7027000
+与	gn	202250000
+来	go	233997000
+万	gq	25941000
+珠	gr	1777000
+末	gs	2523000
+麦	gt	2513000
+平	gu	8010000
+妻	gv	1463000
+珍	gw	1371000
+互	gx	1223000
+玉	gy	5643000
+虑	ha	243000
+皮	hc	5013000
+非	hd	17475000
+肯	he	2642000
+歧	hf	138000
+睛	hg	181000
+止	hh	1425000
+旧	hj	5456000
+占	hk	10562000
+卤	hl	256000
+贞	hm	640000
+卢	hn	2059000
+眯	ho	242000
+瞎	hp	2132000
+餐	hq	1272000
+盯	hs	842000
+睡	ht	21225000
+瞳	hu	435000
+眼	hv	6142000
+具	hw	2344000
+此	hx	17237000
+眩	hy	130000
+江	ia	5217000
+池	ib	1964000
+汉	ic	3523000
+尖	id	1070000
+肖	ie	2577000
+法	if	18506000
+光	ig	12327000
+小	ih	92013000
+水	ii	27608000
+温	ij	2981000
+溃	ik	179000
+渐	il	1037000
+油	im	5961000
+泥	in	1944000
+淡	io	1981000
+学	ip	28803000
+沟	iq	1802000
+派	ir	6066000
+河	is	3946000
+少	it	31117000
+洋	iu	3567000
+当	iv	52846000
+没	iw	295035000
+涨	ix	11728000
+流	iy	6305000
+暴	ja	1813000
+最	jb	65806000
+紧	jc	4681000
+晨	jd	1506000
+明	je	9887000
+时	jf	117616000
+量	jg	11116000
+申	jh	2151000
+晃	ji	1353000
+日	jj	70124000
+蝇	jk	240000
+曙	jl	99000
+遇	jm	1894000
+电	jn	6752000
+显	jo	2300000
+晕	jp	35555000
+晚	jq	11186000
+蝗	jr	60000
+果	js	4532000
+昨	jt	917000
+暗	ju	2749000
+归	jv	3754000
+蛤	jw	247000
+昆	jx	767000
+景	jy	2819000
+呀	ka	79232000
+啊	kb	83803000
+吧	kc	385205000
+顺	kd	3004000
+另	ke	10842000
+叶	kf	6660000
+号	kg	70299000
+路	kh	20471000
+吵	ki	2570000
+虽	kj	4041000
+吕	kk	2205000
+喂	kl	3754000
+员	km	4026000
+叫	kn	55685000
+嘛	ko	70738000
+喧	kp	206000
+兄	kq	2729000
+听	kr	31156000
+呆	ks	4817000
+吃	kt	65315000
+嗟	ku	237000
+啸	kv	604000
+只	kw	38748000
+哟	kx	7696000
+咬	ky	3558000
+轻	lc	5236000
+因	ld	19893000
+男	le	16792000
+团	lf	7027000
+车	lg	26005000
+四	lh	15010000
+辊	lj	213000
+回	lk	31665000
+田	ll	4781000
+轴	lm	1287000
+思	ln	4404000
+连	lp	26463000
+罗	lq	7793000
+斩	lr	974000
+困	ls	3946000
+图	lt	20548000
+圈	lu	3567000
+轨	lv	456000
+界	lw	3961000
+累	lx	13301000
+较	ly	7414000
+曲	ma	3201000
+邮	mb	736000
+峻	mc	313000
+央	md	435000
+骨	me	2332000
+周	mf	16297000
+峡	mg	340000
+由	mh	46538000
+峭	mi	55000
+则	mj	28270000
+崭	ml	17000
+山	mm	10951000
+岂	mn	503000
+迪	mp	1408000
+见	mq	26266000
+刚	mr	33324000
+崧	ms	48000
+败	mt	1469000
+赠	mu	780000
+内	mw	40881000
+幽	mx	1647000
+丹	my	2418000
+展	na	3377000
+敢	nb	7442000
+怪	nc	13739000
+居	nd	2926000
+导	nf	2043000
+那	ng	269381000
+收	nh	16855000
+尿	ni	1791000
+慢	nj	14352000
+避	nk	1029000
+惭	nl	69000
+届	nm	2341000
+已	nn	43347000
+屡	no	554000
+忱	np	66000
+懈	nq	94000
+怕	nr	22787000
+必	nt	3878000
+习	nu	665000
+恨	nv	4102000
+惟	nw	706000
+惯	nx	762000
+心	ny	20168000
+度	oa	11468000
+籽	ob	341000
+序	oc	828000
+类	od	19235000
+粗	oe	2172000
+庄	of	3153000
+业	og	5470000
+店	oh	11612000
+应	oi	20243000
+烛	oj	260000
+燥	ok	488000
+烟	ol	4763000
+庙	om	1053000
+断	on	4835000
+火	oo	7451000
+迷	op	3703000
+底	oq	5497000
+煌	or	237000
+灯	os	4376000
+庭	ot	1513000
+料	ou	3523000
+数	ov	13153000
+府	ow	1757000
+庇	ox	93000
+广	oy	3745000
+宽	pa	3177000
+字	pb	16750000
+害	pd	2854000
+农	pe	2318000
+守	pf	3290000
+定	pg	14898000
+官	ph	4437000
+宵	pi	200000
+审	pj	993000
+宫	pk	2702000
+军	pl	5771000
+宙	pm	106000
+密	pn	2338000
+灾	po	552000
+之	pp	49530000
+冤	pq	472000
+宾	pr	813000
+宁	ps	3897000
+客	pt	4081000
+实	pu	3087000
+安	pv	11597000
+空	pw	10992000
+它	px	58897000
+社	py	2966000
+错	qa	22088000
+迎	qb	1368000
+色	qc	7601000
+然	qd	4290000
+解	qe	5545000
+钱	qf	55755000
+印	qg	3118000
+外	qh	20471000
+销	qi	903000
+旬	qj	351000
+名	qk	21788000
+甸	ql	215000
+负	qm	2850000
+饭	qn	11199000
+炙	qo	127000
+锭	qp	347000
+多	qq	154137000
+铁	qr	5369000
+钉	qs	655000
+儿	qt	15408000
+匀	qu	343000
+争	qv	2564000
+欠	qw	2805000
+锴	qx	58000
+久	qy	8100000
+找	ra	78056000
+报	rb	11312000
+把	rc	165484000
+振	rd	1517000
+摇	re	1097000
+质	rf	1873000
+后	rg	134560000
+年	rh	105268000
+朱	ri	5587000
+提	rj	8578000
+损	rk	1081000
+摆	rl	2364000
+制	rm	4902000
+气	rn	9442000
+扩	ro	659000
+近	rp	15029000
+换	rq	32585000
+折	rr	3927000
+打	rs	107925000
+手	rt	16196000
+拉	ru	25270000
+热	rv	12281000
+失	rw	1804000
+指	rx	8783000
+护	ry	1173000
+模	sa	1689000
+李	sb	14513000
+权	sc	5707000
+顶	sd	12733000
+棚	se	651000
+村	sf	11088000
+本	sg	24833000
+相	sh	12374000
+档	si	2850000
+查	sj	13251000
+可	sk	68911000
+楞	sl	506000
+贾	sm	1845000
+杨	sn	10328000
+杰	so	2963000
+枕	sp	1038000
+构	sq	479000
+析	sr	285000
+林	ss	12069000
+格	st	13038000
+样	su	14677000
+根	sv	6854000
+机	sw	11612000
+楷	sx	228000
+术	sy	2278000
+长	ta	13911000
+秀	tb	5013000
+么	tc	110511000
+知	td	6669000
+务	te	885000
+等	tf	182604000
+生	tg	20268000
+处	th	13722000
+秒	ti	5204000
+得	tj	75568000
+各	tk	29019000
+备	tl	1571000
+向	tm	52126000
+乐	tn	6513000
+秋	to	3839000
+管	tp	15029000
+物	tq	5615000
+稀	tr	751000
+条	ts	12498000
+笔	tt	3249000
+科	tu	5764000
+很	tv	160208000
+答	tw	3087000
+第	tx	24313000
+入	ty	10589000
+并	ua	79035000
+闻	ub	2526000
+痛	uc	6235000
+头	ud	20243000
+前	ue	46770000
+斗	uf	2548000
+着	ug	87757000
+站	uh	13654000
+冰	ui	4841000
+间	uj	10668000
+问	uk	49777000
+单	ul	12374000
+端	um	3825000
+决	un	854000
+普	uo	2269000
+次	uq	21278000
+亲	us	6778000
+道	ut	16155000
+立	uu	4957000
+兼	uv	3049000
+准	uw	4543000
+北	ux	6464000
+门	uy	14714000
+媒	va	433000
+好	vb	378543000
+即	vc	17366000
+姑	vd	592000
+退	ve	7395000
+寻	vf	2300000
+建	vg	9016000
+录	vi	2662000
+旭	vj	1145000
+如	vk	37936000
+姻	vl	30000
+刀	vn	5409000
+灵	vo	3722000
+嫁	vp	1884000
+婚	vq	1425000
+婢	vr	67000
+杂	vs	2519000
+九	vt	5217000
+嫌	vu	1751000
+妇	vv	620000
+姆	vx	752000
+娘	vy	3079000
+代	wa	5504000
+他	wb	343908000
+公	wc	5026000
+做	wd	154137000
+佣	we	103000
+会	wf	208391000
+全	wg	25876000
+个	wh	245957000
+偿	wi	192000
+介	wj	1122000
+保	wk	4532000
+佃	wl	48000
+仙	wm	2749000
+假	wn	8140000
+伙	wo	271000
+你	wq	973526000
+风	wr	12099000
+体	ws	5566000
+八	wt	6677000
+位	wu	14033000
+分	wv	28803000
+从	ww	126905000
+化	wx	11875000
+信	wy	11312000
+红	xa	12941000
+级	xb	17388000
+弘	xc	797000
+顷	xd	108000
+组	xe	22421000
+线	xf	16338000
+纯	xg	4448000
+引	xh	4195000
+纱	xi	679000
+费	xj	10112000
+强	xk	19428000
+细	xl	3153000
+纲	xm	387000
+纪	xn	1480000
+继	xo	2685000
+缩	xp	956000
+约	xq	11468000
+缴	xr	571000
+张	xt	27300000
+弱	xu	3273000
+绿	xv	4675000
+给	xw	191937000
+比	xx	68654000
+统	xy	776000
+谋	ya	1058000
+邡	yb	4000
+充	yc	2904000
+诚	yd	1521000
+衣	ye	2516000
+计	yf	2476000
+请	yg	55964000
+让	yh	97928000
+刘	yj	11439000
+就	yk	558432000
+谓	yl	732000
+市	ym	18050000
+记	yn	6360000
+变	yo	13218000
+谊	yp	181000
+询	yq	269000
+义	yr	2504000
+订	ys	3616000
+放	yt	26038000
+说	yu	338803000
+良	yv	2770000
+六	yw	8090000
+率	yx	6211000
+方	yy	12765000
+擊	lb	11000
+盡	vh	52000
+縣	hi	19000
+馬	co	78000
+齡	hb	5000
+匿	aad	149000
+苷	aaf	161000
+芽	aah	600000
+苣	aan	16000
+荛	aat	8000
+荫	abe	304000
+蒸	abi	1404000
+茁	abm	24000
+芤	abn	8000
+萨	abu	1956000
+芨	aby	16000
+茎	aca	417000
+苔	ack	392000
+茅	acn	449000
+苊	adb	7000
+蕻	adc	6000
+葳	adg	62000
+荐	adh	391000
+藉	adi	209000
+若	adk	11227000
+项	adm	4675000
+藏	adn	2119000
+基	adw	3694000
+茂	adx	933000
+莽	ady	135000
+莩	aeb	2000
+荔	aee	153000
+苴	aeg	33000
+茄	aek	231000
+藐	aer	51000
+菜	aes	7620000
+散	aet	3585000
+藤	aeu	893000
+荽	aev	5000
+苏	aew	4634000
+邯	afb	34000
+芸	afc	743000
+蒜	afi	453000
+薹	afk	15000
+蕾	afl	787000
+苇	afn	273000
+荸	afp	3000
+芜	afq	106000
+某	afs	12623000
+蓍	aft	15000
+蔷	afu	104000
+芙	afw	351000
+荆	aga	408000
+莆	age	51000
+芋	agf	109000
+廿	agh	355000
+蕙	agj	196000
+蔌	agk	8000
+芾	agm	15000
+莱	ago	1188000
+葬	agq	514000
+茉	ags	112000
+廾	agt	1
+苹	agu	238000
+萋	agv	9000
+荑	agx	12000
+蘧	aha	16000
+菲	ahd	1773000
+菽	ahg	27000
+熙	ahk	965000
+卧	ahn	639000
+雅	aht	2996000
+茈	ahx	6000
+蕖	aia	9000
+范	aib	2843000
+菹	aie	13000
+薄	aig	1255000
+菠	aih	30000
+莎	aii	341000
+藻	aik	309000
+荡	ain	682000
+鸫	aiq	9000
+蒎	air	7000
+菏	ais	28000
+落	ait	5191000
+茫	aiy	124000
+蕞	ajb	26000
+莫	ajd	4509000
+萌	aje	1004000
+菖	ajj	9000
+蔓	ajl	149000
+葛	ajq	1383000
+蓝	ajt	7677000
+郾	ajv	29000
+葺	akb	25000
+革	akf	540000
+勤	akg	1394000
+匮	akh	44000
+颧	akk	30000
+莴	akm	7000
+燕	aku	2261000
+蔑	ald	60000
+薯	alf	141000
+葸	aln	13000
+莲	alp	1431000
+萝	alq	329000
+菌	alt	1152000
+匦	alv	14000
+英	amd	4588000
+茼	amg	9000
+匝	amh	149000
+苘	amk	105000
+苋	amq	22000
+芮	amw	202000
+苠	ana	5000
+蔚	anf	381000
+蔬	anh	65000
+薜	ank	27000
+贳	anm	4000
+蕊	ann	415000
+蓼	anw	49000
+荩	any	16000
+蘑	aos	63000
+薮	aov	24000
+菪	apd	6000
+蒙	apf	2191000
+莹	apg	824000
+菅	aph	33000
+荥	api	7000
+萤	apj	89000
+营	apk	1701000
+荤	apl	453000
+茕	apn	25000
+荧	apo	62000
+莺	apq	216000
+荣	aps	3233000
+荦	apt	10000
+蓉	apw	788000
+萦	apx	99000
+芪	aqa	31000
+苑	aqb	1349000
+萏	aqe	3000
+葡	aqg	174000
+荀	aqj	137000
+敬	aqk	1409000
+苞	aqn	200000
+菊	aqo	1046000
+葱	aqr	869000
+荻	aqt	150000
+芡	aqw	55000
+芍	aqy	60000
+葩	arc	36000
+菝	ard	2000
+瓯	arg	53000
+茱	ari	29000
+欧	arq	3041000
+萆	art	4000
+殴	arw	163000
+苯	asg	639000
+葙	ash	15000
+菥	asr	7000
+菘	asw	31000
+苌	ata	29000
+莠	atb	14000
+医	atd	1390000
+芊	atf	88000
+董	atg	2494000
+蓰	ath	4000
+莉	atj	1093000
+蓖	atl	14000
+薇	atm	1108000
+蕃	ato	97000
+藜	atq	54000
+莪	atr	431000
+萎	atv	140000
+莓	atx	94000
+蒴	aub	6000
+薏	auj	29000
+菩	auk	41000
+蕲	aul	20000
+蔽	aum	122000
+茨	auq	456000
+薪	aus	462000
+蒺	aut	3000
+蒹	auv	14000
+蔺	auw	99000
+菇	avd	252000
+茛	ave	6000
+荨	avf	14000
+萧	avi	2092000
+茹	avk	574000
+芄	avy	7000
+苍	awb	867000
+蓊	awc	8000
+茯	awd	11000
+蔡	awf	2526000
+葵	awg	397000
+莜	awh	41000
+芥	awj	66000
+葆	awk	167000
+恭	awn	432000
+茶	aws	4823000
+荏	awt	21000
+蓓	awu	163000
+芬	awv	1301000
+巫	aww	470000
+花	awx	23744000
+恐	awy	985000
+荭	axa	16000
+荮	axf	2000
+莼	axg	26000
+蕴	axj	328000
+芗	axt	25000
+荜	axx	47000
+茺	ayc	4000
+苄	ayh	49000
+蔼	ayj	53000
+蓑	ayk	51000
+荒	ayn	652000
+鸢	ayq	104000
+蓠	ayr	14000
+蔟	ayt	15000
+蒂	ayu	885000
+莨	ayv	12000
+萃	ayw	124000
+蓄	ayx	366000
+陬	bbc	15000
+陉	bca	9000
+聂	bcc	810000
+聚	bci	2255000
+盈	bcl	994000
+娶	bcv	1577000
+隋	bda	339000
+堕	bde	272000
+承	bdi	1397000
+陌	bdj	234000
+陇	bdx	155000
+阻	beg	638000
+孺	bfd	57000
+陡	bfh	330000
+阱	bfj	31000
+阮	bfq	686000
+陵	bfw	732000
+陆	bgb	3000000
+耳	bgh	1740000
+隔	bgk	1866000
+陋	bgm	86000
+阢	bgq	7000
+陕	bgu	284000
+陂	bhc	39000
+蚩	bhg	17000
+陟	bhh	22000
+鼐	bhn	22000
+函	bib	949000
+丞	big	160000
+隙	bij	169000
+逊	bip	370000
+陧	bjf	2000
+隅	bjm	132000
+隰	bjx	13000
+亟	bkc	41000
+聩	bkh	12000
+陨	bkm	64000
+勐	ble	63000
+隈	blg	16000
+祟	bmf	43000
+聘	bmg	487000
+粜	bmo	10000
+耽	bpq	62000
+聍	bps	4000
+陀	bpx	420000
+陷	bqe	873000
+孢	bqn	72000
+陶	bqr	1708000
+聊	bqt	15975000
+阪	brc	65000
+隍	brg	11000
+隗	brq	25000
+陴	brt	5000
+聒	btd	14000
+陲	btf	17000
+隆	btg	1472000
+阼	bth	6000
+隧	bue	47000
+障	buj	270000
+聪	buk	734000
+隘	buw	88000
+附	bwf	1595000
+除	bwg	8546000
+阶	bwj	567000
+聆	bwy	101000
+孩	byn	863000
+颈	cad	767000
+劲	cae	2175000
+迳	cap	40000
+巯	cay	10000
+桑	ccc	1415000
+叁	cdd	445000
+毵	cde	5000
+畚	cdl	9000
+通	ceh	8398000
+熊	cex	3811000
+怼	cfn	16000
+驱	cga	570000
+骤	cgb	190000
+骚	cgc	1022000
+骑	cgd	2295000
+驵	cge	8000
+骊	cgg	124000
+骒	cgj	7000
+驶	cgk	287000
+骡	cgl	66000
+骋	cgm	56000
+骣	cgn	2000
+驼	cgp	200000
+驹	cgq	137000
+驳	cgr	263000
+骠	cgs	38000
+骄	cgt	193000
+骥	cgu	147000
+验	cgw	720000
+骗	cgy	5243000
+邰	ckb	46000
+怠	ckn	77000
+炱	cko	3000
+迨	ckp	22000
+预	cnh	1313000
+欢	cqw	1313000
+鸡	cqy	4509000
+牟	ctg	214000
+逡	cwt	6000
+蚤	cyj	53000
+厮	dad	96000
+砑	dah	7000
+礴	dai	12000
+厝	daj	65000
+砸	dam	6923000
+碟	dan	1824000
+礞	dap	9000
+奁	dar	19000
+硗	dat	6000
+砌	dav	275000
+礤	daw	16000
+硭	day	4000
+础	dbm	40000
+磉	dcc	2000
+碜	dcd	14000
+鬃	dce	72000
+码	dcg	4046000
+肆	dcv	324000
+雄	dcw	1845000
+套	ddc	7960000
+磊	ddd	889000
+碱	ddg	535000
+厦	ddh	209000
+硕	ddm	555000
+厌	ddy	325000
+郁	deb	739000
+鹕	deq	6000
+奔	dfa	1469000
+磕	dfc	420000
+辱	dfe	246000
+奎	dff	670000
+奈	dfi	828000
+夸	dfn	1613000
+奢	dft	136000
+压	dfy	4148000
+研	dga	1354000
+砘	dgb	5000
+古	dgh	4404000
+硬	dgj	4526000
+感	dgk	7460000
+礓	dgl	5000
+碛	dgm	19000
+厉	dgq	528000
+砰	dgu	103000
+威	dgv	2373000
+戌	dgx	105000
+戛	dha	28000
+存	dhb	4982000
+破	dhc	7313000
+慧	dhd	1573000
+甭	dhe	252000
+歪	dhg	1361000
+艳	dhq	1481000
+夏	dht	4503000
+契	dhv	295000
+耩	dia	12000
+耔	dib	11000
+耙	dic	63000
+耨	did	63000
+硝	die	159000
+耕	dif	439000
+耜	dih	18000
+耦	dij	58000
+耧	dio	19000
+砂	dit	739000
+耠	diw	9000
+耪	diy	6000
+厚	djb	3079000
+厘	djf	266000
+碍	djg	248000
+砷	djh	178000
+奄	djn	41000
+碣	djq	18000
+碘	dma	343000
+碳	dmd	684000
+碉	dmf	27000
+硐	dmg	25000
+布	dmh	4781000
+而	dmj	135908000
+贰	dmn	432000
+砚	dmq	239000
+碾	dna	167000
+臧	dnd	227000
+嘏	dnh	4000
+尴	dnj	13000
+尥	dnq	8000
+砀	dnr	22000
+尬	dnw	231000
+盛	dnx	2773000
+尤	dny	1339000
+盔	dol	209000
+磷	doq	569000
+碇	dpg	42000
+碗	dpq	1854000
+牵	dpt	927000
+砣	dpx	89000
+砥	dqa	25000
+兢	dqd	49000
+确	dqe	1082000
+砍	dqw	2746000
+愿	dri	3339000
+爽	drr	10536000
+碑	drt	550000
+厢	dsh	281000
+碴	dsj	74000
+奇	dsk	2926000
+邦	dtb	1708000
+寿	dtf	1058000
+砟	dth	9000
+硌	dtk	55000
+硇	dtl	3000
+砾	dtn	61000
+砭	dtp	27000
+硪	dtr	192000
+厥	dub	129000
+辜	duf	168000
+鹩	duj	7000
+碚	duk	13000
+碰	duo	2812000
+厩	dvc	36000
+砼	dwa	227000
+舂	dwe	33000
+奏	dwg	643000
+蠢	dwj	641000
+砜	dwr	29000
+秦	dwt	3797000
+雁	dww	926000
+礁	dwy	146000
+砩	dxj	6000
+砒	dxx	8000
+袭	dxy	462000
+硫	dyc	387000
+飙	dyd	443000
+礅	dyk	11000
+态	dyn	883000
+磅	dyu	528000
+碎	dyw	1392000
+戍	dyx	97000
+胨	eai	4000
+朦	eap	74000
+郛	ebb	6000
+乳	ebn	1092000
+胫	eca	63000
+胎	eck	962000
+肱	edc	42000
+胯	edf	113000
+胚	edh	224000
+腌	edj	274000
+腻	edm	1055000
+腠	edw	27000
+胧	edx	55000
+肽	edy	266000
+脬	eeb	6000
+勰	eee	16000
+鹏	eeq	1549000
+胁	eew	165000
+肢	efc	184000
+肼	efj	30000
+膨	efk	91000
+腩	efm	44000
+肟	efn	37000
+脖	efp	175000
+朊	efq	22000
+豺	eft	34000
+肤	efw	282000
+肫	egb	16000
+县	egc	7573000
+爰	egd	37000
+助	ege	1559000
+膈	egk	66000
+肺	egm	1611000
+雎	egw	25000
+胰	egx	139000
+叟	ehc	112000
+腓	ehd	46000
+胩	ehg	4000
+胪	ehn	11000
+胱	eig	19000
+盥	eil	7000
+腽	ejl	5000
+腥	ejt	240000
+驾	ekc	564000
+肿	ekh	859000
+臊	ekk	61000
+贺	ekm	1538000
+迦	ekp	380000
+架	eks	3782000
+袈	eky	6000
+胭	eld	27000
+舆	elg	117000
+腮	eln	209000
+爵	elv	299000
+腆	ema	19000
+胴	emg	13000
+肭	emw	3000
+脲	eni	128000
+肠	enr	900000
+鼠	enu	1388000
+膦	eoq	23000
+臁	eou	8000
+腑	eow	72000
+受	epc	15389000
+爱	epd	31546000
+脓	epe	261000
+脘	epf	36000
+腚	epg	111000
+腕	epq	378000
+膑	epr	15000
+胺	epv	338000
+腔	epw	812000
+胝	eqa	13000
+脆	eqd	583000
+朐	eqk	7000
+胞	eqn	271000
+舄	eqo	17000
+肷	eqw	4000
+豹	eqy	454000
+胍	erc	31000
+腺	eri	283000
+遥	erm	721000
+邈	erq	62000
+脎	ers	2000
+脾	ert	494000
+彩	ese	2127000
+膘	esf	110000
+腰	esv	2606000
+膝	esw	341000
+胀	eta	407000
+臼	eth	72000
+腹	etj	870000
+胳	etk	23000
+貔	etl	4000
+彡	ett	87000
+豸	ety	27000
+胼	eua	6000
+腾	eud	1209000
+胖	eug	4710000
+臆	euj	32000
+腿	eve	4066000
+貂	evk	118000
+股	ewc	16667000
+胗	ewe	21000
+脍	ewf	24000
+脸	ewg	7322000
+貅	ews	15000
+脞	eww	5000
+奚	exd	215000
+脐	eyj	161000
+膻	eyl	43000
+脉	eyn	972000
+膀	eyu	52000
+胶	eyw	1356000
+臃	eyx	11000
+堪	fad	473000
+霰	fae	32000
+霸	fak	793000
+贲	fam	55000
+堞	fan	12000
+塔	faw	3616000
+却	fcb	43347000
+动	fce	9465000
+盍	fcl	13000
+翅	fcn	412000
+运	fcp	3011000
+魂	fcr	1506000
+埃	fct	834000
+雳	fde	10000
+震	fdf	1549000
+坏	fdh	10112000
+埯	fdj	3000
+需	fdm	6368000
+塬	fdr	60000
+垅	fdx	47000
+堋	fee	11000
+埒	fef	10000
+霾	fej	80000
+霓	feq	145000
+坛	ffc	910000
+填	ffh	4606000
+款	ffi	6685000
+恚	ffn	26000
+堵	fft	1280000
+垤	fgc	7000
+博	fge	5007000
+圩	fgf	62000
+干	fgg	22116000
+垣	fgj	173000
+塥	fgk	1000
+垭	fgo	39000
+坪	fgu	752000
+墟	fha	110000
+趣	fhb	584000
+坡	fhc	1135000
+霏	fhd	119000
+趄	fhe	8000
+赴	fhh	2178000
+趟	fhi	1603000
+坫	fhk	7000
+盐	fhl	2175000
+武	fhn	3161000
+趋	fhq	643000
+赵	fhr	6376000
+趱	fht	12000
+超	fhv	9875000
+真	fhw	65153000
+霄	fie	271000
+霈	fig	46000
+嫠	fit	5000
+墚	fiv	3000
+朝	fjf	3764000
+坦	fjg	728000
+墁	fjl	8000
+塌	fjn	503000
+埸	fjq	28000
+颉	fkd	64000
+袁	fke	2210000
+埕	fkg	20000
+酃	fkk	10000
+埙	fkm	37000
+鼓	fku	1232000
+哉	fkx	712000
+戴	fla	4306000
+塄	fly	7000
+垌	fmg	11000
+垲	fmn	5000
+献	fmu	966000
+堀	fnb	34000
+霞	fnh	1240000
+墀	fni	25000
+霹	fnk	24000
+卖	fnu	35689000
+块	fnw	16563000
+坭	fnx	20000
+专	fny	2662000
+郝	fob	1012000
+赫	fof	861000
+塘	fov	1020000
+勃	fpb	347000
+垸	fpf	32000
+壹	fpg	785000
+毂	fpl	39000
+壶	fpo	731000
+壳	fpw	1521000
+索	fpx	2303000
+坻	fqa	6000
+顽	fqd	106000
+鼋	fqk	21000
+雹	fqn	35000
+远	fqp	12498000
+均	fqu	9826000
+坎	fqw	660000
+坂	frc	155000
+埤	frt	5000
+坼	fry	18000
+堙	fsf	8000
+坷	fsk	89000
+霖	fss	722000
+栽	fsx	643000
+教	ftb	9371000
+雾	fte	1346000
+霆	ftf	243000
+考	ftg	16604000
+埏	fth	2000
+者	ftj	29752000
+垧	ftm	7000
+圪	ftn	34000
+老	ftx	39924000
+丧	fue	421000
+幸	fuf	881000
+境	fuj	761000
+培	fuk	1119000
+啬	ful	28000
+霎	fuv	19000
+垠	fve	39000
+埭	fvi	43000
+埽	fvp	8000
+替	fwf	3257000
+规	fwm	1058000
+埠	fwn	258000
+垛	fws	107000
+赍	fww	31000
+零	fwy	3091000
+坳	fxe	92000
+霭	fyj	78000
+壤	fyk	96000
+垓	fyn	12000
+坑	fyw	1708000
+邢	gab	654000
+琪	gad	911000
+形	gae	2865000
+甙	gaf	93000
+琊	gah	11000
+瑾	gak	309000
+瑛	gam	364000
+式	gan	11075000
+珙	gaw	16000
+顿	gbn	1820000
+至	gcf	17782000
+玛	gcg	1221000
+瑚	gde	28000
+环	gdh	3091000
+蚕	gdj	308000
+吞	gdk	745000
+顼	gdm	21000
+忝	gdn	38000
+琦	gds	636000
+珑	gdx	119000
+瑗	geg	37000
+甫	geh	636000
+珈	gek	103000
+靓	gem	1509000
+逐	gep	778000
+静	geq	4902000
+瑶	ger	672000
+珐	gfc	31000
+盂	gfl	55000
+玮	gfn	412000
+迂	gfp	50000
+玩	gfq	67131000
+琶	ggc	45000
+琢	gge	100000
+王	ggg	20625000
+球	ggi	8740000
+瑟	ggn	574000
+琴	ggw	2722000
+琵	ggx	22000
+珏	ggy	198000
+琥	gha	44000
+玻	ghc	183000
+焉	ghg	601000
+玷	ghk	26000
+丐	ghn	128000
+璨	ghq	57000
+政	ght	1467000
+琐	gim	131000
+救	giy	3373000
+亘	gjg	63000
+惠	gjh	1777000
+更	gjr	48734000
+琨	gjx	142000
+囊	gkh	817000
+整	gki	7151000
+副	gkl	17045000
+融	gkm	1118000
+带	gkp	38459000
+吏	gkr	261000
+豆	gku	1856000
+柬	gli	105000
+琏	glp	67000
+遭	gma	3873000
+瑞	gmd	2391000
+再	gmf	120734000
+刺	gmi	1445000
+珊	gmm	627000
+两	gmw	16584000
+丽	gmy	3385000
+珉	gna	158000
+琚	gnd	29000
+欤	gng	49000
+瑕	gnh	83000
+瓦	gnn	3011000
+严	god	2385000
+亚	gog	4107000
+赉	gom	33000
+琰	goo	126000
+瑭	gov	20000
+琮	gpf	59000
+珲	gpl	25000
+琬	gpq	61000
+琛	gpw	288000
+殛	gqb	29000
+殆	gqc	69000
+殂	gqe	14000
+残	gqf	1738000
+列	gqj	6282000
+殒	gqk	39000
+殃	gqm	58000
+迈	gqp	1160000
+殉	gqq	58000
+殊	gqr	288000
+熬	gqt	1693000
+殚	gqu	30000
+殓	gqw	39000
+死	gqx	36726000
+玖	gqy	331000
+碧	grd	1203000
+瑰	grq	85000
+珂	gsk	279000
+琳	gss	1647000
+瓒	gtf	60000
+珩	gtg	69000
+珞	gtk	92000
+璁	gtl	46000
+夹	gud	2332000
+璋	guj	176000
+瑙	gvt	55000
+玳	gwa	32000
+瑜	gwg	539000
+玢	gwv	15000
+玲	gwy	1689000
+纛	gxh	22000
+素	gxi	4957000
+夷	gxw	424000
+琉	gyc	105000
+斑	gyg	989000
+琼	gyk	921000
+璃	gyr	110000
+班	gyt	11860000
+琅	gyv	125000
+虐	haa	744000
+虏	hae	124000
+瞒	hag	398000
+虞	hak	505000
+瞄	hal	526000
+虚	hao	2018000
+眍	har	17000
+虎	haw	2911000
+虔	hay	72000
+颇	hcd	1077000
+眙	hck	4000
+眸	hct	294000
+睃	hcw	6000
+睚	hdf	8000
+辈	hdh	421000
+瞍	heh	5000
+瞬	hep	287000
+睨	heq	45000
+睬	hes	218000
+瞌	hfc	9000
+眭	hff	20000
+睹	hft	174000
+睦	hfw	147000
+盹	hgb	72000
+盱	hgf	20000
+卡	hgh	30770000
+叔	hgi	1178000
+忐	hgn	5000
+睐	hgo	61000
+睫	hgv	65000
+频	hhd	806000
+目	hhh	1983000
+丨	hhl	77000
+瞿	hhw	251000
+眦	hhx	34000
+瞠	hip	14000
+眇	hit	22000
+卓	hjf	1329000
+桌	hjs	1227000
+战	hka	3991000
+觇	hkm	26000
+乩	hkn	11000
+点	hko	137956000
+鹾	hlr	16000
+卣	hmn	19000
+眠	hna	545000
+瞰	hnb	27000
+鼎	hnd	825000
+凹	hnm	526000
+鸬	hnq	23000
+瞩	hnt	23000
+瞵	hoq	2000
+㢟	hpd	1
+睿	hpg	478000
+瞑	hpj	28000
+眈	hpq	13000
+粲	hqc	55000
+瞻	hqd	154000
+眺	hqi	430000
+眵	hqq	2000
+睁	hqv	316000
+睥	hrt	3000
+瞟	hsf	248000
+瞅	hto	348000
+眨	htp	340000
+睇	hux	4939000
+龄	hwb	582000
+瞪	hwg	457000
+盼	hwv	1100000
+瞧	hwy	1246000
+砦	hxd	24000
+些	hxf	21951000
+赀	hxm	12000
+觜	hxq	16000
+柴	hxs	978000
+雌	hxw	341000
+紫	hxx	3099000
+訾	hxy	36000
+湛	iad	284000
+泔	iaf	9000
+满	iag	12039000
+漠	iaj	204000
+灌	iak	2064000
+潢	iam	23000
+涝	iap	177000
+鸿	iaq	1246000
+沤	iar	49000
+柒	ias	253000
+浇	iat	711000
+沏	iav	80000
+洪	iaw	2297000
+滠	ibc	8000
+泐	ibe	25000
+涵	ibi	1185000
+滁	ibw	33000
+汲	iby	132000
+泾	ica	116000
+渗	icd	314000
+涌	ice	736000
+泽	icg	2235000
+治	ick	3536000
+滩	icw	570000
+汊	icy	48000
+湖	ide	3137000
+涯	idf	312000
+沣	idh	92000
+尜	idi	6000
+淹	idj	292000
+湎	idm	5000
+源	idr	4426000
+涛	idt	1601000
+潦	idu	28000
+溱	idw	29000
+泷	idx	48000
+汰	idy	70000
+浮	ieb	1008000
+淝	iec	20000
+滔	iee	118000
+沮	ieg	48000
+溲	ieh	13000
+削	iej	381000
+逍	iep	130000
+淫	iet	1150000
+溪	iex	1301000
+灞	ifa	113000
+溘	ifc	7000
+濡	ifd	93000
+潮	ifj	1394000
+洁	ifk	1187000
+污	ifn	375000
+渤	ifp	106000
+沅	ifq	115000
+渚	ift	145000
+潜	ifw	735000
+浅	ifx	1637000
+沌	igb	25000
+添	igd	2385000
+清	ige	8578000
+沔	igh	24000
+洹	igj	34000
+滞	igk	328000
+沛	igm	290000
+涞	igo	31000
+耀	igq	1004000
+沫	igs	307000
+浃	igu	8000
+举	igw	2164000
+滤	iha	245000
+波	ihc	5395000
+涉	ihh	696000
+渺	ihi	143000
+淖	ihj	37000
+沾	ihk	737000
+浈	ihm	12000
+泸	ihn	47000
+瀣	ihq	9000
+濉	ihw	9000
+消	iie	1489000
+淼	iii	224000
+淌	iim	270000
+沙	iit	4071000
+瀑	ija	194000
+漫	ijl	945000
+溻	ijn	15000
+湿	ijo	1838000
+渴	ijq	429000
+滥	ijt	425000
+混	ijx	7535000
+涓	ike	222000
+渑	ikj	2000
+澡	ikk	1029000
+涡	ikm	162000
+涸	ild	37000
+渭	ile	157000
+涠	ilf	8000
+洄	ilk	24000
+涟	ilp	100000
+泅	ilw	50000
+漯	ilx	6000
+澧	ima	51000
+湍	imd	43000
+滑	ime	1467000
+溅	imf	416000
+洞	img	2922000
+测	imj	3189000
+尚	imk	3912000
+涔	imw	105000
+泯	ina	101000
+潺	inb	22000
+漏	inf	1850000
+渥	ing	85000
+湄	inh	109000
+涮	inm	272000
+汤	inr	4871000
+泼	int	655000
+濯	inw	72000
+渡	ioa	1108000
+瀵	iol	24000
+漉	ion	35000
+濂	iou	107000
+溏	iov	54000
+黉	ipa	7000
+浓	ipe	1519000
+尝	ipf	1032000
+演	ipg	4606000
+涫	iph	8000
+泶	ipi	4000
+溟	ipj	330000
+党	ipk	4354000
+浑	ipl	278000
+觉	ipm	2815000
+沈	ipq	6710000
+滨	ipr	643000
+泞	ips	9000
+喾	ipt	6000
+滓	ipu	20000
+深	ipw	6820000
+沱	ipx	76000
+澹	iqd	37000
+洮	iqi	35000
+洵	iqj	74000
+浼	iqk	30000
+涣	iqm	50000
+泡	iqn	5700000
+淘	iqr	943000
+漪	iqt	149000
+汹	irb	12000
+淆	ird	12000
+洙	iri	117000
+汽	irn	416000
+浙	irr	402000
+激	iry	594000
+漂	isf	901000
+潭	isj	586000
+淅	isr	29000
+淋	iss	781000
+漆	isw	1018000
+洚	ita	16000
+沲	itb	4000
+活	itd	8740000
+劣	ite	291000
+浩	itf	1631000
+省	ith	13586000
+潲	iti	6000
+洛	itk	1822000
+洫	itl	3000
+澳	itm	857000
+泺	itn	11000
+潘	ito	2491000
+泛	itp	845000
+涤	its	143000
+滗	itt	59000
+海	itx	12451000
+溯	iub	135000
+湔	iue	13000
+涧	iuj	260000
+涪	iuk	34000
+溢	iuw	401000
+滋	iux	317000
+溉	ivc	19000
+渌	ivi	30000
+沼	ivk	125000
+淄	ivl	29000
+浸	ivp	569000
+染	ivs	1276000
+梁	ivw	4148000
+涩	ivy	553000
+沧	iwb	418000
+脊	iwe	230000
+浍	iwf	16000
+涂	iwg	1910000
+沿	iwk	1672000
+濮	iwo	119000
+滏	iwr	21000
+汾	iwv	86000
+浴	iww	1203000
+沦	iwx	97000
+淮	iwy	403000
+泓	ixc	239000
+沸	ixj	175000
+溺	ixu	64000
+潍	ixw	38000
+澈	iyc	262000
+注	iyg	2808000
+汴	iyh	45000
+济	iyj	949000
+淳	iyk	323000
+澶	iyl	65000
+沪	iyn	1441000
+湾	iyo	1416000
+漓	iyr	57000
+洲	iyt	1298000
+滴	iyu	11816000
+浪	iyv	2108000
+液	iyw	1859000
+泫	iyx	24000
+蟒	jad	92000
+蚶	jaf	15000
+蚜	jah	60000
+蜡	jaj	454000
+蜮	jak	5000
+蠛	jal	4000
+蟥	jam	2000
+蝶	jan	1018000
+蠓	jap	10000
+晓	jat	2791000
+蜢	jbl	6000
+肾	jce	1252000
+坚	jcf	894000
+蚂	jcg	22000
+贤	jcm	1687000
+蛑	jct	3000
+竖	jcu	546000
+蝴	jde	25000
+蝰	jdf	12000
+蚌	jdh	95000
+晟	jdn	273000
+螈	jdr	7000
+螓	jdw	3000
+蜉	jeb	4000
+暖	jeg	1474000
+螋	jeh	8000
+盟	jel	1166000
+暧	jep	114000
+野	jfc	4734000
+蛙	jff	354000
+昧	jfi	220000
+蟛	jfk	6000
+蝻	jfm	8000
+暑	jft	147000
+蚨	jfw	4000
+蛭	jgc	18000
+昊	jgd	567000
+晴	jge	1513000
+题	jgh	4442000
+蟪	jgj	7000
+晤	jgk	149000
+师	jgm	4963000
+蛱	jgu	5000
+勖	jhe	33000
+虫	jhn	1966000
+蛸	jie	8000
+螳	jip	9000
+曝	jja	263000
+晶	jjj	1240000
+蝎	jjq	166000
+蜾	jjs	4000
+蜈	jkg	30000
+蜗	jkm	67000
+曼	jlc	1506000
+蝈	jlg	26000
+蛔	jlk	16000
+螺	jlx	314000
+蛐	jma	6000
+映	jmd	921000
+蜩	jmf	16000
+愚	jmh	501000
+蚬	jmq	32000
+蚋	jmw	9000
+暇	jnh	132000
+遢	jnp	15000
+曜	jnw	205000
+昵	jnx	164000
+蝼	jov	14000
+暄	jpg	81000
+螟	jpj	52000
+晖	jpl	557000
+蜿	jpq	33000
+晏	jpv	311000
+蛇	jpx	2059000
+昂	jqb	1474000
+蟾	jqd	68000
+晁	jqi	65000
+冕	jqk	84000
+易	jqr	6119000
+昴	jqt	42000
+昀	jqu	100000
+歇	jqw	776000
+蚯	jrg	5000
+蛛	jri	61000
+蜱	jrt	19000
+颗	jsd	1246000
+螵	jsf	10000
+蚵	jsk	6000
+夥	jsq	9000
+晰	jsr	77000
+蜂	jtd	431000
+蜓	jtf	25000
+星	jtg	5735000
+蜊	jtj	5000
+晌	jtm	47000
+虼	jtn	4000
+蟠	jto	32000
+蛾	jtr	232000
+蝌	jtu	28000
+晦	jtx	103000
+临	jty	1838000
+蜷	jud	107000
+曦	jug	444000
+蟑	juj	26000
+蜕	juk	81000
+蝉	jul	274000
+蝤	jus	4000
+照	jvk	9704000
+蚣	jwc	5000
+蜍	jwg	2000
+蚧	jwj	30000
+晔	jwx	163000
+晗	jwy	123000
+蚓	jxh	25000
+蚍	jxx	5000
+蛀	jyg	58000
+蛴	jyj	21000
+影	jyk	3209000
+蝙	jyn	5000
+蚁	jyr	249000
+螂	jyv	25000
+蛟	jyw	107000
+蟀	jyx	46000
+嘶	kad	87000
+噶	kaj	6258000
+嘞	kak	765000
+喵	kal	696000
+咂	kam	119000
+呓	kan	20000
+唠	kap	126000
+哎	kar	17453000
+哓	kat	50000
+哄	kaw	1341000
+嚆	kay	12000
+嗫	kbc	53000
+咄	kbm	16000
+吼	kbn	1376000
+戢	kbx	26000
+吸	kby	2095000
+嗓	kcc	99000
+嗵	kce	19000
+吗	kcg	220136000
+吮	kcq	107000
+唉	kct	27403000
+唆	kcw	359000
+呃	kdb	7259000
+呖	kde	27000
+喹	kdf	36000
+嘎	kdh	3558000
+喱	kdj	76000
+咴	kdo	13000
+哒	kdp	1540000
+嘹	kdu	38000
+嗪	kdw	63000
+咙	kdx	18000
+吠	kdy	111000
+咀	keg	96000
+嗖	keh	83000
+别	kej	48130000
+咖	kek	725000
+嚼	kel	505000
+嗳	kep	105000
+鹃	keq	121000
+喷	kfa	2059000
+吱	kfc	117000
+嚅	kfd	22000
+哇	kff	15817000
+嗔	kfh	197000
+味	kfi	3099000
+嘲	kfj	141000
+嘻	kfk	153000
+鄙	kfl	87000
+喃	kfm	1485000
+哧	kfo	29000
+嗦	kfp	443000
+呒	kfq	17000
+嗜	kft	325000
+嚯	kfw	45000
+吨	kgb	2100000
+吴	kgd	7222000
+哺	kge	85000
+吓	kgh	3197000
+哽	kgj	56000
+嗽	kgk	55000
+嘈	kgm	84000
+饕	kgn	19000
+哑	kgo	382000
+逞	kgp	128000
+咧	kgq	3501000
+唛	kgt	81000
+咦	kgx	593000
+距	kha	4448000
+蹑	khb	29000
+踊	khc	21000
+跨	khd	2090000
+踩	khe	3453000
+践	khf	154000
+贵	khg	13963000
+趾	khh	171000
+踏	khi	815000
+踢	khj	3745000
+躁	khk	178000
+盅	khl	165000
+蹦	khm	660000
+忠	khn	2098000
+踱	kho	151000
+踪	khp	305000
+跑	khq	21815000
+跌	khr	8772000
+跃	kht	657000
+跟	khv	74632000
+趴	khw	680000
+嘴	khx	4583000
+哨	kie	250000
+咣	kig	60000
+啵	kih	792000
+唢	kim	5000
+嗨	kit	1333000
+嘬	kjb	67000
+哩	kjf	1723000
+呻	kjh	24000
+唱	kjj	7744000
+喁	kjm	2000
+黾	kjn	18000
+喝	kjq	15293000
+骂	kkc	9163000
+器	kkd	6578000
+鄂	kkf	560000
+串	kkh	1399000
+品	kkk	4693000
+鼍	kkl	11000
+咒	kkw	637000
+咽	kld	542000
+喟	kle	10000
+嘿	klf	2355000
+嗣	kma	210000
+郧	kmb	27000
+喘	kmd	513000
+勋	kme	530000
+啁	kmf	3000
+吊	kmh	2033000
+嘤	kmm	11000
+哕	kmq	18000
+呐	kmw	1861000
+哪	kng	31902000
+噼	knk	35000
+唰	knm	92000
+嘱	knt	109000
+呢	knx	239902000
+噗	kog	239000
+啖	koo	115000
+喽	kov	2847000
+噻	kpa	1027000
+哝	kpe	28000
+啶	kpg	48000
+嘧	kpn	15000
+咛	kps	29000
+喀	kpt	211000
+嚓	kpw	25000
+噜	kqg	177000
+唤	kqm	531000
+呜	kqn	314000
+哆	kqq	171000
+吻	kqr	1838000
+吹	kqw	5133000
+鸣	kqy	1333000
+唣	kra	4000
+呱	krc	99000
+唏	krd	28000
+哌	kre	120000
+啪	krr	244000
+啤	krt	132000
+啦	kru	102549000
+嘌	ksf	13000
+喳	ksj	83000
+呵	ksk	3423000
+噤	kss	167000
+噬	kta	141000
+唾	ktf	66000
+咱	kth	5532000
+咯	ktk	27403000
+响	ktm	2554000
+啾	kto	36000
+哦	ktr	15582000
+呼	ktu	1920000
+嗍	kub	11000
+咩	kug	8191000
+吖	kuh	3034000
+噫	kuj	38000
+噌	kul	105000
+唼	kuv	4000
+嗌	kuw	23000
+唧	kvc	78000
+哏	kve	64000
+呛	kwb	315000
+嗡	kwc	102000
+啥	kwf	40526000
+哈	kwg	53642000
+嗲	kwr	1341000
+咻	kws	59000
+吩	kwv	18000
+唑	kww	187000
+哗	kwx	208000
+呦	kxe	409000
+喙	kxg	71000
+吲	kxh	8000
+哔	kxx	35000
+唷	kyc	254000
+哜	kyj	11000
+嚷	kyk	201000
+咳	kyn	1176000
+嗾	kyt	5000
+啼	kyu	211000
+啷	kyv	65000
+吭	kyw	97000
+羁	lak	62000
+辄	lbn	98000
+墼	lbw	7000
+轰	lcc	583000
+轭	ldb	25000
+囿	lde	102000
+罘	ldh	20000
+罨	ldj	6000
+恩	ldn	162015000
+畸	lds	87000
+畴	ldt	354000
+辏	ldw	5000
+嬲	lev	277000
+罢	lfc	1274000
+畦	lff	113000
+辕	lfk	54000
+罱	lfm	3000
+转	lfn	16584000
+黑	lfo	14316000
+园	lfq	3927000
+署	lft	687000
+圉	lfu	16000
+轼	lga	37000
+囤	lgb	117000
+轾	lgc	2000
+辅	lge	562000
+罡	lgh	119000
+畀	lgj	212000
+辐	lgk	62000
+辆	lgm	1820000
+罪	lhd	2567000
+罩	lhj	783000
+甲	lhn	3666000
+辑	lkb	505000
+圆	lkm	2854000
+轵	lkw	9000
+圜	llg	14000
+辋	lmu	4000
+辗	lna	26000
+罹	lnw	31000
+辘	lon	10000
+辚	loq	10000
+辖	lpd	208000
+畹	lpq	23000
+蜀	lqj	463000
+逻	lqp	33000
+囫	lqr	6000
+软	lqw	3419000
+鸭	lqy	1296000
+畈	lrc	42000
+堑	lrf	40000
+暂	lrj	1055000
+錾	lrq	17000
+椠	lrs	3000
+轶	lrw	164000
+轲	lsk	44000
+轿	ltd	203000
+略	ltk	2038000
+轹	ltn	4000
+轷	ltu	2000
+畔	lug	469000
+疃	luj	28000
+罾	lul	9000
+轺	lvk	2000
+辎	lvl	7000
+轫	lvy	17000
+轸	lwe	39000
+输	lwg	5263000
+轮	lwx	2977000
+囹	lwy	10000
+毗	lxx	128000
+辙	lyc	133000
+罚	lyj	1329000
+嵌	maf	318000
+岈	mah	5000
+岽	mai	6000
+嵘	map	60000
+岖	mar	5000
+典	maw	809000
+岌	mby	8000
+峄	mcg	17000
+贻	mck	164000
+贿	mde	60000
+酆	mdh	13000
+崦	mdj	11000
+盎	mdl	45000
+颛	mdm	12000
+炭	mdo	349000
+鸯	mdq	18000
+崎	mds	241000
+髓	med	316000
+崩	mee	561000
+髁	mej	48000
+髑	mel	3000
+髅	meo	5000
+髋	mep	45000
+鹘	meq	7000
+骼	met	10000
+骰	mew	48000
+骸	mey	62000
+岐	mfc	191000
+峙	mff	52000
+赋	mfh	671000
+雕	mfk	593000
+赎	mfn	156000
+财	mft	1906000
+贱	mfx	2026000
+岍	mga	3000
+赙	mge	20000
+赇	mgi	6000
+屿	mgn	154000
+崃	mgo	6000
+帱	mhd	1000
+帏	mhf	42000
+幅	mhg	935000
+帖	mhh	5721000
+帽	mhj	810000
+帼	mhl	19000
+幞	mho	10000
+帕	mhr	1079000
+帐	mht	2156000
+幢	mhu	587000
+帆	mhw	619000
+嵴	miw	26000
+赐	mjq	610000
+岿	mjv	24000
+迥	mkp	403000
+贶	mkq	7000
+崮	mld	28000
+崽	mln	286000
+册	mmg	1123000
+岘	mmq	27000
+岗	mmr	1288000
+婴	mmv	328000
+岷	mna	60000
+崛	mnb	34000
+嵋	mnh	14000
+剀	mnj	23000
+觊	mnm	29000
+凯	mnw	1983000
+赆	mny	4000
+赃	mof	81000
+赕	moo	10000
+嶙	moq	11000
+嵝	mov	5000
+崇	mpf	675000
+贮	mpg	162000
+崆	mpw	11000
+购	mqc	2028000
+赡	mqd	31000
+峋	mqj	9000
+岣	mqk	12000
+峁	mqt	21000
+峥	mqv	141000
+贩	mrc	330000
+崤	mrd	6000
+嵬	mrq	18000
+网	mrr	21198000
+岢	msk	16000
+崾	msv	11000
+账	mta	794000
+峰	mtd	3510000
+赂	mtk	31000
+屹	mtn	74000
+贬	mtp	292000
+峨	mtr	100000
+嵊	mtu	12000
+巍	mtv	199000
+嵯	mug	8000
+嶂	muj	44000
+赔	muk	1866000
+赚	muv	10432000
+嵫	mux	5000
+罔	muy	97000
+赊	mwf	67000
+嶝	mwg	6000
+岚	mwr	648000
+肉	mww	6416000
+岭	mwy	1178000
+嶷	mxt	28000
+彤	mye	434000
+嵩	myk	182000
+赅	myn	19000
+懵	nal	184000
+屉	nan	58000
+怄	nar	19000
+懂	nat	8960000
+殿	naw	1153000
+慌	nay	886000
+孱	nbb	9000
+慑	nbc	56000
+屈	nbm	973000
+屙	nbs	83000
+憨	nbt	255000
+惨	ncd	3630000
+怿	ncg	23000
+怡	nck	1103000
+悛	ncw	10000
+惰	nda	56000
+恹	ndd	53000
+怀	ndh	1932000
+剧	ndj	2266000
+怖	ndm	72000
+忧	ndn	880000
+恢	ndo	91000
+愤	nfa	244000
+层	nfc	6480000
+懦	nfd	34000
+恃	nff	121000
+慎	nfh	400000
+慰	nfi	306000
+迅	nfp	358000
+怃	nfq	19000
+屠	nft	414000
+悻	nfu	9000
+屋	ngc	2421000
+情	nge	6384000
+怔	ngh	178000
+恒	ngj	1589000
+司	ngk	2981000
+怦	ngu	10000
+愫	ngx	20000
+胥	nhe	183000
+丑	nhf	3197000
+蛋	nhj	2805000
+鹛	nhq	6000
+惧	nhw	221000
+疏	nhy	743000
+屑	nie	261000
+恍	nig	102000
+惝	nim	2000
+犀	nit	119000
+悭	njc	34000
+悍	njf	139000
+怛	njg	48000
+愠	njl	43000
+惕	njq	40000
+惺	njt	43000
+憬	njy	29000
+悒	nkc	24000
+忡	nkh	14000
+愕	nkk	57000
+壁	nku	1041000
+翼	nla	1166000
+悃	nls	17000
+愣	nly	369000
+惴	nmd	9000
+惆	nmf	10000
+恫	nmg	24000
+刷	nmh	14316000
+恻	nmj	31000
+恺	nmn	159000
+惘	nmu	30000
+巽	nna	94000
+己	nng	1476000
+书	nnh	19044000
+局	nnk	7098000
+乙	nnl	1670000
+快	nnw	48011000
+怩	nnx	16000
+羽	nny	1682000
+惦	noh	26000
+慷	nov	36000
+恽	npl	41000
+惋	npq	24000
+恂	nqj	24000
+惚	nqr	20000
+惶	nrg	61000
+忾	nrn	8000
+愧	nrq	162000
+憷	nss	7000
+怵	nsy	55000
+怅	nta	54000
+悸	ntb	36000
+恬	ntd	162000
+尾	ntf	859000
+性	ntg	24434000
+屣	nth	15000
+虱	ntj	153000
+属	ntk	4306000
+恤	ntl	585000
+懊	ntm	18000
+愀	nto	53000
+履	ntt	286000
+悔	ntx	367000
+屏	nua	1954000
+买	nud	100275000
+憧	nuj	18000
+悦	nuk	974000
+憎	nul	139000
+慊	nuv	8000
+悌	nux	26000
+悯	nuy	50000
+慨	nvc	89000
+怊	nvk	3000
+怆	nwb	29000
+忪	nwc	11000
+戮	nwe	74000
+恰	nwg	755000
+怜	nwy	498000
+怫	nxj	4000
+屁	nxx	2822000
+忭	nyh	7000
+昼	nyj	227000
+惊	nyk	1611000
+懔	nyl	12000
+忙	nyn	29641000
+迟	nyp	1930000
+恼	nyr	283000
+尽	nyu	4781000
+翠	nyw	1136000
+煤	oaf	1609000
+廑	oak	4000
+席	oam	869000
+炼	oan	881000
+遮	oao	680000
+烧	oat	4945000
+粪	oaw	693000
+鬯	obx	8000
+烃	oca	86000
+糁	ocd	11000
+糊	ode	732000
+庵	odj	347000
+烦	odm	6871000
+燎	odu	82000
+庞	odx	706000
+爝	oel	2000
+庾	oew	48000
+庋	ofc	8000
+糯	ofd	138000
+炜	ofn	416000
+庑	ofq	25000
+烤	oft	1546000
+炖	ogb	840000
+精	oge	3445000
+粳	ogj	32000
+焐	ogk	23000
+糟	ogm	584000
+廒	ogq	7000
+凿	ogu	227000
+焯	ohj	69000
+粘	ohk	816000
+炒	oit	5276000
+爆	oja	4354000
+焊	ojf	651000
+熳	ojl	118000
+煜	oju	241000
+炽	okw	142000
+炯	omk	192000
+糈	onh	3000
+鹿	onj	955000
+熠	onr	61000
+废	ont	1723000
+廖	onw	1463000
+烬	ony	35000
+郯	oob	24000
+剡	ooj	10000
+焱	ooo	199000
+糖	oov	2840000
+烷	opf	96000
+煊	opg	71000
+熔	opw	284000
+粼	oqa	18000
+燃	oqd	583000
+焰	oqe	317000
+焕	oqm	491000
+炮	oqn	1292000
+炊	oqw	120000
+灼	oqy	184000
+烯	ord	142000
+庳	ort	2000
+麻	oss	2635000
+烽	otd	93000
+糙	otf	215000
+炸	oth	2358000
+烙	otk	296000
+燠	otm	8000
+烁	otn	92000
+燔	oto	12000
+烀	otu	5000
+烂	oud	5013000
+燧	oue	28000
+焙	ouk	91000
+焖	oun	238000
+廉	ouv	490000
+糍	oux	23000
+庸	ove	285000
+唐	ovh	4509000
+康	ovi	3377000
+庚	ovw	729000
+炝	owb	39000
+煅	owd	35000
+腐	owf	466000
+庥	ows	13000
+粉	owv	4338000
+座	oww	4409000
+烨	owx	280000
+焓	owy	26000
+糨	oxk	3000
+炷	oyg	20000
+廓	oyk	100000
+廪	oyl	22000
+炉	oyn	982000
+米	oyt	15995000
+熵	oyu	160000
+粮	oyv	968000
+粹	oyw	139000
+炫	oyx	617000
+宦	pah	85000
+寞	paj	52000
+赛	paw	4086000
+宏	pdc	2665000
+寡	pde	305000
+割	pdh	1546000
+寄	pds	4492000
+寮	pdu	142000
+宠	pdx	1156000
+宜	peg	2457000
+宗	pfi	2593000
+完	pfq	24072000
+室	pgc	5463000
+家	pge	52256000
+宇	pgf	2482000
+宣	pgj	1075000
+富	pgk	3549000
+寅	pgm	273000
+写	pgn	40881000
+宝	pgy	5580000
+寂	phg	307000
+逭	phn	6000
+幂	pjd	74000
+寓	pjm	247000
+宴	pjv	533000
+冥	pjy	466000
+郓	plb	14000
+寰	plg	152000
+皲	plh	3000
+甯	pne	47000
+寐	pnh	137000
+蜜	pnt	870000
+寥	pnw	54000
+宛	pqb	290000
+鸩	pqq	27000
+宅	pta	1101000
+宪	ptf	525000
+牢	ptg	811000
+额	ptk	12039000
+褡	pua	9000
+衩	puc	16000
+褥	pud	36000
+衫	pue	970000
+衬	puf	338000
+袜	pug	258000
+被	puh	138128000
+裆	pui	114000
+裸	puj	795000
+裎	puk	9000
+裢	pul	5000
+袖	pum	607000
+褶	pun	102000
+裤	puo	892000
+袍	puq	317000
+裨	pur	8000
+襟	pus	165000
+袄	put	299000
+褙	puu	3000
+初	puv	4757000
+裕	puw	647000
+襁	pux	5000
+褊	puy	11000
+案	pvs	4805000
+穿	pwa	14227000
+窿	pwb	39000
+突	pwd	788000
+穷	pwe	4376000
+察	pwf	507000
+窒	pwg	49000
+窠	pwj	28000
+窝	pwk	2199000
+帘	pwm	530000
+窟	pwn	189000
+窭	pwo	6000
+窕	pwq	11000
+窑	pwr	559000
+窗	pwt	1744000
+究	pwv	276000
+容	pww	2278000
+穹	pwx	69000
+鹤	pwy	939000
+祺	pya	272000
+祁	pyb	431000
+祷	pyd	58000
+祖	pye	1615000
+禧	pyf	151000
+福	pyg	3902000
+祯	pyh	191000
+神	pyj	9418000
+祝	pyk	4031000
+视	pym	2625000
+礼	pyn	2255000
+祗	pyq	68000
+祈	pyr	284000
+祚	pyt	84000
+祥	pyu	1863000
+禄	pyv	543000
+禳	pyy	18000
+锘	qad	6000
+钳	qaf	201000
+桀	qah	87000
+昏	qaj	2021000
+钷	qak	2000
+锚	qal	163000
+钜	qan	92000
+铹	qap	3000
+铙	qat	15000
+镬	qaw	54000
+邸	qay	117000
+镊	qbc	13000
+锰	qbl	227000
+怨	qbn	968000
+鸳	qbq	63000
+锕	qbs	109000
+铎	qcg	163000
+钗	qcy	207000
+危	qdb	487000
+钹	qdc	21000
+铕	qde	29000
+锛	qdf	110000
+锲	qdh	23000
+钸	qdm	5000
+铖	qdn	42000
+铸	qdt	457000
+镣	qdu	18000
+詹	qdw	512000
+钛	qdy	421000
+角	qeh	2494000
+镭	qfl	109000
+锗	qft	58000
+鲽	qga	10000
+钝	qgb	234000
+鲐	qgc	5000
+鱿	qgd	17000
+铺	qge	1930000
+鲠	qgg	27000
+钙	qgh	1165000
+鲁	qgj	2347000
+鳄	qgk	83000
+鳃	qgl	88000
+鲷	qgm	33000
+钺	qgn	75000
+鳞	qgo	222000
+鲩	qgp	7000
+鲍	qgq	607000
+鳇	qgr	2000
+鳔	qgs	8000
+稣	qgt	18000
+鲜	qgu	1571000
+鲫	qgv	42000
+鲋	qgw	13000
+鲸	qgy	206000
+铍	qhc	27000
+钻	qhk	2213000
+鼗	qif	5000
+玺	qig	183000
+锁	qim	3122000
+铴	qin	9000
+逃	qip	2129000
+钞	qit	207000
+铛	qiv	103000
+郇	qjb	16000
+铿	qjc	65000
+锂	qjf	127000
+镘	qjl	5000
+龟	qjn	1054000
+锡	qjq	1090000
+锞	qjs	5000
+锟	qjx	58000
+象	qke	13251000
+锃	qkg	8000
+铝	qkk	1318000
+锅	qkm	1884000
+够	qkq	14732000
+锢	qld	13000
+锶	qln	48000
+链	qlp	1411000
+锣	qlq	114000
+镙	qlx	17000
+奂	qmd	48000
+铡	qmj	44000
+铠	qmn	110000
+钢	qmr	2439000
+钠	qmw	586000
+饶	qna	730000
+饴	qnc	23000
+锯	qnd	239000
+馁	qne	47000
+饯	qnf	23000
+乌	qng	1409000
+钮	qnh	297000
+蚀	qnj	286000
+馈	qnk	85000
+馆	qnp	2318000
+饮	qnq	2026000
+饩	qnr	11000
+馇	qns	3000
+饰	qnt	1525000
+饼	qnu	1276000
+饥	qnw	197000
+铌	qnx	44000
+饺	qny	75000
+镀	qoa	200000
+镤	qog	2000
+镳	qon	28000
+锬	qoo	3000
+镰	qou	49000
+镂	qov	50000
+夤	qpg	5000
+镔	qpr	61000
+铵	qpv	164000
+镲	qpw	28000
+铊	qpx	44000
+钩	qqc	775000
+铭	qqk	1160000
+钨	qqn	169000
+金	qqq	15142000
+锪	qqr	4000
+铆	qqt	68000
+钧	qqu	513000
+铮	qqv	209000
+钦	qqw	675000
+钓	qqy	857000
+匈	qrb	56000
+钣	qrc	14000
+刎	qrj	84000
+锦	qrm	1647000
+忽	qrn	968000
+锨	qrq	17000
+铩	qrs	7000
+匆	qry	39000
+镖	qsf	208000
+钵	qsg	237000
+镡	qsj	6000
+钶	qsk	7000
+猎	qta	377000
+犯	qtb	2350000
+猱	qtc	11000
+锋	qtd	1532000
+狙	qte	96000
+猪	qtf	15935000
+狂	qtg	4205000
+镍	qth	307000
+独	qtj	2124000
+铬	qtk	278000
+猥	qtl	31000
+猾	qtm	19000
+夕	qtn	663000
+狄	qto	530000
+狞	qtp	24000
+狗	qtq	10200000
+狐	qtr	617000
+猹	qts	4000
+犭	qtt	47000
+獐	qtu	22000
+狠	qtv	3506000
+猴	qtw	904000
+狒	qtx	14000
+狼	qty	4237000
+锩	qud	3000
+锌	quf	739000
+镁	qug	365000
+镜	quj	1506000
+锐	quk	699000
+镨	quo	11000
+锵	quq	37000
+铲	qut	479000
+镒	quw	22000
+锑	qux	72000
+邹	qvb	1334000
+银	qve	4061000
+皱	qvh	534000
+铷	qvk	11000
+锱	qvl	5000
+急	qvn	7980000
+锓	qvp	3000
+煞	qvt	420000
+雏	qvw	141000
+锻	qwd	114000
+铨	qwg	99000
+铅	qwk	593000
+锉	qww	61000
+铧	qwx	29000
+铃	qwy	631000
+镄	qxj	13000
+镪	qxk	16000
+铳	qyc	35000
+铱	qye	26000
+镶	qyk	328000
+铈	qym	25000
+鸟	qyn	9418000
+灸	qyo	96000
+镑	qyu	244000
+留	qyv	9584000
+铰	qyw	60000
+铉	qyx	88000
+撕	rad	631000
+撒	rae	18028000
+措	raj	545000
+描	ral	310000
+拒	ran	781000
+捞	rap	1427000
+抠	rar	471000
+挠	rat	366000
+搭	raw	2238000
+揶	rbb	32000
+摄	rbc	1406000
+拯	rbi	49000
+拙	rbm	235000
+拚	rca	52000
+掇	rcc	29000
+掺	rcd	334000
+捅	rce	600000
+择	rcg	552000
+抬	rck	1363000
+抒	rcn	110000
+返	rcp	2406000
+挨	rct	1128000
+摊	rcw	791000
+瓜	rcy	1641000
+扼	rdb	173000
+拔	rdc	1815000
+肴	rde	58000
+拜	rdf	2033000
+掩	rdj	358000
+希	rdm	1784000
+扰	rdn	358000
+挞	rdp	37000
+掎	rds	11000
+撩	rdu	284000
+捧	rdw	1354000
+拢	rdx	248000
+捋	ref	168000
+援	reg	373000
+拥	reh	801000
+授	rep	506000
+技	rfc	1129000
+持	rff	3792000
+盾	rfh	1496000
+拮	rfk	13000
+擂	rfl	105000
+抟	rfn	23000
+挝	rfp	62000
+抚	rfq	491000
+拷	rft	946000
+扶	rfw	1107000
+拭	rga	165000
+邱	rgb	1432000
+搏	rge	455000
+扌	rgh	68000
+捂	rgk	590000
+岳	rgm	1265000
+遑	rgp	10000
+抹	rgs	1094000
+乒	rgt	41000
+挟	rgu	208000
+捷	rgv	851000
+兵	rgw	4611000
+乓	rgy	25000
+掳	rha	99000
+卸	rhb	502000
+披	rhc	504000
+排	rhd	5969000
+攫	rhh	35000
+掉	rhj	20677000
+拈	rhk	135000
+邾	rib	20000
+捎	rie	201000
+搅	rip	628000
+抄	rit	2467000
+挡	riv	1525000
+撮	rjb	1029000
+捏	rjf	4237000
+担	rjg	817000
+揭	rjq	796000
+揽	rjt	548000
+拽	rjx	1139000
+揖	rkb	81000
+挹	rkc	35000
+拐	rke	873000
+捉	rkh	866000
+操	rkk	7451000
+摁	rld	319000
+舞	rlg	3233000
+捆	rls	378000
+撂	rlt	97000
+摞	rlx	194000
+罐	rma	831000
+揣	rmd	270000
+掣	rmh	61000
+撄	rmm	10000
+缺	rmn	3991000
+摧	rmw	182000
+抿	rna	142000
+掘	rnb	402000
+氢	rnc	493000
+据	rnd	13756000
+握	rng	1081000
+扭	rnh	854000
+氲	rnj	20000
+氚	rnk	18000
+氤	rnl	13000
+氙	rnm	9000
+氮	rno	516000
+氨	rnp	413000
+所	rnr	44055000
+拨	rnt	1684000
+氧	rnu	762000
+氯	rnv	411000
+氛	rnw	35000
+氟	rnx	409000
+拟	rny	2833000
+摭	roa	15000
+掂	roh	379000
+搂	rov	569000
+皖	rpf	286000
+揎	rpg	6000
+挥	rpl	710000
+摈	rpr	18000
+拧	rps	686000
+按	rpv	25812000
+控	rpw	1542000
+抵	rqa	1028000
+抑	rqb	382000
+鬼	rqc	6652000
+掐	rqe	789000
+挑	rqi	4515000
+挽	rqk	317000
+抱	rqn	4769000
+掬	rqo	88000
+揿	rqq	24000
+掏	rqr	921000
+挣	rqv	2794000
+欣	rqw	1587000
+捣	rqy	414000
+扳	rrc	260000
+抓	rrh	8029000
+蜇	rrj	51000
+哲	rrk	1185000
+逝	rrp	535000
+掀	rrq	372000
+白	rrr	15236000
+捭	rrt	12000
+拆	rry	2529000
+弑	rsg	97000
+刹	rsj	256000
+托	rta	4107000
+拖	rtb	3653000
+括	rtd	194000
+搬	rte	3708000
+插	rtf	3811000
+攥	rth	118000
+播	rto	1755000
+斤	rtt	2111000
+拼	rua	2300000
+搠	rub	10000
+拦	rud	585000
+抖	ruf	976000
+搓	rug	724000
+撞	ruj	2258000
+掊	ruk	11000
+掸	rul	39000
+撇	rum	408000
+撙	rus	2000
+搁	rut	572000
+接	ruv	17760000
+抛	rve	3004000
+招	rvk	6258000
+殷	rvn	984000
+拶	rvq	15000
+捃	rvt	16000
+势	rvy	1112000
+抢	rwb	7639000
+投	rwc	6854000
+拊	rwf	20000
+拾	rwg	706000
+迭	rwp	207000
+扮	rwv	770000
+挫	rww	401000
+抡	rwx	133000
+拗	rxe	104000
+掼	rxf	26000
+掾	rxg	18000
+拂	rxj	455000
+搦	rxu	5000
+批	rxx	3519000
+撤	ryc	1563000
+拄	ryg	61000
+挤	ryj	2344000
+搞	ryk	39924000
+擅	ryl	184000
+掮	ryn	7000
+邀	ryt	910000
+摘	ryu	1103000
+抗	ryw	3971000
+摔	ryx	1397000
+械	saa	153000
+栉	sab	21000
+棋	sad	1142000
+柑	saf	118000
+榧	sah	10000
+栋	sai	1682000
+槿	sak	54000
+横	sam	2622000
+柜	san	994000
+檬	sap	100000
+柩	saq	14000
+枢	sar	130000
+桡	sat	53000
+椰	sbb	287000
+楹	sbc	52000
+椭	sbd	17000
+极	sby	5429000
+桶	sce	1155000
+树	scf	5939000
+杩	scg	31000
+梭	scw	204000
+杈	scy	46000
+枥	sde	21000
+杯	sdh	2948000
+椅	sds	318000
+梆	sdt	36000
+橛	sdu	11000
+棒	sdw	2554000
+栊	sdx	31000
+杖	sdy	602000
+桴	seb	12000
+枷	sek	68000
+鄄	sfb	27000
+枝	sfc	1309000
+桂	sff	1247000
+票	sfi	8191000
+桔	sfk	215000
+檑	sfl	3000
+楠	sfm	720000
+椟	sfn	10000
+材	sft	1005000
+樯	sfu	33000
+棱	sfw	252000
+栈	sfx	266000
+醋	sga	1082000
+酏	sgb	2000
+酸	sgc	2875000
+酹	sge	19000
+酵	sgf	38000
+醒	sgj	3506000
+梧	sgk	125000
+楝	sgl	26000
+槽	sgm	997000
+配	sgn	6736000
+醚	sgo	112000
+酡	sgp	9000
+酌	sgq	107000
+酗	sgr	9000
+酊	sgs	31000
+酷	sgt	2385000
+枰	sgu	25000
+酚	sgw	275000
+酯	sgx	268000
+醉	sgy	2491000
+椒	shg	236000
+棹	shj	61000
+桢	shm	183000
+想	shn	141790000
+梢	sie	250000
+榉	sig	9000
+桫	sii	7000
+樘	sip	21000
+杪	sit	14000
+榻	sjn	86000
+棵	sjs	444000
+槛	sjt	80000
+棍	sjx	758000
+楫	skb	26000
+枵	skg	4000
+榀	skk	10000
+哥	sks	9418000
+枳	skw	43000
+椤	slq	46000
+栅	smm	130000
+桤	smn	21000
+枧	smq	12000
+枘	smw	4000
+椐	snd	32000
+楣	snh	70000
+樨	sni	7000
+桩	sof	682000
+楼	sov	12718000
+棕	spf	290000
+楦	spg	18000
+棺	sph	270000
+槟	spr	25000
+柠	sps	104000
+桉	spv	53000
+榷	spw	14000
+柁	spx	15000
+柢	sqa	14000
+桅	sqd	55000
+桷	sqe	7000
+橹	sqg	46000
+桃	sqi	1059000
+橡	sqk	95000
+柳	sqt	3130000
+榴	sqy	67000
+板	src	5076000
+槔	srd	4000
+株	sri	736000
+棉	srm	1232000
+槐	srq	243000
+攀	srr	534000
+檄	sry	25000
+郴	ssb	97000
+彬	sse	967000
+禁	ssf	1502000
+楂	ssj	13000
+柯	ssk	1159000
+楚	ssn	2427000
+焚	sso	189000
+梦	ssq	9302000
+森	sss	2095000
+婪	ssv	9000
+梵	ssw	273000
+枨	sta	7000
+桥	std	4360000
+橇	stf	45000
+桁	stg	41000
+柞	sth	20000
+榭	stm	91000
+栎	stn	90000
+楸	sto	31000
+覆	stt	586000
+梅	stx	3492000
+栏	sud	1903000
+梓	suf	400000
+槎	sug	62000
+樟	suj	120000
+榈	suk	10000
+樽	sus	146000
+梯	sux	350000
+概	svc	363000
+楗	svg	7000
+棣	svi	90000
+棂	svo	20000
+枪	swb	3453000
+松	swc	3941000
+椴	swd	61000
+桧	swf	31000
+检	swg	1209000
+槌	swn	105000
+枫	swr	1478000
+枞	sww	11000
+桦	swx	272000
+椎	swy	165000
+椽	sxg	57000
+枇	sxx	8000
+梳	syc	461000
+槠	syf	6000
+柱	syg	1472000
+槁	syk	17000
+檀	syl	189000
+柿	sym	108000
+核	syn	2445000
+述	syp	606000
+榜	syu	2403000
+榔	syv	34000
+校	syw	2470000
+筇	tab	6000
+箕	tad	79000
+筐	tag	253000
+逄	tah	25000
+簧	tam	91000
+簪	taq	132000
+筑	taw	598000
+透	tbp	1771000
+笈	tby	29000
+径	tca	596000
+笃	tcg	171000
+笞	tck	19000
+甜	tda	2180000
+逢	tdh	1058000
+乔	tdj	1913000
+智	tdk	2272000
+岙	tdm	74000
+乱	tdn	12576000
+适	tdp	846000
+舐	tdq	34000
+犄	tds	3000
+敌	tdt	1150000
+雉	tdw	68000
+笼	tdx	625000
+舡	tea	3000
+艋	teb	9000
+稻	tee	434000
+租	teg	4253000
+舻	teh	13000
+笳	tek	20000
+盘	tel	10536000
+舰	tem	620000
+艉	ten	9000
+舵	tep	132000
+舶	ter	70000
+舸	tes	78000
+艇	tet	277000
+艏	teu	14000
+般	tew	4577000
+舭	tex	1000
+航	tey	1145000
+垂	tfa	773000
+丢	tfc	5594000
+歃	tfe	3000
+德	tfl	7178000
+毛	tfn	10978000
+廷	tfp	769000
+先	tfq	84326000
+箸	tft	49000
+乖	tfu	18529000
+笺	tfx	147000
+笄	tga	18000
+箐	tge	93000
+竽	tgf	17000
+征	tgh	1502000
+重	tgj	6392000
+熏	tgl	570000
+策	tgm	914000
+徕	tgo	35000
+行	tgs	35822000
+秤	tgu	298000
+秉	tgv	338000
+算	tha	29938000
+彼	thc	847000
+怎	thf	1920000
+片	thg	10277000
+徙	thh	104000
+昝	thj	19000
+咎	thk	94000
+鼻	thl	879000
+息	thn	1027000
+延	thp	1233000
+臬	ths	10000
+竹	tht	2261000
+犋	thw	1000
+稍	tie	1887000
+簿	tig	293000
+徜	tim	16000
+箔	tir	55000
+筛	tjg	271000
+䖝	tji	1
+梨	tjs	882000
+复	tjt	2272000
+程	tkg	3157000
+种	tkh	12160000
+稆	tkk	3000
+禹	tkm	490000
+积	tkw	1323000
+睾	tlf	27000
+徊	tlk	45000
+惫	tln	87000
+粤	tlo	869000
+箩	tlq	79000
+囟	tlr	14000
+衅	tlu	23000
+稷	tlw	47000
+身	tmd	5764000
+微	tmg	2970000
+币	tmh	2376000
+奥	tmo	5814000
+秽	tmq	115000
+笥	tng	17000
+筷	tnn	102000
+迄	tnp	55000
+秘	tnt	608000
+释	toc	612000
+翻	tol	5742000
+釉	tom	220000
+愁	ton	1988000
+篓	tov	83000
+稼	tpg	124000
+箢	tpq	6000
+箜	tpw	12000
+衡	tqd	567000
+衔	tqg	278000
+称	tqi	13485000
+徇	tqj	38000
+笱	tqk	6000
+移	tqq	1116000
+笏	tqr	30000
+黎	tqt	2323000
+稳	tqv	2822000
+箍	tra	170000
+箨	trc	17000
+循	trf	363000
+徨	trg	27000
+御	trh	924000
+穆	tri	1057000
+筘	trk	9000
+籀	trq	8000
+稗	trt	39000
+秩	trw	81000
+鹅	trx	871000
+徼	try	20000
+箱	tsh	3161000
+簟	tsj	29000
+篥	tss	4000
+秫	tsy	14000
+笑	ttd	14513000
+牦	ttf	14000
+牲	ttg	64000
+筵	tth	82000
+篦	ttl	22000
+秭	ttn	7000
+禾	ttt	547000
+箭	tue	1233000
+徉	tug	24000
+简	tuj	1282000
+税	tuk	2652000
+箪	tul	19000
+乘	tux	2409000
+律	tvg	756000
+箫	tvi	288000
+笤	tvk	4000
+逶	tvp	15000
+魏	tvr	2238000
+笋	tvt	313000
+筏	twa	71000
+役	twc	296000
+颓	twd	125000
+符	twf	1353000
+徐	twg	5191000
+筱	twh	463000
+黏	twi	232000
+篌	twn	17000
+稚	twy	161000
+胤	txe	354000
+篆	txg	87000
+系	txi	23892000
+繁	txt	724000
+筚	txx	6000
+往	tyg	10406000
+汆	tyi	33000
+稿	tyk	1710000
+篇	tyn	6897000
+籴	tyo	11000
+篱	tyr	93000
+稂	tyv	3000
+疳	uaf	15000
+瓶	uag	2338000
+冻	uai	967000
+瘼	uaj	2000
+阈	uak	41000
+癀	uam	4000
+迸	uap	76000
+瘩	uaw	14000
+瘾	ubq	533000
+塑	ubt	439000
+痉	uca	30000
+冯	ucg	2510000
+冶	uck	326000
+瘫	ucw	170000
+瘙	ucy	21000
+卷	udb	3792000
+闳	udc	24000
+疬	ude	15000
+减	udg	2548000
+眷	udh	117000
+阉	udj	172000
+疣	udn	134000
+送	udp	19211000
+鲞	udq	9000
+拳	udr	1079000
+桊	uds	6000
+券	udv	977000
+凑	udw	1847000
+辫	udx	129000
+状	udy	3181000
+疽	ueg	26000
+瘦	ueh	3488000
+剪	uej	1712000
+瘸	uek	154000
+遂	uep	1593000
+阋	ueq	8000
+毅	uew	784000
+阖	ufc	53000
+闺	uff	118000
+癫	ufh	166000
+痣	ufn	379000
+羌	ufq	129000
+闭	uft	854000
+养	ufw	7053000
+装	ufy	20962000
+差	uga	16939000
+羟	ugc	73000
+靖	uge	628000
+症	ugh	2079000
+盖	ugl	4231000
+病	ugm	8090000
+羞	ugn	435000
+羹	ugo	255000
+冽	ugq	61000
+叛	ugr	135000
+羲	ugt	101000
+善	ugu	2658000
+姜	ugv	2467000
+羚	ugw	110000
+痍	ugx	10000
+癍	ugy	12000
+疲	uhc	175000
+阒	uhd	20000
+癯	uhh	3000
+䇂	uhj	1
+疵	uhx	53000
+阔	uit	504000
+瘠	uiw	18000
+疸	ujg	7000
+阊	ujj	15000
+瘟	ujl	150000
+意	ujn	3694000
+竟	ujq	4453000
+韶	ujv	210000
+部	ukb	13825000
+瓿	ukg	8000
+冲	ukh	8294000
+剖	ukj	251000
+癌	ukk	853000
+总	ukn	28517000
+况	ukq	402000
+郸	ulb	7000
+痼	uld	17000
+兽	ulg	1341000
+曾	ulj	8019000
+冁	uln	3000
+阃	uls	10000
+瘰	ulx	10000
+凋	umf	245000
+弊	umi	451000
+瘿	umm	26000
+癜	una	33000
+阚	unb	86000
+瘕	unh	13000
+癖	unk	199000
+疡	unr	25000
+瘳	unw	8000
+痰	uoo	620000
+瘘	uov	116000
+阍	uqa	10000
+奖	uqd	4629000
+阎	uqe	583000
+将	uqf	119239000
+癣	uqg	127000
+浆	uqi	629000
+阄	uqj	10000
+痪	uqm	22000
+疱	uqn	71000
+酱	uqs	874000
+净	uqv	2577000
+资	uqw	1203000
+瘤	uqy	843000
+瘭	usf	1000
+尊	usg	1653000
+鹇	usq	7000
+新	usr	77282000
+凇	usw	22000
+疾	utd	647000
+颜	ute	1613000
+冼	utf	148000
+首	uth	4344000
+痢	utj	69000
+阁	utk	1399000
+疙	utn	46000
+疼	utu	4306000
+痿	utv	57000
+阙	uub	239000
+痒	uug	1000000
+瘴	uuj	33000
+阅	uuk	633000
+阐	uul	51000
+痫	uus	35000
+痕	uve	777000
+歉	uvo	139000
+阀	uwa	534000
+疮	uwb	225000
+疫	uwc	148000
+疹	uwe	124000
+瘵	uwf	4000
+痊	uwg	14000
+疥	uwj	19000
+益	uwl	1504000
+疯	uwr	3471000
+痤	uww	34000
+冷	uwy	6135000
+邶	uxb	5000
+背	uxe	5608000
+弟	uxh	1203000
+冀	uxl	432000
+凝	uxt	1031000
+兹	uxx	955000
+凉	uyk	2197000
+凛	uyl	129000
+闹	uym	4470000
+阂	uyn	28000
+阆	uyv	16000
+瘁	uyw	17000
+痃	uyx	3000
+姬	vah	1070000
+嫫	vaj	26000
+媾	vam	20000
+妪	var	14000
+娆	vat	43000
+婀	vbs	21000
+既	vca	9095000
+孥	vcb	8000
+驽	vcc	44000
+努	vce	418000
+妈	vcg	9875000
+始	vck	1371000
+帑	vcm	7000
+怒	vcn	2622000
+弩	vcx	253000
+娠	vdf	6000
+垦	vef	93000
+姐	veg	5089000
+嫂	veh	451000
+恳	ven	73000
+嫒	vep	29000
+妓	vfc	242000
+娃	vff	1868000
+妹	vfi	2507000
+嬉	vfk	116000
+妩	vfq	37000
+孀	vfs	12000
+姥	vft	77000
+嫱	vfu	24000
+妍	vga	1097000
+婊	vge	40000
+嫣	vgh	301000
+娅	vgo	542000
+婕	vgv	461000
+姨	vgx	605000
+肃	vij	249000
+逮	vip	399000
+妙	vit	1375000
+妲	vjg	51000
+娼	vjj	128000
+媪	vjl	22000
+巢	vjs	491000
+邵	vkb	1069000
+邕	vkc	39000
+娟	vke	1004000
+娱	vkg	367000
+娲	vkm	48000
+恕	vkn	203000
+迢	vkp	17000
+絮	vkx	196000
+邋	vlr	33000
+嫘	vlx	6000
+姗	vmm	125000
+娜	vng	1998000
+婿	vnh	76000
+娓	vnt	30000
+妮	vnx	1163000
+姒	vny	29000
+嬷	vos	23000
+婶	vpj	193000
+帚	vpm	30000
+婉	vpq	545000
+嫔	vpr	110000
+姹	vpt	35000
+姚	vqi	2108000
+娩	vqk	12000
+鸠	vqy	146000
+姝	vri	210000
+嫖	vsf	326000
+娇	vtd	926000
+妊	vtf	43000
+姓	vtg	3576000
+媳	vth	54000
+群	vtk	13451000
+媲	vtl	12000
+姊	vtn	93000
+娥	vtr	525000
+姘	vua	57000
+嫜	vuj	2000
+婵	vul	145000
+娴	vus	267000
+嫉	vut	52000
+娣	vux	210000
+女	vvv	22702000
+妗	vwy	19000
+妣	vxx	30000
+婷	vyk	961000
+嬗	vyl	11000
+忍	vyn	2612000
+嫡	vyu	69000
+姣	vyw	129000
+偌	wad	38000
+伢	wah	85000
+借	waj	7169000
+儆	waq	20000
+伛	war	4000
+侥	wat	33000
+供	waw	4781000
+戗	wba	17000
+创	wbj	2712000
+颂	wcd	482000
+俑	wce	80000
+瓮	wcg	119000
+翁	wcn	995000
+俟	wct	66000
+俊	wcw	2406000
+佐	wda	1852000
+侑	wde	71000
+侉	wdf	9000
+俺	wdj	16897000
+佑	wdk	608000
+优	wdn	1968000
+倚	wds	622000
+僚	wdu	88000
+段	wdw	7980000
+伏	wdy	826000
+俘	web	61000
+伽	wek	335000
+倪	weq	894000
+偾	wfa	9000
+伎	wfc	83000
+儒	wfd	855000
+佳	wff	2904000
+祭	wfi	709000
+舍	wfk	1452000
+传	wfn	14495000
+佬	wft	686000
+佞	wfv	30000
+倒	wgc	13603000
+癸	wgd	112000
+傅	wge	1163000
+剑	wgi	5532000
+便	wgj	16095000
+合	wgk	6297000
+僵	wgl	337000
+俩	wgm	5217000
+兮	wgn	1012000
+俨	wgo	40000
+例	wgq	2655000
+余	wgs	4431000
+侠	wgu	855000
+佧	whg	7000
+倬	whj	34000
+侦	whm	100000
+候	whn	941000
+修	wht	6710000
+俱	whw	1027000
+俏	wie	369000
+倘	wim	183000
+傥	wip	12000
+俚	wjf	35000
+但	wjg	115581000
+伸	wjh	997000
+倡	wjj	97000
+偶	wjm	24864000
+偈	wjq	70000
+倮	wjs	24000
+俣	wkg	14000
+促	wkh	1409000
+侣	wkk	241000
+偎	wlg	82000
+儡	wll	7000
+倜	wmf	24000
+侗	wmg	44000
+侧	wmj	2221000
+催	wmw	2436000
+倔	wnb	146000
+倨	wnd	16000
+伺	wng	66000
+僻	wnk	84000
+侯	wnt	2784000
+伲	wnx	14000
+似	wny	3298000
+偻	wov	7000
+俯	wow	194000
+侬	wpe	1991000
+伫	wpg	48000
+倌	wph	56000
+傧	wpr	8000
+倥	wpw	13000
+佗	wpx	53000
+低	wqa	15738000
+仰	wqb	425000
+儋	wqd	34000
+您	wqi	44386000
+像	wqk	34680000
+侈	wqq	31000
+偬	wqr	10000
+爷	wrb	1348000
+爸	wrc	3625000
+飕	wre	8000
+釜	wrf	92000
+侏	wri	27000
+飚	wro	261000
+爹	wrq	1498000
+斧	wrr	254000
+俾	wrt	1617000
+佚	wrw	83000
+剁	wsj	268000
+何	wsk	6636000
+僳	wso	15000
+鸺	wsq	3000
+傈	wss	112000
+伥	wta	14000
+仫	wtc	7000
+侨	wtd	341000
+伤	wte	5552000
+任	wtf	7851000
+件	wtg	7286000
+作	wth	19307000
+俐	wtj	176000
+傻	wtl	7160000
+俄	wtr	11525000
+佟	wtu	395000
+倭	wtv	157000
+侮	wtx	45000
+倦	wud	285000
+伞	wuf	1190000
+伴	wug	1657000
+僮	wuj	17000
+倍	wuk	3368000
+僧	wul	792000
+颁	wvd	177000
+坌	wvf	6000
+健	wvg	1820000
+盆	wvl	1202000
+贫	wvm	633000
+侵	wvp	383000
+伊	wvt	3849000
+仞	wvy	52000
+耸	wwb	235000
+俎	wwe	41000
+坐	wwf	11583000
+丛	wwg	550000
+价	wwj	5685000
+谷	wwk	2678000
+份	wwv	6408000
+众	www	3095000
+伦	wwx	1356000
+伶	wwy	174000
+倾	wxd	1211000
+华	wxf	7045000
+佛	wxj	4148000
+货	wxm	7754000
+偕	wxx	121000
+隽	wyb	110000
+令	wyc	7764000
+依	wye	3390000
+储	wyf	685000
+侪	wyj	15000
+停	wyk	5939000
+今	wyn	4112000
+焦	wyo	1205000
+仪	wyr	1797000
+集	wys	7498000
+傍	wyu	514000
+食	wyv	3981000
+佼	wyw	18000
+绒	xad	339000
+绀	xaf	48000
+缂	xak	30000
+练	xan	8718000
+绕	xat	1854000
+绌	xbm	18000
+弪	xca	12000
+缀	xcc	239000
+绎	xcg	50000
+绐	xck	15000
+绂	xdc	16000
+绔	xdf	17000
+缄	xdg	33000
+弼	xdj	113000
+缅	xdm	167000
+绮	xds	399000
+绑	xdt	1046000
+缭	xdu	31000
+绷	xee	134000
+缓	xeg	921000
+绶	xep	52000
+绥	xev	129000
+纭	xfc	13000
+疆	xfg	295000
+缜	xfh	27000
+结	xfk	3484000
+贯	xfm	406000
+续	xfn	1364000
+鸨	xfq	10000
+绪	xft	361000
+绫	xfw	153000
+缚	xge	163000
+绠	xgj	24000
+缰	xgl	33000
+绩	xgm	134000
+彝	xgo	139000
+彘	xgt	32000
+绯	xhd	217000
+缈	xhi	43000
+绰	xhj	152000
+颍	xid	79000
+绡	xie	71000
+绱	xim	18000
+缇	xjg	141000
+绅	xjh	76000
+缦	xjl	22000
+艴	xjq	5000
+缆	xjt	149000
+绲	xjx	8000
+缉	xkb	45000
+绢	xke	259000
+绳	xkj	635000
+缲	xkk	1000
+织	xkw	569000
+缳	xlg	10000
+缌	xln	7000
+缧	xlx	7000
+绸	xmf	142000
+缨	xmm	103000
+纳	xmw	2103000
+缗	xna	19000
+弓	xng	1436000
+纠	xnh	216000
+缪	xnw	237000
+缠	xoj	713000
+缕	xov	237000
+粥	xox	1498000
+综	xpf	121000
+绽	xpg	79000
+绾	xph	136000
+缤	xpr	25000
+纸	xqa	3607000
+绝	xqc	2382000
+弥	xqi	421000
+绚	xqj	101000
+绉	xqv	59000
+弧	xrc	237000
+绵	xrm	396000
+缥	xsf	25000
+绛	xta	164000
+绣	xtb	838000
+疑	xtd	784000
+纤	xtf	270000
+绗	xtg	15000
+绺	xth	30000
+络	xtk	407000
+绦	xts	49000
+终	xtu	1882000
+飨	xtw	72000
+绻	xud	30000
+绊	xug	365000
+弹	xul	1988000
+缣	xuv	12000
+缢	xuw	24000
+绨	xux	9000
+缫	xvj	8000
+绍	xvk	721000
+缁	xvl	81000
+纫	xvy	19000
+缎	xwd	105000
+绘	xwf	465000
+缏	xwg	2000
+缒	xwn	6000
+纷	xwv	212000
+纵	xww	840000
+纶	xwx	220000
+维	xwy	2445000
+畿	xxa	74000
+毕	xxf	1112000
+丝	xxg	2479000
+绋	xxj	16000
+毖	xxn	12000
+皆	xxr	2725000
+幺	xxx	491000
+缟	xyk	18000
+编	xyn	2919000
+缡	xyr	13000
+缔	xyu	63000
+绞	xyw	260000
+弦	xyx	1029000
+诫	yaa	70000
+诺	yad	2244000
+讶	yah	29000
+谟	yaj	81000
+谨	yak	398000
+谍	yan	74000
+谮	yaq	45000
+讴	yar	18000
+诬	yaw	68000
+谎	yay	177000
+诹	ybc	28000
+诎	ybm	11000
+弃	yca	920000
+育	yce	876000
+译	ycg	1129000
+诒	yck	42000
+谲	ycn	33000
+诶	yct	1766000
+诔	ydi	18000
+斋	ydm	753000
+诙	ydo	9000
+诅	yeg	19000
+裔	yem	299000
+谣	yer	176000
+谀	yew	26000
+诗	yff	4945000
+讲	yfj	22589000
+诘	yfk	49000
+谳	yfm	31000
+读	yfn	12702000
+诸	yft	1555000
+试	yga	6578000
+诼	yge	6000
+证	ygh	5296000
+语	ygk	3458000
+谏	ygl	188000
+评	ygu	2385000
+谑	yha	33000
+诽	yhd	38000
+诮	yie	10000
+谠	yip	21000
+齑	yjh	10000
+谩	yjl	28000
+谒	yjq	69000
+课	yjs	7950000
+郭	ykb	4365000
+哀	yke	567000
+误	ykg	1463000
+京	yki	2347000
+襄	ykk	261000
+高	ykm	45167000
+亮	ykp	4387000
+识	ykw	1779000
+颤	ylk	379000
+谡	ylw	16000
+调	ymf	4646000
+讷	ymw	144000
+邙	ynb	7000
+戾	ynd	64000
+讯	ynf	2247000
+盲	ynh	662000
+永	yni	2712000
+启	ynk	1356000
+遍	ynm	3213000
+忘	ynn	4829000
+刻	ynt	2370000
+雇	ynw	349000
+房	yny	7386000
+弈	yoa	122000
+孪	yob	20000
+奕	yod	410000
+蛮	yoj	9290000
+峦	yom	109000
+恋	yon	1521000
+谈	yoo	13518000
+迹	yop	521000
+銮	yoq	58000
+挛	yor	22000
+栾	yos	202000
+娈	yov	20000
+弯	yox	1244000
+诨	ypl	7000
+诧	ypt	42000
+诋	yqa	15000
+诡	yqd	98000
+谄	yqe	24000
+谗	yqk	117000
+诳	yqt	37000
+诌	yqv	33000
+离	yrb	9937000
+诟	yrg	18000
+诛	yri	242000
+旆	yrm	12000
+亵	yrv	30000
+诉	yry	884000
+谭	ysj	1771000
+诃	ysk	120000
+旗	yta	1329000
+施	ytb	2662000
+话	ytd	57807000
+旅	yte	1081000
+许	ytf	5070000
+诞	yth	129000
+谢	ytm	6505000
+旋	ytn	821000
+族	ytt	2300000
+诿	ytv	7000
+诲	ytx	83000
+州	yty	3193000
+谫	yue	14000
+详	yug	405000
+谙	yuj	57000
+商	yum	5650000
+谱	yuo	943000
+帝	yup	1718000
+谘	yuq	16000
+谚	yut	52000
+谦	yuv	560000
+谥	yuw	75000
+朗	yvc	1249000
+诏	yvk	205000
+设	ywc	3787000
+颃	ywd	2000
+诊	ywe	310000
+谕	ywg	101000
+褒	ywk	181000
+交	ywr	14714000
+夜	ywt	5146000
+於	ywu	1014000
+卒	yww	365000
+论	ywx	6258000
+紊	yxi	25000
+诣	yxj	70000
+畜	yxl	152000
+雍	yxt	301000
+谐	yxx	163000
+文	yyg	11186000
+谅	yyk	133000
+丶	yyl	145000
+该	yyn	48251000
+议	yyr	618000
+谤	yyu	57000
+谇	yyw	6000
+言	yyy	4470000
+薀	ail	2000
+磈	drq	1000
+砫	dyg	1000
+璥	gaq	1
+珪	gff	47000
+璟	gjy	106000
+琇	gtb	45000
+哃	kmg	4000
+懮	nde	5000
+焗	onn	61000
+廘	oon	1000
+扙	rdy	2000
+柺	ske	2000
+稪	ttj	1
+偋	wnu	6000
+亂	ecm	47000
+亞	gfg	52000
+佈	wdm	12000
+佔	whk	20000
+併	wua	10000
+侶	wkt	3000
+個	wld	349000
+僅	wak	21000
+僕	wog	5000
+價	wsm	14000
+儘	wvh	3000
+儸	wlx	6000
+兇	rbq	6000
+兌	wkq	13000
+兩	gmh	58000
+凈	uev	4000
+別	kqj	77000
+刪	maj	11000
+剋	dqj	5000
+剎	rsy	10000
+剝	xgi	14000
+剷	utt	2000
+劑	yuh	17000
+勁	gva	16000
+勞	oop	10000
+勣	gme	16000
+吳	knd	69000
+吶	kmt	20000
+嗎	kco	335000
+嚐	kip	4000
+嚕	kqo	6000
+囉	klx	198000
+囌	kaq	1000
+囑	kni	5000
+圍	lnk	19000
+塊	frq	17000
+壇	fyl	9000
+壓	dje	16000
+壩	ffa	2000
+壽	fna	15000
+奧	tmt	17000
+姍	vma	3000
+婦	vvp	10000
+婭	vgf	2000
+媽	vco	36000
+孫	btx	27000
+學	err	85000
+實	pxf	48000
+寧	pnl	25000
+審	pto	14000
+寶	pgr	44000
+尋	vak	20000
+屍	ngq	11000
+屬	nil	35000
+峽	mdw	3000
+崑	mjx	21000
+崗	mmu	12000
+崢	mev	4000
+嵐	mwt	9000
+巋	mwn	1000
+幾	xxd	44000
+廁	omj	3000
+廄	ovc	1000
+廈	odh	3000
+廚	ofk	3000
+廟	ofj	10000
+廠	oim	15000
+廱	ovk	1000
+強	xcj	66000
+彌	xgw	8000
+彙	xgp	3000
+從	tww	378000
+徬	tyu	3000
+徹	tyc	12000
+悅	nwk	9000
+慘	ncc	15000
+慚	nlr	3000
+憂	dep	13000
+憲	pgl	16000
+懞	nap	3000
+懼	nhh	4000
+拑	raf	3000
+掙	rev	5000
+採	res	24000
+揀	rgl	5000
+摟	rlv	7000
+撈	roo	6000
+撫	rrl	11000
+撲	rog	18000
+撻	rfu	13000
+擔	rqd	12000
+擬	rxt	8000
+擰	rpn	5000
+擺	rlc	12000
+攏	rue	4000
+攤	rak	13000
+攬	rah	8000
+昇	jta	59000
+晉	gcc	12000
+暢	jhj	7000
+朧	eue	1000
+朮	fqy	3000
+東	gji	50000
+柵	sma	2000
+梱	sls	1000
+楓	swt	11000
+極	sbk	49000
+樓	slv	44000
+樸	sog	6000
+檸	spn	4000
+歲	hdg	35000
+歷	dtt	7000
+殘	gqa	22000
+殺	rsw	57000
+汙	igf	5000
+況	ikq	7000
+淨	iev	16000
+淺	iaa	10000
+渦	imn	3000
+溼	igx	2000
+滌	iwh	5000
+滷	ihl	1000
+漁	iqo	6000
+漸	ilr	13000
+潟	ieq	2000
+濁	ilq	8000
+濘	ipn	1000
+濫	iah	5000
+瀆	ifl	2000
+烴	ogv	1000
+煉	ogl	10000
+煒	onk	3000
+熾	ouj	5000
+燈	owg	20000
+燒	off	20000
+燦	ohq	6000
+燬	oea	1000
+燭	olq	7000
+燻	otg	1000
+爍	orx	4000
+爐	oha	11000
+爭	evh	21000
+爾	gwm	28000
+牽	yxp	12000
+玆	yxy	2000
+琺	gif	2000
+瑪	gco	18000
+環	glg	14000
+璿	ghp	4000
+畝	ylq	12000
+畫	vfl	66000
+瘋	uwt	20000
+瘧	uha	11000
+癬	uqo	1000
+癰	uvk	1000
+發	wxw	87000
+盜	iqw	10000
+盞	aal	2000
+眾	lww	32000
+睜	hev	3000
+瞞	ham	2000
+瞭	hdu	12000
+矇	hap	4000
+矚	hni	4000
+砲	dqn	7000
+確	dpw	8000
+碼	dco	20000
+礫	drx	2000
+祿	pyx	12000
+稅	twk	18000
+箋	taa	5000
+節	tvc	25000
+範	tlb	9000
+簍	tlv	1000
+籮	tlx	2000
+糞	ola	5000
+糧	ojg	5000
+絲	xxi	21000
+經	xgv	83000
+綱	xmu	6000
+緯	xnk	8000
+縷	xlv	4000
+繃	xme	6000
+織	xuj	14000
+繞	xff	16000
+繡	xvf	8000
+繳	xry	14000
+繹	xlf	2000
+續	xfl	13000
+纔	xqk	5000
+纜	xah	2000
+罈	rms	2000
+罵	lco	33000
+羅	lxw	38000
+聖	bkg	86000
+聰	btl	13000
+聽	bgf	83000
+脈	ere	9000
+脫	ewk	24000
+脹	ede	4000
+腦	evt	14000
+膠	enw	10000
+臘	evl	5000
+舉	egn	21000
+萬	ajm	53000
+蔭	abw	6000
+蕩	aij	6000
+蕪	arl	6000
+蘊	axl	6000
+蘿	alx	6000
+虛	haj	16000
+蛻	jwk	1000
+蝸	jmn	1000
+螞	jco	1000
+規	fwh	11000
+覓	ehq	6000
+親	ush	49000
+誇	ydf	7000
+認	yvy	17000
+誠	ydn	18000
+謀	yaf	15000
+謅	yqb	1000
+講	yam	107000
+謠	yqr	3000
+讀	yfl	46000
+貍	ejf	2000
+貓	eal	60000
+貯	mps	3000
+貳	afm	9000
+費	xjm	29000
+賤	maa	19000
+質	rrm	15000
+購	mam	4000
+贈	mul	10000
+贓	mdn	2000
+贖	mfl	3000
+趕	fhj	15000
+躚	khs	1
+軾	laa	1
+載	flx	25000
+輕	lgv	32000
+迴	lkp	10000
+進	wyp	70000
+運	plp	30000
+違	nka	7000
+遠	fkw	54000
+遷	sdn	13000
+鄉	xty	15000
+鐸	qlf	2000
+鑄	qfn	4000
+鑪	qha	1000
+鑷	qbb	8000
+門	uhn	66000
+閱	uwk	9000
+陜	bdw	1000
+陝	bdt	1000
+靜	gee	42000
+韻	ujk	15000
+顏	yde	20000
+飛	nut	59000
+飲	wyq	21000
+餞	wya	1000
+餵	wyl	6000
+饑	wyx	3000
+馮	uco	9000
+駁	cor	5000
+駐	coy	11000
+駒	coq	2000
+駛	cok	7000
+駝	cop	4000
+騁	com	1000
+騎	cod	16000
+騷	coc	14000
+騾	col	1
+驃	cos	2000
+驅	coa	3000
+驕	cot	5000
+驗	cow	7000
+驟	cob	2000
+驢	coh	5000
+髒	mea	14000
+鬧	hgg	16000
+魯	qoj	15000
+鮑	qoq	8000
+鯇	qop	1
+鰓	qol	1000
+鱈	qof	1000
+鱸	qoh	1000
+鳳	wdh	23000
+鴆	pqw	1000
+鴛	qbw	1000
+鴨	lwv	10000
+鵑	kew	1000
+鵲	ajw	2000
+齲	hbt	1
 䶹	bte	1
 龱	lri	1
 龸	ipb	1
@@ -6220,3 +5209,59 @@ columns:
 𱼁	ebt	1
 𲅋	cpi	1
 𲉰	fbr	1
+
+蕨	adu	49000
+䒙	ahf	1
+臣	ahn	1390000
+苒	amf	64000
+警	aqk	778000
+蕈	asj	30000
+莘	auf	119000
+蒿	ayk	144000
+阡	btf	36000
+耐	dmj	2491000
+帮	dtb	30125000
+腱	evg	52000
+坩	faf	12000
+雨	fgh	7744000
+垴	fyr	12000
+潞	ikh	109000
+蛳	jjg	4000
+蝣	jyt	3000
+螃	jyu	9000
+哐	kag	35000
+畎	ldy	3000
+髀	mer	13000
+惬	nag	24000
+羼	nug	9000
+㣺	nyi	1
+忄	nyy	97000
+煨	olg	122000
+糇	own	4000
+灬	oyy	117000
+锊	qef	2000
+钽	qjg	47000
+镥	qqg	6000
+铫	qqi	2000
+铢	qri	32000
+搔	rcy	141000
+擀	rfj	76000
+撸	rqg	71000
+橄	snb	26000
+箅	tlg	8000
+悉	ton	361000
+毓	txy	259000
+羡	ugu	223000
+痧	uii	68000
+瘊	uwn	5000
+媸	vbh	8000
+俳	whd	16000
+飓	wrh	9000
+雠	wyy	11000
+纾	xcn	37000
+纡	xgf	16000
+缱	xkh	10000
+缃	xsh	51000
+裒	yee	6000
+戽	ynu	11000
+郎	yvc	1793000

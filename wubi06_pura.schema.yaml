@@ -1,9 +1,9 @@
 # Rime schema
 # encoding: utf-8
 #
-# 配置详解⬇️
-# https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md
-# https://github.com/KyleBing/rime-wubi86-jidian/wiki
+# 官方配置说明：
+# https://rime.im/docs/
+# https://github.com/rime/home/wiki/RimeWithTheDesign
 
 schema:
   name: "五笔新世纪"
@@ -14,7 +14,7 @@ schema:
     - pinyin_simp
   description: |
     五笔新世纪
-  version: "1.0"
+  version: "1.1"
 
 #  ascii_mode 是中英文转换开关。预设 0 为中文， 1 为英文
 #  full_shape 是全角符号／半角符号开关。注意，开启全角时英文字母亦为全角。 0 为半角， 1 为全角
@@ -59,11 +59,10 @@ engine:
     - lua_translator@*wubi86_jidian_date_translator # 日期、时间、星期
     - history_translator@repeat_last_input # 重复上一次输入，对应下面的 repeat_last_input
   filters:
-    - simplifier@tradition            # rime自带的繁体字过滤
-    - uniquifier           # ※ 過濾重複的候選字，有可能來自繁簡轉換
-    - lua_filter@*wubi86_jidian_single_char_first_filter # 单字优先
+    - lua_filter@*wubi06_exact_word_first_filter # 精确词优先，其余单字优先
+    - simplifier@tradition                # 简 -> 繁
     - simplifier@emoji_suggestion         # Emoji过滤
-    - simplifier@transcription_cc         # 简体繁体过滤
+    - uniquifier                          # 最后去除转换产生的重复候选
 #    - lua_filter@*wubi86_jidian_single_char_only # 纯单字
 
 # Emoji模块
@@ -109,8 +108,9 @@ translator:
   comment_format: # 提示码自定义
     - xform/.+// # 当前默认不提示编码，消除所有候选词后的提示码
 
-simplifier:
+tradition:
   opencc_config: s2t.json  # 简 -> 繁
+  option_name: simplification
   # opencc_config: s2hk.json # 繁 -> 香港
   #  opencc_config: t2s.json   # 繁 -> 简
   #  opencc_config: t2tw.json  # 繁 -> 台湾

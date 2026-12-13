@@ -3,6 +3,9 @@
 #   ~/.config/ibus/rime  (linux)
 #   ~/Library/Rime       (macos)
 #   %APPDATA%\Rime       (windows)
+#
+# 使用字段路径补丁覆盖明确列出的配置项；
+# 未被覆盖的同级字段（例如 switcher 的选项记忆）继续继承 default.yaml。
 
 patch:
   # 菜单中可选的方案列表，可根据喜好自行调整顺序，第一位为默认方案
@@ -12,15 +15,15 @@ patch:
     # - schema: pinyin_simp # 普通拼音
 
   # Menu
-  menu:
-    page_size: 4 # 候选词数量，最多支持 10 个
-  switcher:
-    hotkeys: # 弹出菜单的快捷键
-      - "Control+0"
-      - "Shift+Control+0"
-    abbreviate_options: true
-    caption: "『输入法设置』"
-    option_list_separator: "｜"
+  menu/page_size: 4 # 候选词数量，最多支持 10 个
+
+  # 方案选单：仅覆盖下列字段，保留默认的选项记忆与折叠设置
+  switcher/hotkeys: # 弹出菜单的快捷键
+    - "Control+0"
+    - "Shift+Control+0"
+  switcher/abbreviate_options: true
+  switcher/caption: "『输入法设置』"
+  switcher/option_list_separator: "｜"
 
   #-----------------------------------------------
   # 中英文切换自定义
@@ -29,87 +32,89 @@ patch:
   # commit_text   已输入的候选文字上屏并切换至英文输入模式
   # commit_code   已输入的编码字符上屏并切换至英文输入模式
   # -----------------------------------------------
-  # 参考链接： https://gist.github.com/lotem/2981316
+  # 参考链接：https://github.com/rime/home/wiki/CustomizationGuide
+  #
+  # 注意：鼠须管不能区分左右 Shift，左右 Shift 会执行同一行为；
+  # 其他能够区分左右键的前端仍按下述映射执行。
 
-  ascii_composer:
-    good_old_caps_lock: false # true: 在保持 cap 键原有的特征， false: 点击不会切换大小写
-    switch_key:
-      Caps_Lock: commit_code # 如果想用 cap 键切换中英文输入，就修改为上面三种的任一一种，否则用 noop
-      Shift_L: noop # macOs 上 shift 键不区别左右，设置参数同上
-      Shift_R: commit_text
-      Control_L: noop
-      Control_R: noop
+  ascii_composer/good_old_caps_lock: false # 以 CapsLock 切换西文模式时，默认输出小写字母
+  ascii_composer/switch_key/Caps_Lock: commit_code # 上屏编码字符并切换至西文模式
+  ascii_composer/switch_key/Shift_L: noop
+  ascii_composer/switch_key/Shift_R: commit_text
+  ascii_composer/switch_key/Control_L: noop
+  ascii_composer/switch_key/Control_R: noop
 
-  punctuator:
-    full_shape: # 全角符号
-      " ": { commit: "　" }
-      "!": { commit: "！" }
-      '"': { pair: ["“", "”"] }
-      "#": ["＃", "⌘"]
-      "$": "￥"
-      "%": "％"
-      "&": "＆"
-      "'": { pair: ["‘", "’"] }
-      "(": "（"
-      ")": "）"
-      "*": ["＊", "・", "×"]
-      "+": "＋"
-      ",": { commit: "，" }
-      "-": "－"
-      .: { commit: "。" }
-      "/": ["／", "÷"]
-      ":": { commit: "：" } # commit 的意思是这个符号输入时，会将当前处于第一位的候选词上屏
-      ";": { commit: "；" }
-      "<": ["《", "〈", "«", "‹"]
-      "=": "＝"
-      ">": ["》", "〉", "»", "›"]
-      "?": { commit: "？" }
-      "@": "＠"
-      "[": ["「", "【", "〔", "［"]
-      "\\": ["、", "＼"]
-      "]": ["」", "】", "〕", "］"]
-      "^": { commit: "……" }
-      _: "——"
-      "`": "｀"
-      "{": ["『", "〖", "｛"]
-      "|": ["·", "｜", "§", "¦"]
-      "}": ["』", "〗", "｝"]
-      "~": "～"
-    half_shape: # 半角符号
-      "!": { commit: "！" }
-      '"': { pair: ["“", "”"] }
-      "#": "#"
-      "$": "￥"
-      "%": ["%", "％", "°", "℃"]
-      "&": "&"
-      "'": { pair: ["‘", "’"] }
-      "(": "（"
-      ")": "）"
-      "*": "*"
-      "+": "+"
-      ",": { commit: "，" }
-      "-": { commit: "-" }
-      .: { commit: "。" }
-      "/": "/"
-      ":": { commit: "：" }
-      ";": { commit: "；" }
-      "<": { commit: "《" }
-      "=": { commit: "=" }
-      ">": { commit: "》" }
-      "?": { commit: "？" }
-      "@": "@"
-      "[": { commit: "【" }
-      "\\": { commit: "、" }
-      "]": { commit: "】" }
-      "^": { commit: "……" }
-      _: "——"
-      "`": "`"
-      "{": "「"
-      "|": "|"
-      "}": "」"
-      "~": "~"
-  recognizer:
-    patterns: # 一些常见的英文组合，当正则匹配到这些时，都不会生成候选词，而只输入英文
-      email: "^[-_.0-9A-Za-z]+@.*$"
-      uppercase: "[A-Z][-_+.'0-9A-Za-z]*$"
-      url: "^(www[.]|https?:|ftp[.:]|mailto:|file:|localhost).*$|^[a-z]+[.].+$"
+  # 两个标点表均完整定义，并分别替换默认配置中的同名表
+  punctuator/full_shape: # 全角符号
+    " ": { commit: "　" }
+    "!": { commit: "！" }
+    '"': { pair: ["“", "”"] }
+    "#": ["＃", "⌘"]
+    "$": "￥"
+    "%": "％"
+    "&": "＆"
+    "'": { pair: ["‘", "’"] }
+    "(": "（"
+    ")": "）"
+    "*": ["＊", "・", "×"]
+    "+": "＋"
+    ",": { commit: "，" }
+    "-": "－"
+    .: { commit: "。" }
+    "/": ["／", "÷"]
+    ":": { commit: "：" } # commit 表示输入符号时上屏当前首选词
+    ";": { commit: "；" }
+    "<": ["《", "〈", "«", "‹"]
+    "=": "＝"
+    ">": ["》", "〉", "»", "›"]
+    "?": { commit: "？" }
+    "@": "＠"
+    "[": ["「", "【", "〔", "［"]
+    "\\": ["、", "＼"]
+    "]": ["」", "】", "〕", "］"]
+    "^": { commit: "……" }
+    _: "——"
+    "`": "｀"
+    "{": ["『", "〖", "｛"]
+    "|": ["·", "｜", "§", "¦"]
+    "}": ["』", "〗", "｝"]
+    "~": "～"
+
+  punctuator/half_shape: # 半角符号
+    "!": { commit: "！" }
+    '"': { pair: ["“", "”"] }
+    "#": "#"
+    "$": "￥"
+    "%": ["%", "％", "°", "℃"]
+    "&": "&"
+    "'": { pair: ["‘", "’"] }
+    "(": "（"
+    ")": "）"
+    "*": "*"
+    "+": "+"
+    ",": { commit: "，" }
+    "-": { commit: "-" }
+    .: { commit: "。" }
+    "/": "/"
+    ":": { commit: "：" }
+    ";": { commit: "；" }
+    "<": { commit: "《" }
+    "=": { commit: "=" }
+    ">": { commit: "》" }
+    "?": { commit: "？" }
+    "@": "@"
+    "[": { commit: "【" }
+    "\\": { commit: "、" }
+    "]": { commit: "】" }
+    "^": { commit: "……" }
+    _: "——"
+    "`": "`"
+    "{": "「"
+    "|": "|"
+    "}": "」"
+    "~": "~"
+
+  # 一些常见的英文组合，匹配时直接输入英文而不生成中文候选
+  recognizer/patterns/email: "^[-_.0-9A-Za-z]+@.*$"
+  recognizer/patterns/uppercase: "[A-Z][-_+.'0-9A-Za-z]*$"
+  recognizer/patterns/url: "^(www[.]|https?:|ftp[.:]|mailto:|file:|localhost).*$|^[a-z]+[.].+$"
